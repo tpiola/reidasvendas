@@ -41,7 +41,14 @@
         "observed": "Metadados e estrutura de layout com identidade Thiago Piola."
       }
     ],
-    "cta": "Visitar o projeto"
+    "cta": "Visitar o projeto",
+    "online": true,
+    "screenshot": {
+      "src": "/projetos/thiagopiola.webp",
+      "width": 1280,
+      "height": 800,
+      "capturedAt": "2026-12-06"
+    }
   },
   {
     "id": "saudegpt",
@@ -85,7 +92,14 @@
         "observed": "Domínio canônico https://saudegpt.com."
       }
     ],
-    "cta": "Visitar o projeto"
+    "cta": "Visitar o projeto",
+    "online": true,
+    "screenshot": {
+      "src": "/projetos/saudegpt.webp",
+      "width": 1280,
+      "height": 800,
+      "capturedAt": "2026-12-06"
+    }
   },
   {
     "id": "spes",
@@ -129,6 +143,8 @@
         "observed": "Projeto identificado como santuário digital e comunidade independente; domínio spes.blog."
       }
     ],
-    "cta": "Visitar o projeto"
+    "cta": "Visitar o projeto",
+    "online": false,
+    "statusNote": "Fora do ar em 06/12/2026: spes.blog e www.spes.blog respondem 404 (DEPLOYMENT_NOT_FOUND) na Vercel. Volta à home e a /casos quando o domínio servir o projeto de novo."
   }
 ]

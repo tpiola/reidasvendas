@@ -15,7 +15,9 @@ export default function CasesPage() {
       path="/casos"
     >
       <div className="service-grid">
-        {portfolio.map((project) => (
+        {portfolio
+          .filter((project) => project.online)
+          .map((project) => (
           <article className="service-card" key={project.title}>
             <p className="eyebrow">Referência técnica</p>
             <h2>{project.title}</h2>
