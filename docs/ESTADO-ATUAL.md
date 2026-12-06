@@ -10,7 +10,7 @@ Pedido do dono (Thiago Piola) em 06/12/2026: reformar o site com o Design System
 - Removidos por não fazerem parte da nova identidade: HeroOrbit (animação da coroa), Pricing, BillingSelector, SubscriptionJourney, lib/subscription-context, data/subscription-faq e o teste e2e da animação. data/subscription-plans.ts e lib/payments permanecem só no backend (/api/checkout segue fechado, 503) e nos testes unitários.
 - Logo: mesmo símbolo da coroa, recolorido em public/logo/rei-mark*.svg (originais preservados). Ícones e imagem OG regenerados. Fonte Sora removida.
 - Next 16.4.2 → 16.4.6 (patch) para zerar 7 avisos moderados do pnpm audit --prod.
-- Validação local: check, lint, 59 testes unitários, build, audit --prod sem vulnerabilidades, 35 E2E (axe em home, /planos, /checkout e rotas públicas; 320–1440 px), orçamento aprovado. Lighthouse mobile de laboratório: home 93 (a11y 100, SEO 100, CLS 0), /planos 91. Sem alegação de dados de campo.
+- Validação local: check, lint, 59 testes unitários, build, audit --prod sem vulnerabilidades, 35 E2E (axe em home, /planos, /checkout e rotas públicas; 320–1440 px), orçamento aprovado. Lighthouse mobile de laboratório (390 px, preset perf): home 95–97, /planos 87–96, /diagnóstico 95–97; LCP 1,7–1,8 s, CLS 0. Inter 500 removida e Inter sem preload para o título carregar primeiro. Sem alegação de dados de campo.
 - Publicação só declarada após deployment READY e conferência do domínio.
 
 ## Home objetiva — 30/10/2026

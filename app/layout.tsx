@@ -33,10 +33,10 @@ const archivo = localFont({
 const inter = localFont({
   src: [
     { path: '../public/fonts/inter-400-latin.woff2', weight: '400' },
-    { path: '../public/fonts/inter-500-latin.woff2', weight: '500' },
     { path: '../public/fonts/inter-700-latin.woff2', weight: '700' },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-inter',
   fallback: ['system-ui', 'Arial'],
 });
