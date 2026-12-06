@@ -6,6 +6,8 @@ Pedido do dono: operação de auditoria de todos os projetos. Implementação: C
 - pnpm audit (completo, incluindo dev) tinha 18 avisos, todos em ferramentas de desenvolvimento (@lhci/cli, eslint-config-next). Atualizações dentro da faixa (Vercel Analytics 1.6, Speed Insights 1.3, Playwright 1.64, Tailwind 4.3, Vitest 4.1.12 etc.) e overrides em pnpm-workspace.yaml reduziram para 2 (extract-zip dentro do @lhci/cli, sem versão corrigida publicada). Produção segue sem vulnerabilidades conhecidas.
 - Validação: check, lint, 59 testes unitários, build e 35 E2E aprovados localmente e os mesmos 35 E2E contra www.reidasvendas.com.br. Lighthouse de laboratório na produção antes da mudança: mobile 99/100/96/100, desktop 100/100/96/100, LCP 2,0 s mobile, CLS 0. Sem dado de campo (CrUX) nesta rodada.
 - Vercel MCP sem autorização nesta sessão: publicação conferida só pelo domínio público após o push.
+- Seção "O padrão de entrega" (a mais fraca da home: cartões só tipográficos): agora mostra capturas reais das páginas iniciais de thiagopiola.com.br e saudegpt.com (06/12/2026, 1280×800 WebP, em public/projetos/), em moldura com barra do domínio e sombra dura. Sem next/image para manter a home dentro do orçamento de JS (143,7 kB de 150 kB).
+- SPES saiu da home e de /casos enquanto spes.blog responder 404 (DEPLOYMENT_NOT_FOUND). Registro mantido em data/portfolio.json com online: false e statusNote; volta ao trocar para true.
 
 ## Design System v1.0 e oferta única — 06/12/2026
 

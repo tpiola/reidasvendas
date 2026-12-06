@@ -17,6 +17,8 @@ export const metadata = createMetadata(
   '/',
 );
 
+const projetosNoAr = portfolio.filter((project) => project.online);
+
 export default function Home() {
   return (
     <div className="rv-home">
@@ -181,11 +183,29 @@ export default function Home() {
                 Projetos próprios do Thiago, no ar. Não são casos de cliente.
               </p>
               <ol className="rv-projetos">
-                {portfolio.map((project, index) => (
+                {projetosNoAr.map((project, index) => (
                   <li key={project.id} className="rv-projeto">
-                    <div className="rv-projeto-capa" aria-hidden="true">
-                      <span>{project.title}</span>
-                    </div>
+                    <figure className="rv-projeto-tela sombra-dura">
+                      <div className="rv-projeto-barra" aria-hidden="true">
+                        <span className="rv-projeto-marca" />
+                        <span>{new URL(project.url).hostname}</span>
+                      </div>
+                      {project.screenshot ? (
+                        // Static WebP below the fold: plain img keeps the home within its JS budget.
+                        <img
+                          src={project.screenshot.src}
+                          width={project.screenshot.width}
+                          height={project.screenshot.height}
+                          loading="lazy"
+                          decoding="async"
+                          alt={`Página inicial de ${project.title}, capturada em ${new Date(`${project.screenshot.capturedAt}T12:00:00`).toLocaleDateString('pt-BR')}`}
+                        />
+                      ) : (
+                        <div className="rv-projeto-capa" aria-hidden="true">
+                          <span>{project.title}</span>
+                        </div>
+                      )}
+                    </figure>
                     <div className="rv-projeto-info">
                       <p className="rv-selo">Projeto próprio no ar</p>
                       <h3>
