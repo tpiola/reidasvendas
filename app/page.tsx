@@ -1,166 +1,288 @@
-import Link from 'next/link';
+/* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
+import JsonLd from '@/components/JsonLd';
+import Oferta from '@/components/Oferta';
 import portfolio from '@/data/portfolio.json';
-import Pricing from '@/components/Pricing';
-import HeroOrbit from '@/components/HeroOrbit';
-import { metadata as createMetadata } from '@/lib/site';
+import {
+  demonstracoes,
+  duvidas,
+  passos,
+  thiago,
+  WHATSAPP_DISPLAY,
+} from '@/data/oferta';
+import { metadata as createMetadata, SITE, homeSchema } from '@/lib/site';
 
 export const metadata = createMetadata(
-  'Sites profissionais em Franca',
-  'Sites profissionais, busca local e WhatsApp para pequenas empresas. Veja projetos publicados, compare o investimento e converse sobre seu projeto.',
+  'Site profissional para negócio local em Franca',
+  'Seu negócio bem apresentado e o contato a um toque no WhatsApp. Thiago Piola, farmacêutico de Franca/SP há 12 anos. Projeto R$ 10.000 + R$ 700/mês.',
   '/',
 );
 
-const questions = [
-  [
-    'Como começa e qual é o prazo?',
-    'A conversa inicial é gratuita. Depois, você recebe uma proposta com escopo, prazo e investimento. O trabalho começa após o aceite; o prazo depende das páginas, materiais e aprovações combinados.',
-  ],
-  [
-    'O que está incluído no investimento?',
-    'A implantação cria o site; a recorrência cobre manutenção e as entregas do plano. Anúncios, redes sociais, domínio e ferramentas externas só entram quando previstos na proposta. Projetos avulsos também podem ser avaliados.',
-  ],
-  [
-    'E se eu já tiver um site ou quiser cancelar?',
-    'Avaliamos o que pode ser aproveitado. Propriedade dos arquivos, acessos, renovação e cancelamento são definidos na proposta e no contrato antes do aceite.',
-  ],
-];
-
 export default function Home() {
   return (
-    <div className="studio-home home-focused">
-      <section className="studio-hero hero" aria-labelledby="home-title">
-        <div className="container studio-hero-grid">
-          <div className="studio-hero-copy">
-            <p className="studio-kicker">
-              <span /> Sites profissionais · Franca e todo o Brasil
+    <div className="rv-home">
+      {/* 1. Hero — preto */}
+      <section className="rv-hero" aria-labelledby="home-title" data-hero>
+        <div className="rv-wrap rv-hero-grid">
+          <div className="rv-hero-copy">
+            <p className="rv-selo">
+              Farmacêutico • Franca/SP • {thiago.anosDeBalcao} anos de balcão
             </p>
             <h1 id="home-title">
-              Seu negócio bem apresentado. <span>O contato mais fácil.</span>
+              Seu negócio bem apresentado.{' '}
+              <span className="rv-linha">
+                O <em>contato</em> mais fácil.
+              </span>
             </h1>
-            <p className="studio-hero-description">
-              Criamos sites para pequenas empresas, com busca local e WhatsApp.
-              Escopo e investimento definidos antes de começar.
+            <p className="rv-hero-sub">
+              Site profissional para o seu negócio local vender mais — do balcão
+              ao WhatsApp em um toque.
             </p>
-            <div className="studio-hero-actions">
-              <Link
-                className="button studio-primary"
-                href="/diagnostico"
-                data-event="click_cta_diagnostico"
+            <div className="rv-hero-acao">
+              <a
+                className="rv-btn rv-btn-amarelo rv-btn-grande"
+                href="/go/whatsapp?src=hero"
+                data-event="click_cta_proposta"
               >
-                Conversar sobre meu projeto <span aria-hidden="true">↗</span>
-              </Link>
-              <a className="studio-project-link" href="#trabalhos">
-                Ver trabalhos publicados <span aria-hidden="true">↓</span>
+                Pedir proposta
+              </a>
+              <a className="rv-hero-zap" href="/go/whatsapp?src=hero_numero">
+                WhatsApp {WHATSAPP_DISPLAY}
               </a>
             </div>
-            <p className="studio-hero-assurance">
-              Conversa inicial gratuita. Proposta antes da contratação.
-            </p>
           </div>
-          <HeroOrbit />
-        </div>
-      </section>
-
-      <section
-        id="trabalhos"
-        className="subscription-section container studio-work"
-        aria-labelledby="portfolio-title"
-      >
-        <div className="home-section-heading">
-          <h2 id="portfolio-title">Projetos no ar.</h2>
-          <Link className="text-link" href="/casos">
-            Ver escopos e contexto ↗
-          </Link>
-        </div>
-        <div className="studio-projects">
-          {portfolio.map((project) => (
-            <a
-              className={`studio-project studio-project-${project.id}`}
-              key={project.id}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Abrir ${project.title}, em nova aba`}
-            >
-              <div className="studio-project-visual" aria-hidden="true">
-                <span className="studio-project-wordmark">{project.title}</span>
-                <span className="studio-project-open">Visitar site ↗</span>
-              </div>
-              <div className="studio-project-caption">
-                <h3>{project.category}</h3>
-              </div>
-            </a>
-          ))}
-        </div>
-        <p className="subscription-evidence-note">
-          Projetos próprios publicados. As capas identificam os sites; não são
-          capturas de tela nem casos de resultado comercial.
-        </p>
-      </section>
-
-      <section
-        id="planos"
-        className="subscription-plans-section studio-plans"
-        aria-labelledby="pricing-title"
-      >
-        <div className="container">
-          <div className="home-section-heading">
-            <div>
-              <h2 id="pricing-title">Seu site. O cuidado continua.</h2>
-              <p>
-                Implantação para começar. Manutenção e entregas para continuar.
-              </p>
-            </div>
-            <Link className="text-link" href="/planos">
-              Comparar escopos e condições ↗
-            </Link>
-          </div>
-          <Pricing compact />
-        </div>
-      </section>
-
-      <section
-        className="subscription-section container subscription-faq"
-        aria-labelledby="faq-title"
-      >
-        <div>
-          <h2 id="faq-title">Antes de começar.</h2>
-          <Link href="/faq" className="text-link">
-            Todas as dúvidas ↗
-          </Link>
-        </div>
-        <div className="faq-list">
-          {questions.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div>
-                <p>{answer}</p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-contact" aria-labelledby="contact-title">
-        <div className="container">
-          <div>
-            <h2 id="contact-title">Vamos falar do seu site?</h2>
-            <p>
-              Conte o que sua empresa precisa. O próximo passo é uma proposta.
-            </p>
-          </div>
-          <Link
-            className="button studio-primary"
-            href="/diagnostico"
-            data-event="click_cta_diagnostico"
+          <aside
+            className="rv-ficha sombra-dura"
+            aria-label="Resumo em 10 segundos"
           >
-            Conversar sobre meu projeto <span aria-hidden="true">↗</span>
-          </Link>
+            <p className="rv-ficha-topo">Em 10 segundos</p>
+            <dl>
+              <div>
+                <dt>Quem</dt>
+                <dd>Thiago Piola, farmacêutico de Franca</dd>
+              </div>
+              <div>
+                <dt>O quê</dt>
+                <dd>Site profissional para negócio local</dd>
+              </div>
+              <div>
+                <dt>Quanto</dt>
+                <dd className="rv-ficha-preco">
+                  R$ 10.000 <span>+ R$ 700/mês</span>
+                </dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </section>
+
+      {/* 2. Quem é o Thiago — branco */}
+      <section
+        id="thiago"
+        className="rv-secao rv-branco"
+        aria-labelledby="thiago-title"
+      >
+        <div className="rv-wrap rv-thiago">
+          <figure className="rv-thiago-foto">
+            {thiago.foto ? (
+              <img
+                src={thiago.foto}
+                alt="Thiago Piola, farmacêutico e fundador da Rei das Vendas"
+                width="560"
+                height="700"
+              />
+            ) : (
+              <div
+                className="rv-thiago-monograma sombra-dura"
+                aria-hidden="true"
+              >
+                <span>TP</span>
+              </div>
+            )}
+            <figcaption>
+              {thiago.nome} · {thiago.crf}
+            </figcaption>
+          </figure>
+          <div className="rv-thiago-texto">
+            <h2 id="thiago-title">
+              Antes de ser dono, eu sou <mark>vendedor.</mark>
+            </h2>
+            <p>Sou farmacêutico há {thiago.anosDeBalcao} anos, em Franca.</p>
+            <p>No balcão, aprendi que venda boa começa ouvindo.</p>
+            <p>
+              Criei a Rei das Vendas para levar esse atendimento ao site do
+              comércio local.
+            </p>
+            <ul className="rv-selos" aria-label="Credenciais">
+              <li>{thiago.crf}</li>
+              <li>{thiago.anosDeBalcao} anos de balcão</li>
+              <li>{thiago.reconhecimento}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Oferta única — preto */}
+      <Oferta />
+
+      {/* 4. Projetos — branco */}
+      <section
+        id="projetos"
+        className="rv-secao rv-branco"
+        aria-labelledby="projetos-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="projetos-title" className="rv-titulo">
+            O padrão de entrega que você recebe.
+          </h2>
+          {demonstracoes.length > 0 ? (
+            <>
+              <p className="rv-aviso">
+                Demonstrações com negócios reais de Franca — não são clientes
+                ainda.
+              </p>
+              <ol className="rv-projetos">
+                {demonstracoes.map((demo, index) => (
+                  <li key={demo.id} className="rv-projeto">
+                    <div className="rv-projeto-capa" aria-hidden="true">
+                      <span>{demo.nome}</span>
+                    </div>
+                    <div className="rv-projeto-info">
+                      <p className="rv-selo">
+                        Demonstração — negócio real de Franca
+                      </p>
+                      <h3>
+                        <span className="rv-projeto-num">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>{' '}
+                        {demo.nome}
+                      </h3>
+                      <p>{demo.segmento}</p>
+                      <p>{demo.endereco}</p>
+                      <p>
+                        Google: nota {demo.notaGoogle.toLocaleString('pt-BR')} ·{' '}
+                        {demo.avaliacoesGoogle} avaliações
+                      </p>
+                      <a
+                        className="rv-btn rv-btn-linha"
+                        href={demo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ver projeto
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <>
+              <p className="rv-aviso">
+                Projetos próprios do Thiago, no ar. Não são casos de cliente.
+              </p>
+              <ol className="rv-projetos">
+                {portfolio.map((project, index) => (
+                  <li key={project.id} className="rv-projeto">
+                    <div className="rv-projeto-capa" aria-hidden="true">
+                      <span>{project.title}</span>
+                    </div>
+                    <div className="rv-projeto-info">
+                      <p className="rv-selo">Projeto próprio no ar</p>
+                      <h3>
+                        <span className="rv-projeto-num">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>{' '}
+                        {project.title}
+                      </h3>
+                      <p>{project.category}.</p>
+                      <a
+                        className="rv-btn rv-btn-linha"
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Ver projeto ${project.title}, em nova aba`}
+                      >
+                        Ver projeto
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* 5. Como funciona — preto */}
+      <section className="rv-secao rv-preto" aria-labelledby="como-title">
+        <div className="rv-wrap">
+          <h2 id="como-title" className="rv-titulo">
+            Como <mark>funciona.</mark>
+          </h2>
+          <ol className="rv-passos">
+            {passos.map((passo) => (
+              <li key={passo.numero}>
+                <span className="rv-passo-num" aria-hidden="true">
+                  {passo.numero}
+                </span>
+                <div>
+                  <h3>{passo.titulo}</h3>
+                  <p>{passo.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 6. Dúvidas — branco */}
+      <section
+        id="duvidas"
+        className="rv-secao rv-branco"
+        aria-labelledby="duvidas-title"
+      >
+        <div className="rv-wrap rv-duvidas">
+          <h2 id="duvidas-title" className="rv-titulo">
+            Dúvidas frequentes.
+          </h2>
+          <div className="rv-faq">
+            {duvidas.map((item, index) => (
+              <details key={item.pergunta} open={index === 0}>
+                <summary>{item.pergunta}</summary>
+                <p>{item.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CTA final — amarelo */}
+      <section className="rv-cta-final" aria-labelledby="cta-title">
+        <div className="rv-wrap">
+          <h2 id="cta-title">Vamos falar do seu negócio?</h2>
+          <a
+            className="rv-btn rv-btn-preto rv-btn-grande"
+            href="/go/whatsapp?src=cta_final"
+            data-event="click_cta_whatsapp"
+          >
+            Chamar no WhatsApp — {WHATSAPP_DISPLAY}
+          </a>
+        </div>
+      </section>
+
+      <JsonLd data={homeSchema()} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          '@id': SITE + '/#faq',
+          mainEntity: duvidas.map((item) => ({
+            '@type': 'Question',
+            name: item.pergunta,
+            acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+          })),
+        }}
+      />
     </div>
   );
 }

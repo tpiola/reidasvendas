@@ -15,28 +15,46 @@ import '@/styles/subscriptions.css';
 import '@/styles/commercial-flow.css';
 import '@/styles/subscription-journey.css';
 import '@/styles/studio.css';
-const sora = localFont({
-  src: '../public/fonts/sora-latin.woff2',
+import '@/styles/rei.css';
+const archivoBlack = localFont({
+  src: '../public/fonts/archivo-black-latin.woff2',
   display: 'swap',
-  weight: '400 700',
-  variable: '--font-sora',
+  weight: '900',
+  variable: '--font-archivo-black',
+  fallback: ['Arial Black', 'Impact'],
+});
+const archivo = localFont({
+  src: '../public/fonts/archivo-700-latin.woff2',
+  display: 'swap',
+  weight: '700',
+  variable: '--font-archivo',
   fallback: ['Arial'],
+});
+const inter = localFont({
+  src: [
+    { path: '../public/fonts/inter-400-latin.woff2', weight: '400' },
+    { path: '../public/fonts/inter-700-latin.woff2', weight: '700' },
+  ],
+  display: 'swap',
+  preload: false,
+  variable: '--font-inter',
+  fallback: ['system-ui', 'Arial'],
 });
 export const metadata: Metadata = {
   ...meta(
-    'Sites por assinatura e SEO local em Franca',
-    'Site profissional, SEO local, WhatsApp rastreado e manutenção contínua para pequenos negócios em Franca/SP. Conheça os planos e seus limites.',
+    'Site profissional para negócio local em Franca',
+    'Site profissional para o seu negócio local vender mais, do balcão ao WhatsApp em um toque. Thiago Piola, farmacêutico de Franca/SP. R$ 10.000 + R$ 700/mês.',
   ),
   metadataBase: new URL(SITE),
   title: {
-    default: 'Rei das Vendas | Sites por assinatura em Franca',
+    default: 'Rei das Vendas | Site profissional para negócio local em Franca',
     template: '%s | Rei das Vendas',
   },
   applicationName: 'Rei das Vendas',
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: [{ url: '/logo/original-favicon.svg', type: 'image/svg+xml' }],
-    apple: '/icons/original-apple-touch-icon.png',
+    icon: [{ url: '/logo/rei-mark-amarelo.svg', type: 'image/svg+xml' }],
+    apple: '/icons/rei-apple-touch-icon.png',
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -52,7 +70,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#101920',
+  themeColor: '#0A0A0A',
   colorScheme: 'light',
 };
 export default function RootLayout({
@@ -61,8 +79,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
-      <body className={sora.variable}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${archivoBlack.variable} ${archivo.variable} ${inter.variable}`}
+    >
+      <body>
         <a href="#main-content" className="skip-link">
           Ir para o conteúdo
         </a>

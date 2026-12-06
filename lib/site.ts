@@ -24,7 +24,7 @@ export function metadata(
           url: SITE + '/og/og-1200x630.png',
           width: 1200,
           height: 630,
-          alt: 'Rei das Vendas — presença digital com continuidade',
+          alt: 'Rei das Vendas — site profissional para negócio local',
         },
       ],
     },
@@ -42,10 +42,11 @@ export const organization = {
   '@id': SITE + '/#organization',
   name: NAME,
   url: SITE,
-  logo: SITE + '/logo/original-mark.svg',
+  logo: SITE + '/logo/rei-mark-amarelo.svg',
   telephone: '+5516992333344',
+  founder: { '@id': SITE + '/#thiago' },
   description:
-    'Sites por assinatura, SEO local, WhatsApp comercial e melhoria contínua da presença digital de pequenos e médios negócios em Franca/SP e no Brasil.',
+    'Sites profissionais para negócios locais de Franca/SP venderem mais, com WhatsApp a um toque. Fundada por Thiago Piola, farmacêutico há 12 anos.',
   areaServed: [
     { '@type': 'City', name: 'Franca' },
     { '@type': 'Country', name: 'Brasil' },
@@ -67,5 +68,81 @@ export function breadcrumb(items: { name: string; path: string }[]) {
       name: x.name,
       item: SITE + x.path,
     })),
+  };
+}
+
+/** Schema da home: serviço local, fundador e oferta única (Design System v1.0). */
+export function homeSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        '@id': SITE + '/#servico',
+        name: NAME,
+        url: SITE,
+        image: SITE + '/og/og-1200x630.png',
+        logo: SITE + '/logo/rei-mark-amarelo.svg',
+        telephone: '+5516992333344',
+        description:
+          'Site profissional para negócio local vender mais, do balcão ao WhatsApp em um toque.',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Franca',
+          addressRegion: 'SP',
+          addressCountry: 'BR',
+        },
+        areaServed: [
+          { '@type': 'City', name: 'Franca' },
+          { '@type': 'State', name: 'São Paulo' },
+        ],
+        founder: { '@id': SITE + '/#thiago' },
+        parentOrganization: { '@id': SITE + '/#organization' },
+        makesOffer: {
+          '@type': 'Offer',
+          '@id': SITE + '/#oferta',
+          name: 'Projeto Rei das Vendas',
+          description:
+            'Site profissional para negócio local, com mensalidade de manutenção. Escopo e condições por escrito na proposta.',
+          url: SITE + '/planos',
+          priceCurrency: 'BRL',
+          price: '10000',
+          priceSpecification: [
+            {
+              '@type': 'UnitPriceSpecification',
+              name: 'Projeto',
+              price: '10000',
+              priceCurrency: 'BRL',
+            },
+            {
+              '@type': 'UnitPriceSpecification',
+              name: 'Mensalidade',
+              price: '700',
+              priceCurrency: 'BRL',
+              referenceQuantity: {
+                '@type': 'QuantitativeValue',
+                value: 1,
+                unitCode: 'MON',
+              },
+            },
+          ],
+          seller: { '@id': SITE + '/#organization' },
+        },
+      },
+      {
+        '@type': 'Person',
+        '@id': SITE + '/#thiago',
+        name: 'Thiago Piola',
+        jobTitle: 'Farmacêutico e fundador da Rei das Vendas',
+        homeLocation: { '@type': 'City', name: 'Franca' },
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'CRF/SP 58.519',
+          credentialCategory: 'Registro profissional de farmacêutico',
+        },
+        award: 'Finalista do Farmacêutico Notável RD Saúde 2025',
+        sameAs: ['https://thiagopiola.com.br/'],
+      },
+    ],
   };
 }

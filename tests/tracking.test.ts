@@ -220,7 +220,7 @@ describe('subscription event boundaries and dimensions', () => {
 });
 
 describe('deterministic WhatsApp destination', () => {
-  it('uses a fixed number and safe plan/cycle language without claiming payment', async () => {
+  it('maps legacy plan links to the single offer without claiming payment', async () => {
     const m = await import('../lib/whatsapp');
     const url = m.whatsappDestination({
       src: 'obrigado',
@@ -232,8 +232,9 @@ describe('deterministic WhatsApp destination', () => {
     });
     expect(url.origin + url.pathname).toBe('https://wa.me/5516992333344');
     expect(url.searchParams.get('text')).toContain(
-      'plano Escala, no ciclo mensal',
+      'projeto Rei das Vendas (R$ 10.000 + R$ 700/mês)',
     );
+    expect(url.searchParams.get('text')).not.toMatch(/Escala|mensal|497|997/);
     expect(url.searchParams.get('text')).toContain('Google');
     expect(url.searchParams.get('text')).not.toContain('private-value');
     expect(url.searchParams.get('text')).not.toMatch(
@@ -285,9 +286,8 @@ describe('WhatsApp HTTP route degrades without blocking contact', () => {
     expect(response.status).toBe(302);
     const target = new URL(response.headers.get('location')!);
     expect(target.origin + target.pathname).toBe('https://wa.me/5516992333344');
-    expect(target.searchParams.get('text')).toContain(
-      'plano Profissional, no ciclo anual',
-    );
+    expect(target.searchParams.get('text')).toContain('R$ 10.000 + R$ 700/mês');
+    expect(target.searchParams.get('text')).not.toContain('Profissional');
     expect(response.headers.get('cache-control')).toContain('no-store');
     expect(after).not.toHaveBeenCalled();
   });
