@@ -4,13 +4,13 @@ export const subscriptionSolutions = [
     name: 'Site para pequenos negócios',
     title: 'Um site claro para quem precisa escolher sua empresa.',
     description:
-      'Site por assinatura para pequenos e médios negócios: oferta bem explicada, navegação rápida no celular, busca local e próximo passo no WhatsApp.',
+      'Site profissional com mensalidade para pequenos negócios: oferta bem explicada, navegação rápida no celular, busca local e próximo passo no WhatsApp.',
     problem:
       'Seu cliente encontra o perfil nas redes, procura mais informações e não entende o serviço, a região ou como pedir um orçamento. A venda perde contexto antes da primeira conversa.',
     mechanism:
       'Organizamos serviços, dúvidas, área de atendimento e chamadas para contato em páginas próprias. Testamos o caminho no celular e acompanhamos o que precisa melhorar após a publicação.',
     includes: [
-      'Arquitetura de páginas conforme o plano, com oferta e contato claros.',
+      'Arquitetura de páginas conforme a proposta, com oferta e contato claros.',
       'Desenvolvimento responsivo, metadados, sitemap e base de acessibilidade.',
       'WhatsApp contextual e formulário quando o recebimento estiver configurado.',
       'Manutenção e ajustes mensais dentro do limite contratado.',
@@ -65,9 +65,9 @@ export const subscriptionSolutions = [
       'Usamos um redirect próprio do site para abrir a conversa com contexto. No processo comercial, definimos qualificação, responsável e próxima ação. Automação depende de ferramenta, permissão e escopo aprovado.',
     includes: [
       'Botões acessíveis e telefone clicável nos pontos de decisão.',
-      'Mensagem pré-preenchida conforme página e plano de interesse.',
+      'Mensagem pré-preenchida conforme a página de origem.',
       'Medição de clique condicionada ao consentimento; mensagem enviada não é presumida.',
-      'Orientação de rotina e roteiro inicial de atendimento conforme plano.',
+      'Orientação de rotina e roteiro inicial de atendimento conforme a proposta.',
     ],
     excludes:
       'Disparos em massa, listas compradas, ferramentas não oficiais e promessa de mensagem recebida pelo simples clique não estão incluídos. API oficial e CRM têm contratação própria quando necessários.',
@@ -94,7 +94,7 @@ export const subscriptionSolutions = [
       'Definimos etapas simples e conectamos o recebimento de pedidos ao CRM aprovado. A confirmação do formulário só aparece quando o sistema confirma a criação. Cada usuário acessa apenas os registros permitidos.',
     includes: [
       'Modelo de etapas: novo, qualificação, proposta, ganho ou perdido.',
-      'Campos de origem, plano de interesse, responsável e próxima ação.',
+      'Campos de origem, serviço de interesse, responsável e próxima ação.',
       'Integração e permissões avaliadas na proposta; licença separada quando cobrada.',
       'Indicadores de volume e qualidade com definição antes da leitura.',
     ],
@@ -116,15 +116,15 @@ export const subscriptionSolutions = [
     name: 'Manutenção de site',
     title: 'Publicar é o começo da responsabilidade.',
     description:
-      'Manutenção de site por assinatura: correções, testes de contato, ajustes limitados e acompanhamento técnico. Escopo e suporte definidos antes da contratação.',
+      'Manutenção de site na mensalidade: correções, testes de contato, ajustes limitados e acompanhamento técnico. Escopo e suporte definidos antes da contratação.',
     problem:
       'Telefone antigo, formulário que ninguém confere e serviço desatualizado afastam o cliente. Um site pode estar no ar e ainda assim falhar no momento do orçamento.',
     mechanism:
-      'Mantemos uma rotina de conferência técnica e uma fila de ajustes com limite por plano. Mudanças com risco passam por teste e podem ser revertidas. Solicitações maiores recebem escopo separado.',
+      'Mantemos uma rotina de conferência técnica e uma fila de ajustes com limite definido na proposta. Mudanças com risco passam por teste e podem ser revertidas. Solicitações maiores recebem escopo separado.',
     includes: [
       'Verificação de rotas, links e caminhos de contato.',
       'Correções de defeitos no escopo entregue e manutenção das dependências.',
-      'Ajustes de conteúdo em unidades de até 20 minutos, conforme o plano.',
+      'Ajustes pequenos de texto, foto e informação, conforme a proposta.',
       'Histórico de alterações e revisão mensal dos pontos combinados.',
     ],
     excludes:
@@ -133,7 +133,7 @@ export const subscriptionSolutions = [
       'Peça o registro do que foi revisado e corrigido. Disponibilidade, prazo de atendimento e restauração só podem ser afirmados quando medidos e contratados.',
     question: 'Posso acumular ajustes para uma reformulação?',
     answer:
-      'O plano deve definir validade e uso das unidades. Uma reformulação ou uma integração nova não se torna um ajuste pequeno por consumir várias unidades: recebe análise e proposta próprias.',
+      'A proposta define o que cabe na mensalidade. Uma reformulação ou uma integração nova não é ajuste pequeno: recebe análise e proposta próprias.',
     related: [
       'sites-para-pequenos-negocios',
       'seo-local-franca',
