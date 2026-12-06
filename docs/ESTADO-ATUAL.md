@@ -11,7 +11,9 @@ Pedido do dono (Thiago Piola) em 06/12/2026: reformar o site com o Design System
 - Logo: mesmo símbolo da coroa, recolorido em public/logo/rei-mark*.svg (originais preservados). Ícones e imagem OG regenerados. Fonte Sora removida.
 - Next 16.4.2 → 16.4.6 (patch) para zerar 7 avisos moderados do pnpm audit --prod.
 - Validação local: check, lint, 59 testes unitários, build, audit --prod sem vulnerabilidades, 35 E2E (axe em home, /planos, /checkout e rotas públicas; 320–1440 px), orçamento aprovado. Lighthouse mobile de laboratório (390 px, preset perf): home 95–97, /planos 87–96, /diagnóstico 95–97; LCP 1,7–1,8 s, CLS 0. Inter 500 removida e Inter sem preload para o título carregar primeiro. Sem alegação de dados de campo.
-- Publicação só declarada após deployment READY e conferência do domínio.
+- Publicação confirmada: PR #100 integrado em main (3d13b17). Vercel READY e www.reidasvendas.com.br conferido com a nova home, /planos com R$ 10.000 + R$ 700/mês, apex 308 para www e link antigo de plano levando à mensagem da oferta única.
+- Complemento (PR #102, 3616150): páginas de solução, artigos e simulador deixam de pedir "comparar os planos" e apontam para a oferta única; textos de solução trocam "plano"/"unidades por plano" por "proposta"/"mensalidade".
+- Não alterados nesta rodada: texto de privacidade sobre escolha de plano e pagamentos (jurídico, aguarda revisão do dono) e "Garantia de 30 dias" em termos e /obrigado.
 
 ## Home objetiva — 30/10/2026
 
