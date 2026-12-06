@@ -32,21 +32,17 @@ export default function Page() {
           Garantia de 30 dias. As condições aplicáveis constam na proposta. Este
           texto não amplia nem restringe direitos legais do contratante.
         </p>
-        <h2>Oferta de assinatura em validação</h2>
+        <h2>Oferta</h2>
         <p>
-          Os planos recorrentes apresentados são uma proposta de oferta. A
-          implantação é separada da mensalidade. O ciclo anual proposto tem
-          cobrança anual única e desconto de 8% somente sobre as 12
-          mensalidades; a equivalência mensal não é parcelamento. A proposta
-          final deve informar escopo, custo total, vencimentos, renovação,
-          suporte e dependências.
+          A Rei das Vendas tem uma oferta só: R$ 10.000 pelo projeto do site e
+          R$ 700 por mês de manutenção. A proposta final informa escopo, prazo,
+          vencimentos, renovação, suporte e dependências.
         </p>
         <p>
-          Antes de contratar, é obrigatório definir prazo mínimo, cancelamento,
-          data de corte, eventual restituição, acesso ao domínio, exportação do
-          site, licenças e transição de dados. Essas condições não são
-          presumidas. O checkout fica indisponível enquanto oferta, termos e
-          provedor não estiverem configurados e aprovados pela operação.
+          Antes de contratar, ficam definidos por escrito prazo mínimo,
+          cancelamento, data de corte, acesso ao domínio, exportação do site,
+          licenças e transição de dados. Essas condições não são presumidas. O
+          site não realiza cobrança: a contratação começa pela proposta.
         </p>
         <p>
           A confirmação de assinatura e pagamento depende do provedor e da
@@ -86,7 +82,9 @@ export default function Page() {
           respeitados os direitos aplicáveis do consumidor.
         </p>
         <p>
-          <Link href="/privacidade">Leia também a política de privacidade.</Link>
+          <Link href="/privacidade">
+            Leia também a política de privacidade.
+          </Link>
         </p>
       </div>
     </PageShell>

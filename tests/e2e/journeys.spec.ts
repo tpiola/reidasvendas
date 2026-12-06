@@ -272,19 +272,16 @@ test('keyboard and reduced motion keep navigation and reading available', async 
     name: 'Navegação principal',
     exact: true,
   });
-  await expect(navigation.getByRole('link')).toHaveCount(3);
-  const work = page.getByRole('link', {
-    name: 'Ver trabalhos publicados',
-    exact: true,
-  });
+  await expect(navigation.getByRole('link')).toHaveCount(4);
+  const work = navigation.getByRole('link', { name: 'Projetos', exact: true });
   await work.focus();
   await work.press('Enter');
-  await expect(page).toHaveURL(/#trabalhos$/);
-  const faq = page.locator('.subscription-faq details').first();
+  await expect(page).toHaveURL(/#projetos$/);
+  const faq = page.locator('#duvidas details').nth(1);
   await faq.locator('summary').focus();
   await faq.locator('summary').press('Enter');
   await expect(faq).toHaveAttribute('open', '');
-  await expect(faq).toContainText('O trabalho começa após o aceite');
+  await expect(faq).toContainText('Site no ar, revisão');
   await faq.locator('summary').press('Space');
   await expect(faq).not.toHaveAttribute('open', '');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

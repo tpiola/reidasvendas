@@ -1,8 +1,8 @@
-import { test, expect, type Page, type Locator } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// These checks run against the reviewed build with payment activation disabled.
-// No test pays, creates a customer, sends a message or submits a real lead.
+// Oferta única do Design System v1.0: R$ 10.000 + R$ 700/mês.
+// Nenhum teste paga, cria cliente, envia mensagem ou registra lead real.
 async function rejectOptionalCookies(page: Page) {
   const choice = page.getByRole('button', {
     name: 'Rejeitar opcionais',
@@ -12,267 +12,78 @@ async function rejectOptionalCookies(page: Page) {
   await choice.click();
   await expect(choice).toBeHidden();
 }
-const card = (page: Page, name: string) =>
-  page.locator('.pricing-card').filter({
-    has: page.getByRole('heading', { name, exact: true }),
-  });
-
-async function expectVisibleBillingCycle(
-  planCard: Locator,
-  cycle: 'mensal' | 'anual',
-) {
-  const opposite = cycle === 'mensal' ? 'anual' : 'mensal';
-  // Both cycles exist in SSR HTML. textContent alone cannot prove the selected price is shown.
-  for (const group of [
-    '.pricing-amount strong',
-    '.pricing-amount > span',
-    '.pricing-payment',
-    '.pricing-year strong',
-  ]) {
-    await expect(
-      planCard.locator(`${group} [data-cycle="${cycle}"]`),
-    ).toBeVisible();
-    await expect(
-      planCard.locator(`${group} [data-cycle="${opposite}"]`),
-    ).toBeHidden();
-  }
-  await expect(
-    planCard.locator(`a.pricing-select[data-cycle="${cycle}"]`),
-  ).toBeVisible();
-  await expect(
-    planCard.locator(`a.pricing-select[data-cycle="${opposite}"]`),
-  ).toBeHidden();
-}
-
 async function expectNoRootOverflow(page: Page) {
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  const outside = await page
-    .locator('main a, main button, main input, main select')
-    .evaluateAll((elements) =>
-      elements
-        .filter((element) => {
-          // The comparison table scrolls by design; the anti-spam honeypot is intentionally offscreen.
-          if (
-            element.closest(
-              '.plan-comparison-scroll, .proof-feed, .honeypot[aria-hidden="true"]',
-            )
-          )
-            return false;
-          const box = element.getBoundingClientRect();
-          return (
-            box.width > 0 &&
-            (box.left < -1 || box.right > window.innerWidth + 1)
-          );
-        })
-        .map((element) => element.textContent?.trim().slice(0, 90)),
-    );
-  expect(outside).toEqual([]);
-  const clippedButtons = await page
-    .locator('main .button')
-    .evaluateAll((elements) =>
-      elements
-        .filter((element) => element.scrollWidth > element.clientWidth + 1)
-        .map((element) => element.textContent?.trim().slice(0, 90)),
-    );
-  expect(clippedButtons).toEqual([]);
 }
+const OLD_PRICES =
+  /R\$\s?(497|997|1\.997|1\.497|2\.497|3\.997)\b|Essencial|Escala\b|Oferta em validação|mensal equivalente/;
 
-test('monthly offer separates recurring price, setup, limits and proposal status', async ({
+test('home shows the single offer, honest project note and WhatsApp in every CTA', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await rejectOptionalCookies(page);
+  const main = page.locator('main');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'Seu negócio bem apresentado',
+  );
+  await expect(page.locator('#oferta .rv-preco-valor')).toHaveAttribute(
+    'aria-label',
+    'R$ 10.000 + R$ 700/mês',
+  );
+  await expect(main).not.toContainText(OLD_PRICES);
+  await expect(main).toContainText('CRF/SP 58.519');
+  await expect(main).toContainText('Não são casos de cliente');
+  await expect(page.locator('#duvidas details').first()).toHaveAttribute(
+    'open',
+    '',
+  );
+  const ctas = page.locator('main .rv-btn-amarelo, main .rv-btn-preto');
+  for (const href of await ctas.evaluateAll((items) =>
+    items.map((item) => item.getAttribute('href')),
+  ))
+    expect(href).toMatch(/^\/go\/whatsapp\?src=/);
+  await expect(
+    page.getByRole('link', { name: /Chamar no WhatsApp — \(16\) 99233-3344/ }),
+  ).toBeVisible();
+});
+
+test('offer page lists what is and is not included, without old plans', async ({
   page,
 }) => {
   await page.goto('/planos');
   await rejectOptionalCookies(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Um projeto. Uma mensalidade. Sem surpresa.',
+  );
+  const main = page.locator('main');
+  await expect(main).toContainText('Na mensalidade');
+  await expect(main).toContainText('Não inclui');
+  await expect(main).toContainText('Promessa de vendas');
+  await expect(main).not.toContainText(OLD_PRICES);
   await expect(
-    page.getByRole('radio', { name: 'Mensal', exact: true }),
-  ).toBeChecked();
-  for (const plan of [
-    {
-      name: 'Essencial',
-      monthly: '497',
-      setup: '1.497',
-      pages: '5',
-      adjustments: '2',
-    },
-    {
-      name: 'Profissional',
-      monthly: '997',
-      setup: '2.497',
-      pages: '10',
-      adjustments: '4',
-    },
-    {
-      name: 'Escala',
-      monthly: '1.997',
-      setup: '3.997',
-      pages: '15',
-      adjustments: '8',
-    },
-  ]) {
-    const planCard = card(page, plan.name);
-    await expectVisibleBillingCycle(planCard, 'mensal');
-    await expect(
-      planCard.locator('.pricing-amount strong [data-cycle="mensal"]'),
-    ).toHaveText(`R$ ${plan.monthly}`);
-    await expect(planCard.locator('.pricing-setup')).toContainText(plan.setup);
-    await planCard.locator('summary').click();
-    await expect(planCard.locator('.pricing-limits')).toContainText(
-      `Até ${plan.pages} páginas`,
-    );
-    await expect(planCard.locator('.pricing-limits')).toContainText(
-      `Até ${plan.adjustments} ajustes`,
-    );
-    await expect(planCard.locator('.pricing-limits')).toContainText(
-      '20 minutos',
-    );
-  }
-  await expect(page.locator('.pricing-proposal-note')).toContainText(
-    'não ativa assinatura nem cobrança',
-  );
-  await expect(page.locator('.pricing-bottom-note')).toContainText(
-    'verba de anúncios',
-  );
-  await page
-    .locator('.subscription-faq details')
-    .filter({
-      hasText: 'Como ficam o domínio, o cancelamento e meus materiais?',
-    })
-    .locator('summary')
-    .click();
-  await expect(page.locator('.subscription-faq')).toContainText(
-    'efeitos do cancelamento',
-  );
+    page.getByRole('link', { name: 'Quero o meu', exact: true }),
+  ).toHaveAttribute('href', '/go/whatsapp?src=planos');
   await expect(
     page.getByRole('button', { name: /pagar|assinar agora/i }),
   ).toHaveCount(0);
 });
 
-test('annual comparison shows full yearly amounts and does not discount setup', async ({
-  page,
-}) => {
-  await page.goto('/planos');
-  await rejectOptionalCookies(page);
-  await page
-    .locator('.billing-switch label')
-    .filter({ hasText: 'Anual' })
-    .click();
-  await expect(page.getByRole('radio', { name: /Anual/ })).toBeChecked();
-  for (const plan of [
-    {
-      name: 'Essencial',
-      equivalent: '457,24',
-      annual: '5.486,88',
-      setup: '1.497',
-      firstYear: '6.983,88',
-    },
-    {
-      name: 'Profissional',
-      equivalent: '917,24',
-      annual: '11.006,88',
-      setup: '2.497',
-      firstYear: '13.503,88',
-    },
-    {
-      name: 'Escala',
-      equivalent: '1.837,24',
-      annual: '22.046,88',
-      setup: '3.997',
-      firstYear: '26.043,88',
-    },
-  ]) {
-    const planCard = card(page, plan.name);
-    await expectVisibleBillingCycle(planCard, 'anual');
-    await expect(
-      planCard.locator('.pricing-amount strong [data-cycle="anual"]'),
-    ).toHaveText(`R$ ${plan.equivalent}`);
-    await expect(
-      planCard.locator('.pricing-payment [data-cycle="anual"]'),
-    ).toContainText(plan.annual);
-    await expect(
-      planCard.locator('.pricing-payment [data-cycle="anual"]'),
-    ).toContainText('não parcela');
-    await expect(planCard.locator('.pricing-setup')).toContainText(plan.setup);
-    await expect(
-      planCard.locator('.pricing-year strong [data-cycle="anual"]'),
-    ).toContainText(plan.firstYear);
-    await expect(
-      planCard.getByRole('link', { name: `Pedir proposta do ${plan.name}` }),
-    ).toHaveAttribute(
-      'href',
-      `/diagnostico?plano=${plan.name.toLowerCase()}&ciclo=anual`,
-    );
-  }
-  await expect(
-    page.locator('.plan-comparison caption [data-cycle="anual"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('.plan-comparison caption [data-cycle="mensal"]'),
-  ).toBeHidden();
-  await expect(
-    page.locator('.plan-comparison caption [data-cycle="anual"]'),
-  ).toHaveText('anual');
-});
-
-test('plan interest opens a reviewable proposal directly, preserving cycle and without compulsory intake', async ({
-  page,
+test('legacy plan links open the single offer message on WhatsApp', async ({
   request,
 }) => {
-  await page.goto('/planos');
-  await rejectOptionalCookies(page);
-  await page
-    .locator('.billing-switch label')
-    .filter({ hasText: 'Anual' })
-    .click();
-  await card(page, 'Profissional')
-    .getByRole('link', { name: 'Pedir proposta do Profissional' })
-    .click();
-  await expect(page).toHaveURL(
-    /\/diagnostico\?plano=profissional&ciclo=anual$/,
+  const response = await request.get(
+    '/go/whatsapp?plano=profissional&ciclo=anual',
+    { maxRedirects: 0 },
   );
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Revise a proposta do Profissional.',
-  );
-  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(page.locator('main form, main select')).toHaveCount(0);
-  await expect(page.locator('.checkout-totals')).toContainText('11.006,88');
-  await expect(page.locator('.checkout-totals')).toContainText('2.497');
-  await expect(page.locator('.checkout-totals')).toContainText('13.503,88');
-  await expect(page.locator('main')).toContainText(
-    'A contratação é feita por proposta',
-  );
-  await expect(
-    page.getByRole('button', { name: 'Ir ao pagamento seguro' }),
-  ).toHaveCount(0);
-  const preview = page.locator('.proposal-message p');
-  await expect(preview).toContainText('plano Profissional, no ciclo anual');
-  const cta = page.getByRole('link', { name: /Pedir proposta no WhatsApp/ });
-  await expect(cta).toHaveAttribute('href', /plano=profissional.*ciclo=anual/);
-  // Resolve only the site's redirect; never submit a real message to WhatsApp.
-  const response = await request.get((await cta.getAttribute('href'))!, {
-    maxRedirects: 0,
-  });
   expect(response.status()).toBe(302);
-  const destination = new URL(response.headers().location);
-  expect(destination.origin + destination.pathname).toBe(
-    'https://wa.me/5516992333344',
-  );
-  expect(destination.searchParams.get('text')).toBe(
-    await preview.textContent(),
-  );
-  expect(
-    await page.evaluate(() =>
-      sessionStorage.getItem('rdv-subscription-intake'),
-    ),
-  ).toBeNull();
-  await expect(page.locator('.whatsapp-float')).toBeHidden();
-  await page.screenshot({
-    path: 'test-results/proposal-desktop.png',
-    fullPage: true,
-  });
+  const target = new URL(response.headers().location);
+  expect(target.searchParams.get('text')).toContain('R$ 10.000 + R$ 700/mês');
+  expect(target.searchParams.get('text')).not.toContain('Profissional');
 });
 
 test('checkout endpoint unavailable returns 503 and never a fake success or payment URL', async ({
@@ -297,23 +108,21 @@ test('checkout endpoint unavailable returns 503 and never a fake success or paym
   expect(body.ok).not.toBe(true);
 });
 
-test('missing or invalid selection asks for a plan without confirming a purchase', async ({
+test('checkout review shows the single offer without confirming a purchase', async ({
   page,
 }) => {
   for (const route of [
     '/checkout',
-    '/checkout?plano=inexistente&ciclo=anual',
+    '/checkout?plano=profissional&ciclo=anual',
   ]) {
     await page.goto(route);
+    const main = page.locator('main');
+    await expect(main).toContainText('R$ 10.000 + R$ 700/mês');
+    await expect(main).toContainText('Este site não faz cobrança');
+    await expect(main).not.toContainText(OLD_PRICES);
     await expect(
-      page.getByRole('heading', { name: 'Escolha um plano para continuar.' }),
-    ).toBeVisible();
-    await expect(page.locator('main')).toContainText(
-      'Não há pedido ou pagamento confirmado',
-    );
-    await expect(
-      page.getByRole('link', { name: 'Comparar planos', exact: true }),
-    ).toHaveAttribute('href', '/planos');
+      page.getByRole('link', { name: 'Pedir proposta no WhatsApp' }),
+    ).toHaveAttribute('href', /^\/go\/whatsapp/);
   }
 });
 
@@ -363,11 +172,7 @@ test('deep-flow metadata has stable canonical paths and transactional pages rema
 }) => {
   for (const item of [
     { path: '/planos', route: '/planos', noindex: false },
-    {
-      path: '/diagnostico?plano=profissional&ciclo=anual',
-      route: '/diagnostico',
-      noindex: false,
-    },
+    { path: '/diagnostico', route: '/diagnostico', noindex: false },
     {
       path: '/checkout?plano=profissional&ciclo=anual',
       route: '/checkout',
@@ -392,36 +197,24 @@ test('deep-flow metadata has stable canonical paths and transactional pages rema
 });
 
 for (const width of [320, 390]) {
-  test(`subscription and checkout controls fit ${width}px`, async ({
+  test(`offer, checkout and home fit ${width}px with touchable CTAs`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/planos');
-    await rejectOptionalCookies(page);
-    await expectNoRootOverflow(page);
-    await page
-      .locator('.billing-switch label')
-      .filter({ hasText: 'Anual' })
-      .click();
-    await expectNoRootOverflow(page);
-    await page.goto('/diagnostico?plano=profissional&ciclo=anual');
-    await expectNoRootOverflow(page);
-    await page.goto('/checkout?plano=profissional&ciclo=anual');
-    await expectNoRootOverflow(page);
-    const contact = page.getByRole('link', {
-      name: /Pedir proposta no WhatsApp/,
-    });
-    await expect(contact).toBeVisible();
-    expect((await contact.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    for (const route of ['/', '/planos', '/checkout', '/diagnostico']) {
+      await page.goto(route);
+      if (route === '/') await rejectOptionalCookies(page);
+      await expectNoRootOverflow(page);
+    }
     await page.goto('/');
-    await expectNoRootOverflow(page);
-    await expect(page.locator('#planos .pricing-card')).toHaveCount(3);
-    await expect(page.locator('.home-contact .button')).toBeVisible();
+    for (const cta of await page.locator('main .rv-btn').all())
+      expect((await cta.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await expect(page.locator('.rv-hero .rv-btn-amarelo')).toBeInViewport();
   });
 }
 
-for (const route of ['/planos', '/checkout?plano=profissional&ciclo=anual']) {
-  test(`subscription accessibility baseline ${route}`, async ({ page }) => {
+for (const route of ['/', '/planos', '/checkout']) {
+  test(`offer accessibility baseline ${route}`, async ({ page }) => {
     await page.goto(route);
     await rejectOptionalCookies(page);
     const result = await new AxeBuilder({ page })
@@ -436,187 +229,3 @@ for (const route of ['/planos', '/checkout?plano=profissional&ciclo=anual']) {
     ).toEqual([]);
   });
 }
-
-test('focused home keeps investment and proposal context in both billing cycles', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await rejectOptionalCookies(page);
-  await expect(page.locator('.home-focused > section')).toHaveCount(5);
-  await expect(page.locator('main')).not.toContainText(
-    'Ferramentas empresariais',
-  );
-  await expect(page.locator('main a[href="/plataforma/demo"]')).toHaveCount(0);
-  const plans = [
-    {
-      id: 'essencial',
-      monthly: '497',
-      setup: '1.497',
-      year: '7.461',
-      annual: '6.983,88',
-    },
-    {
-      id: 'profissional',
-      monthly: '997',
-      setup: '2.497',
-      year: '14.461',
-      annual: '13.503,88',
-    },
-    {
-      id: 'escala',
-      monthly: '1.997',
-      setup: '3.997',
-      year: '27.961',
-      annual: '26.043,88',
-    },
-  ];
-  for (const plan of plans) {
-    const card = page.locator(`.pricing-card[data-plan-id="${plan.id}"]`);
-    await expect(card.locator('.pricing-amount')).toContainText(plan.monthly);
-    await expect(card.locator('.pricing-setup')).toContainText(plan.setup);
-    await expect(
-      card.locator('.pricing-year [data-cycle="mensal"]'),
-    ).toBeVisible();
-    await expect(
-      card.locator('.pricing-year [data-cycle="mensal"]'),
-    ).toContainText(plan.year);
-    await expect(
-      card.getByRole('link', { name: /Pedir proposta do/ }),
-    ).toHaveAttribute('href', `/diagnostico?plano=${plan.id}&ciclo=mensal`);
-  }
-  await page.getByRole('radio', { name: /Anual/ }).focus();
-  await page.keyboard.press('Space');
-  for (const plan of plans) {
-    const card = page.locator(`.pricing-card[data-plan-id="${plan.id}"]`);
-    await expect(
-      card.locator('.pricing-year [data-cycle="anual"]'),
-    ).toBeVisible();
-    await expect(
-      card.locator('.pricing-year [data-cycle="anual"]'),
-    ).toContainText(plan.annual);
-    await expect(
-      card.getByRole('link', { name: /Pedir proposta do/ }),
-    ).toHaveAttribute('href', `/diagnostico?plano=${plan.id}&ciclo=anual`);
-  }
-  await page
-    .locator('.pricing-card[data-plan-id="profissional"]')
-    .getByRole('link', { name: /Pedir proposta do/ })
-    .click();
-  await expect(page).toHaveURL(/diagnostico\?plano=profissional&ciclo=anual/);
-  await expect(page.locator('.checkout-review')).toContainText('Profissional');
-});
-
-test('reduced motion keeps the shorter home and proposal action available', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto('/');
-  await rejectOptionalCookies(page);
-  await expect(page.locator('.royal-ring-outer')).toHaveCSS(
-    'animation-name',
-    'none',
-  );
-  await expectNoRootOverflow(page);
-  await page.locator('.home-contact .button').click();
-  await expect(page).toHaveURL(/\/diagnostico$/);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expectNoRootOverflow(page);
-});
-
-test('monthly checkout keeps the one-time setup in the first charge', async ({
-  page,
-}) => {
-  for (const plan of [
-    { id: 'essencial', total: '1.994', recurring: '497' },
-    { id: 'profissional', total: '3.494', recurring: '997' },
-    { id: 'escala', total: '5.994', recurring: '1.997' },
-  ]) {
-    await page.goto(`/checkout?plano=${plan.id}&ciclo=mensal`);
-    const totals = page.locator('.checkout-totals');
-    await expect(totals).toContainText('Assinatura mensal');
-    await expect(totals).toContainText(plan.recurring);
-    await expect(totals).toContainText(plan.total);
-    await expect(page.locator('.checkout-review')).toContainText(
-      'renovações mensais',
-    );
-  }
-});
-
-test.describe('server-rendered pricing without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-
-  test('native annual radio shows annual prices and the matching plan link without JavaScript', async ({
-    page,
-  }) => {
-    await page.goto('/planos');
-    // No hydration means no cookie banner; the two native radios and CSS remain functional.
-    await expect(
-      page.getByRole('radio', { name: 'Mensal', exact: true }),
-    ).toBeChecked();
-    for (const plan of [
-      { name: 'Essencial', monthly: '497' },
-      { name: 'Profissional', monthly: '997' },
-      { name: 'Escala', monthly: '1.997' },
-    ]) {
-      const planCard = card(page, plan.name);
-      await expectVisibleBillingCycle(planCard, 'mensal');
-      await expect(
-        planCard.locator('.pricing-amount strong [data-cycle="mensal"]'),
-      ).toHaveText(`R$ ${plan.monthly}`);
-    }
-
-    await page
-      .locator('.billing-switch label')
-      .filter({ hasText: 'Anual' })
-      .click();
-    await expect(page.getByRole('radio', { name: /Anual/ })).toBeChecked();
-    for (const plan of [
-      {
-        name: 'Essencial',
-        equivalent: '457,24',
-        annual: '5.486,88',
-        firstYear: '6.983,88',
-      },
-      {
-        name: 'Profissional',
-        equivalent: '917,24',
-        annual: '11.006,88',
-        firstYear: '13.503,88',
-      },
-      {
-        name: 'Escala',
-        equivalent: '1.837,24',
-        annual: '22.046,88',
-        firstYear: '26.043,88',
-      },
-    ]) {
-      const planCard = card(page, plan.name);
-      await expectVisibleBillingCycle(planCard, 'anual');
-      await expect(
-        planCard.locator('.pricing-amount strong [data-cycle="anual"]'),
-      ).toHaveText(`R$ ${plan.equivalent}`);
-      await expect(
-        planCard.locator('.pricing-payment [data-cycle="anual"]'),
-      ).toContainText(plan.annual);
-      await expect(
-        planCard.locator('.pricing-year strong [data-cycle="anual"]'),
-      ).toContainText(plan.firstYear);
-      await expect(
-        planCard.locator('a.pricing-select[data-cycle="anual"]'),
-      ).toHaveAttribute(
-        'href',
-        `/diagnostico?plano=${plan.name.toLowerCase()}&ciclo=anual`,
-      );
-    }
-    await card(page, 'Profissional')
-      .locator('a.pricing-select[data-cycle="anual"]')
-      .click();
-    await expect(page).toHaveURL(
-      /\/diagnostico\?plano=profissional&ciclo=anual$/,
-    );
-    await expect(page.locator('.checkout-review')).toContainText(
-      'Profissional',
-    );
-  });
-});

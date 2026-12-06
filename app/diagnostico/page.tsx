@@ -2,36 +2,12 @@
 import { metadata as meta } from '@/lib/site';
 import PageShell from '@/components/PageShell';
 import DiagnosticForm from '@/components/DiagnosticForm';
-import { SubscriptionCheckout } from '@/components/SubscriptionJourney';
-import { selectedSubscription } from '@/lib/subscription-context';
 export const metadata = meta(
   'Diagnóstico comercial em Franca',
   'Conte o cenário da sua empresa. Entenda o próximo passo para site, anúncios, conteúdo e atendimento.',
   '/diagnostico',
 );
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const query = await searchParams;
-  const { plan, cycle } = selectedSubscription(query.plano, query.ciclo);
-  if (plan)
-    return (
-      <PageShell
-        title={`Revise a proposta do ${plan.name}.`}
-        description="Confira escopo e investimento. Depois, peça sua proposta no WhatsApp, sem cadastro ou perguntas obrigatórias."
-        path="/diagnostico"
-      >
-        <SubscriptionCheckout
-          key={plan.id + cycle}
-          planId={plan.id}
-          cycle={cycle}
-          available={false}
-          page="/diagnostico"
-        />
-      </PageShell>
-    );
+export default function Page() {
   return (
     <PageShell
       title="Onde sua venda perde força?"

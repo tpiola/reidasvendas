@@ -1,13 +1,23 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
 import content from '@/data/content.json';
-import { subscriptionFaq } from '@/data/subscription-faq';
-const questions = [...subscriptionFaq, ...content.faq];
+import { duvidas } from '@/data/oferta';
+// A oferta única responde preço, garantia, site atual e domínio; o restante vem do conteúdo editorial.
+const repetidas = [
+  'Vocês garantem vendas ou primeira posição no Google?',
+  'Quanto custa um site ou uma gestão de marketing?',
+  'Meu site atual pode ser aproveitado?',
+  'Quem fica com domínio, contas e materiais?',
+];
+const questions = [
+  ...duvidas.map((d) => ({ question: d.pergunta, answer: d.resposta })),
+  ...content.faq.filter((f) => !repetidas.includes(f.question)),
+];
 import PageShell from '@/components/PageShell';
 import JsonLd from '@/components/JsonLd';
 import { metadata as meta } from '@/lib/site';
 export const metadata = meta(
-  'Dúvidas sobre assinatura, site e continuidade',
-  'Entenda escopo, investimento, prazos, acesso às contas, mídia e acompanhamento antes de contratar.',
+  'Dúvidas sobre o site, o preço e a mensalidade',
+  'Quanto custa, o que a mensalidade cobre, domínio, prazo e atendimento. Respostas diretas antes de contratar.',
   '/faq',
 );
 export default function Page() {

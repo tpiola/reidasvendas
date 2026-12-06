@@ -62,20 +62,16 @@ export type WhatsAppContext = {
   cycle?: unknown;
   score?: string | null;
 } & Attribution;
-const planNames: Record<PlanId, string> = {
-  essencial: 'Essencial',
-  profissional: 'Profissional',
-  escala: 'Escala',
-};
+const OFERTA_MENSAGEM = 'projeto Rei das Vendas (R$ 10.000 + R$ 700/mês)';
 export function whatsappMessage(context: WhatsAppContext = {}): string {
   const plan = sanitizePlanId(context.plan),
     cycle = sanitizeBillingCycle(context.cycle);
   const src = sanitizeMachineValue(context.src) || '';
   const page = sanitizePath(context.page);
-  let intent =
-    'Quero conversar sobre um site para apresentar meu negócio e facilitar o contato dos clientes.';
-  if (plan)
-    intent = `Quero receber uma proposta do plano ${planNames[plan]}${cycle ? `, no ciclo ${cycle}` : ''}. Gostaria de confirmar o escopo, o prazo e as condições antes de contratar.`;
+  let intent = 'Quero uma proposta de site profissional para o meu negócio.';
+  // Links antigos com plano/ciclo continuam funcionando, mas levam à oferta única.
+  if (plan || cycle || src.includes('proposta') || src.includes('oferta'))
+    intent = `Quero receber a proposta do ${OFERTA_MENSAGEM}. Gostaria de confirmar escopo, prazo e condições antes de contratar.`;
   else if (src === 'quiz' && /^[0-3]$/.test(context.score || ''))
     intent = `Fiz a autoavaliação: ${context.score}/3 fundamentos presentes. Quero entender o que priorizar para ter um site que gere leads e vendas.`;
   else if (src.includes('diagnostico') || page === '/diagnostico')
@@ -88,8 +84,7 @@ export function whatsappMessage(context: WhatsAppContext = {}): string {
     intent =
       'Quero conversar sobre social media integrado ao site e ao atendimento.';
   else if (page === '/planos' || src.includes('planos'))
-    intent =
-      'Quero comparar os planos de assinatura para ter um site que gere leads e vendas.';
+    intent = `Quero receber a proposta do ${OFERTA_MENSAGEM}. Gostaria de confirmar escopo, prazo e condições antes de contratar.`;
   else if (page === '/obrigado' || src.includes('obrigado'))
     intent =
       'Quero confirmar o próximo passo para o site da minha empresa. Ainda preciso validar minha contratação com a equipe.';

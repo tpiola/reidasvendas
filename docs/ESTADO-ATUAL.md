@@ -1,5 +1,18 @@
 # Estado atual — Rei das Vendas
 
+## Design System v1.0 e oferta única — 06/12/2026
+
+Pedido do dono (Thiago Piola) em 06/12/2026: reformar o site com o Design System v1.0 (amarelo #FFD400 + preto #0A0A0A, Archivo Black/Archivo/Inter, cantos retos, sem gradiente, sombra dura) e publicar de ponta a ponta. Implementação: Claude, base b264216 (main limpo, sem divergência). Mesmos repositório, projeto Vercel e domínio.
+
+- Oferta única por instrução do dono: R$ 10.000 + R$ 700/mês. Fonte em data/oferta.ts. Planos Essencial/Profissional/Escala, faixas avulsas de /servicos, anual com 8% e "Oferta em validação" saíram de todas as páginas públicas. Links antigos com plano/ciclo levam à mensagem da oferta única no WhatsApp.
+- Home na ordem da seção 6: hero preto, quem é o Thiago, oferta, projetos, como funciona, dúvidas, CTA amarelo, rodapé. Header e rodapé pretos; rodapé sem CNPJ.
+- Pendências que dependem do dono: foto real do Thiago (data/oferta.ts → thiago.foto; até lá aparece monograma, nunca imagem genérica) e os 15 projetos de demonstração com nome, endereço, nota e avaliações do Google (data/oferta.ts → demonstracoes; enquanto vazio, a home mostra os projetos próprios com aviso honesto).
+- Removidos por não fazerem parte da nova identidade: HeroOrbit (animação da coroa), Pricing, BillingSelector, SubscriptionJourney, lib/subscription-context, data/subscription-faq e o teste e2e da animação. data/subscription-plans.ts e lib/payments permanecem só no backend (/api/checkout segue fechado, 503) e nos testes unitários.
+- Logo: mesmo símbolo da coroa, recolorido em public/logo/rei-mark*.svg (originais preservados). Ícones e imagem OG regenerados. Fonte Sora removida.
+- Next 16.4.2 → 16.4.6 (patch) para zerar 7 avisos moderados do pnpm audit --prod.
+- Validação local: check, lint, 59 testes unitários, build, audit --prod sem vulnerabilidades, 35 E2E (axe em home, /planos, /checkout e rotas públicas; 320–1440 px), orçamento aprovado. Lighthouse mobile de laboratório: home 93 (a11y 100, SEO 100, CLS 0), /planos 91. Sem alegação de dados de campo.
+- Publicação só declarada após deployment READY e conferência do domínio.
+
 ## Home objetiva — 30/10/2026
 
 Pedido do dono: reduzir conteúdo desnecessário e executar de ponta a ponta. Base confirmada: 03334475350bc4a2b6f688476dc72279b202054c, origin/main sem divergência; mesmos repositório, projeto Vercel e domínio. Implementação Codex /root: home de 11 para cinco seções (oferta, projetos, investimento, dúvidas, contato), menu com três destinos, rodapé compacto e comparação resumida dos planos com custos preservados. Removidas da home as tabs de intenção, catálogo ilustrado, diagramas, ecossistema/protótipo, comparação conceitual e quiz; rotas dedicadas e componentes permanecem no repositório. Páginas detalhadas continuam acessíveis. Sem migração de URLs, dependências, preços ou ativação de pagamento. Duas revisões auxiliares de leitura para layout e pré-scan; um escritor. Detector de layout ausente no pacote; limitação registrada, sem simular execução. Check/lint/build/budget aprovados; 59 testes unitários e 39 E2E; oito larguras, nove verificações axe. Lighthouse da nova home, três medições mobile de laboratório: 97/98/98, CLS 0. Produção sem vulnerabilidades conhecidas no audit; oito avisos herdados na ferramenta de desenvolvimento @lhci/cli. Evidências em docs/QA-HOME-OBJETIVA-2026-10-30.md. Sem lease ativo. Identificação exata de commit/deployment deve ser conferida no histórico/provedor; só declarar publicação após READY e verificação do domínio.

@@ -1,13 +1,8 @@
 export default function BrandLockup() {
   return (
-    <span className="brand-lockup">
-      <img src="/logo/original-mark.svg" alt="" width="48" height="48" />
-      <span>
-        Rei das Vendas
-        <span className="brand-descriptor">
-          Estratégia. Design. Tecnologia.
-        </span>
-      </span>
+    <span className="brand-lockup rv-brand">
+      <img src="/logo/rei-mark-amarelo.svg" alt="" width="40" height="40" />
+      <span className="rv-brand-name">Rei das Vendas</span>
     </span>
   );
 }

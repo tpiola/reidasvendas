@@ -118,13 +118,13 @@ export default function Experience() {
       );
       if (!target) return;
       handleTrackedAction(target, window.location.pathname);
-      target.closest('details.mobile-menu')?.removeAttribute('open');
+      target.closest('details.rv-menu')?.removeAttribute('open');
     };
     document.addEventListener('click', click, true);
     const key = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         const menu =
-          document.querySelector<HTMLDetailsElement>('.mobile-menu[open]');
+          document.querySelector<HTMLDetailsElement>('.rv-menu[open]');
         menu?.removeAttribute('open');
         menu?.querySelector('summary')?.focus();
       }
