@@ -29,7 +29,7 @@ export default function SimulatorPage() {
         </p>
         <div className="related-links">
           <Link href="/planos" data-event="click_cta_planos">
-            Comparar os planos ↗
+            Ver a oferta ↗
           </Link>
           <Link href="/diagnostico" data-event="click_cta_diagnostico">
             Avaliar meu contexto ↗

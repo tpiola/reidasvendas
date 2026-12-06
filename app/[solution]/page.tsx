@@ -70,14 +70,14 @@ export default async function SolutionPage({
           </section>
         </article>
         <aside className="callout">
-          <p className="eyebrow">Um módulo. Um caminho conectado.</p>
-          <h2>Escolha o plano pelo que sua operação precisa manter.</h2>
+          <p className="eyebrow">Uma oferta só</p>
+          <h2>R$ 10.000 + R$ 700/mês. Sem surpresa.</h2>
           <p>
-            Compare páginas, conteúdo, ajustes e acompanhamento. Implantação,
-            mensalidade e terceiros são separados antes da contratação.
+            Projeto do site e mensalidade de manutenção. O que entra e o que
+            fica de fora vem por escrito na proposta, antes de começar.
           </p>
           <Link className="button" href="/planos" data-event="click_cta_planos">
-            Comparar os planos
+            Ver a oferta
           </Link>
           <a
             className="text-link"

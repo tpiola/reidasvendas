@@ -55,7 +55,7 @@ export default function Article({ article: a }: { article: EditorialArticle }) {
           {a.related.map((path) => (
             <Link key={path} href={path}>
               {path === '/planos'
-                ? 'Comparar os planos'
+                ? 'Ver a oferta'
                 : path === '/simulador'
                   ? 'Simular meu cenário'
                   : path.startsWith('/servicos')
