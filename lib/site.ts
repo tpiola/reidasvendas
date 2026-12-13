@@ -8,7 +8,7 @@ export function metadata(
   noindex = false,
 ): Metadata {
   return {
-    title,
+    title: path === '/' ? { absolute: `${NAME} | ${title}` } : title,
     description,
     alternates: { canonical: SITE + path },
     robots: { index: !noindex, follow: true },
