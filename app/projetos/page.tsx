@@ -40,8 +40,8 @@ export default function Projetos() {
           </h2>
           <ol className="rv-projetos">
             {projetosPorNicho.map((projeto, index) => (
-              <li key={projeto.id} className="rv-projeto" id={projeto.id}>
-                <div className="rv-projeto-capa" aria-hidden="true">
+              <li key={projeto.id} className="rv-projeto" id={projeto.id} data-reveal>
+                <div className="rv-projeto-capa rv-tilt" aria-hidden="true">
                   <span>{projeto.nicho}</span>
                 </div>
                 <div className="rv-projeto-info">

@@ -3,6 +3,7 @@ import content from '@/data/content.json';
 import { articles } from '@/lib/editorial';
 import { SITE } from '@/lib/site';
 import { subscriptionSolutions } from '@/data/subscription-solutions';
+import { produtos } from '@/data/produtos';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '',
@@ -10,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/simulador',
     '/casos',
     '/projetos',
+    '/produtos',
+    ...produtos.map((produto) => '/produtos/' + produto.slug),
     ...subscriptionSolutions.map((item) => '/' + item.slug),
     '/metodo',
     '/diagnostico',

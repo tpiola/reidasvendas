@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
+import OrcamentoForm from '@/components/OrcamentoForm';
 import { metadata as meta } from '@/lib/site';
 export const metadata = meta(
   'Contato Rei das Vendas — Franca/SP',
@@ -34,16 +35,19 @@ export default function Page() {
             não é apresentado como 24 horas.
           </p>
         </div>
-        <aside className="callout">
+        <div>
           <h2>Prefere organizar o pedido?</h2>
           <p>
-            Preencha nome, empresa e principal desafio para preparar a próxima
-            etapa.
+            Preencha o formulário completo e a gente monta a mensagem do
+            WhatsApp para você revisar e enviar.
           </p>
-          <Link className="text-link" href="/diagnostico">
-            Receber orientação sobre o próximo passo ↗
-          </Link>
-        </aside>
+          <OrcamentoForm pagina="/contato" />
+          <p>
+            <Link className="text-link" href="/diagnostico">
+              Ou faça o diagnóstico guiado ↗
+            </Link>
+          </p>
+        </div>
       </div>
     </PageShell>
   );

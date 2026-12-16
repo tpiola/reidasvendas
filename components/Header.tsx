@@ -5,6 +5,7 @@ import BrandLockup from '@/components/BrandLockup';
 const links = [
   ['/#thiago', 'Quem é'],
   ['/planos', 'Oferta'],
+  ['/produtos', 'Produtos'],
   ['/#projetos', 'Projetos'],
   ['/faq', 'Dúvidas'],
 ] as const;

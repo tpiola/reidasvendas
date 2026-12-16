@@ -24,7 +24,9 @@ export default function Footer() {
           <div>
             <h2>Site</h2>
             <Link href="/planos">Oferta</Link>
-            <Link href="/casos">Projetos</Link>
+            <Link href="/produtos">Produtos</Link>
+            <Link href="/projetos">Projetos por nicho</Link>
+            <Link href="/casos">Casos</Link>
             <Link href="/sobre">Sobre</Link>
             <Link href="/faq">Dúvidas</Link>
             <Link href="/area-do-cliente">Atendimento ao cliente</Link>
