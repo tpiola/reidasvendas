@@ -67,7 +67,6 @@ const nextConfig: NextConfig = {
         destination: '/seo-local-franca',
         permanent: true,
       },
-      { source: '/projetos', destination: '/casos', permanent: true },
       { source: '/recursos', destination: '/blog', permanent: true },
       { source: '/modelos', destination: '/servicos', permanent: true },
       { source: '/templates', destination: '/servicos', permanent: true },
