@@ -230,6 +230,12 @@ export default function Home() {
               </ol>
             </>
           )}
+          <p className="rv-projetos-mais">
+            Quer ver o modelo do seu tipo de negócio?{' '}
+            <a href="/projetos">Projetos de site por nicho</a> — farmácia,
+            odontologia, estética, academia, restaurante e mais 7 nichos, com
+            o que cada site entrega.
+          </p>
         </div>
       </section>
 

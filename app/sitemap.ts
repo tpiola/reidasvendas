@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/planos',
     '/simulador',
     '/casos',
+    '/projetos',
     ...subscriptionSolutions.map((item) => '/' + item.slug),
     '/metodo',
     '/diagnostico',

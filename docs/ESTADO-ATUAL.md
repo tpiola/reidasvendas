@@ -1,5 +1,9 @@
 # Estado atual — Rei das Vendas
 
+## Projetos de site por nicho — 16/12/2026
+
+Pedido do dono (Thiago Piola) em 16/12/2026: verificar os projetos de sites no Google Drive e implementar no www.reidasvendas.com.br. Fonte lida: pasta "14 Playbooks por Nicho" do Canivete Suíço (índice + 12 playbooks) e o playbook "06-Sites Premium". Nova página pública /projetos com os 12 nichos como modelos de site (dor, entrega, buscas locais), demonstrações com negócios reais de Franca nomeadas onde já construídas (farmácia, odontologia, estética, academia, pet, restaurante, oficina, advocacia, contabilidade, imobiliária) e aviso honesto de "ainda sem demonstração pública" em dedetizadora e salão/barbearia. Demonstrações não são clientes; nenhum preço novo além da oferta única R$ 10.000 + R$ 700/mês; CTA WhatsApp (16) 99233-3344 via /go/whatsapp. Home ganhou link para /projetos ao fim da seção de projetos; rota entrou no sitemap. Dados em data/projetos-nichos.ts. Sem lease de edição ativo após esta mudança.
+
 ## Auditoria de portfólio — 06/12/2026 (noite)
 
 Pedido do dono: operação de auditoria de todos os projetos. Implementação: Claude, base 600a2da (main limpo). Escopo nesta rodada: dependências apenas, sem mudança de interface, preço ou copy.
