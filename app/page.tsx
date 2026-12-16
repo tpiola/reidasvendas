@@ -2,6 +2,8 @@
 import JsonLd from '@/components/JsonLd';
 import Oferta from '@/components/Oferta';
 import portfolio from '@/data/portfolio.json';
+import { produtos } from '@/data/produtos';
+import Link from 'next/link';
 import {
   demonstracoes,
   duvidas,
@@ -126,6 +128,48 @@ export default function Home() {
       {/* 3. Oferta única — preto */}
       <Oferta />
 
+      {/* 3.1 Produtos — branco */}
+      <section
+        id="produtos"
+        className="rv-secao rv-branco"
+        aria-labelledby="produtos-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="produtos-title" className="rv-titulo">
+            Quatro produtos. Um objetivo: <mark>vender mais.</mark>
+          </h2>
+          <p className="rv-aviso">
+            Site, tráfego pago, social media e consultoria, com mensalidade e
+            cuidado contínuo. Comece pelo que o seu momento pede.
+          </p>
+          <ol className="rv-produtos-lista">
+            {produtos.map((produto, index) => (
+              <li key={produto.slug} data-reveal>
+                <Link
+                  href={`/produtos/${produto.slug}`}
+                  className="rv-produto-linha"
+                >
+                  <span className="rv-projeto-num">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="rv-produto-nome">{produto.nome}</span>
+                  <span className="rv-produto-chamada">
+                    {produto.chamada}
+                  </span>
+                  <span className="rv-produto-seta" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="rv-projetos-mais">
+            <Link href="/produtos">Ver os 4 produtos</Link> ou peça o
+            diagnóstico direto no WhatsApp.
+          </p>
+        </div>
+      </section>
+
       {/* 4. Projetos — branco */}
       <section
         id="projetos"
@@ -184,8 +228,8 @@ export default function Home() {
               </p>
               <ol className="rv-projetos">
                 {projetosNoAr.map((project, index) => (
-                  <li key={project.id} className="rv-projeto">
-                    <figure className="rv-projeto-tela sombra-dura">
+                  <li key={project.id} className="rv-projeto" data-reveal>
+                    <figure className="rv-projeto-tela sombra-dura rv-tilt">
                       <div className="rv-projeto-barra" aria-hidden="true">
                         <span className="rv-projeto-marca" />
                         <span>{new URL(project.url).hostname}</span>
@@ -230,6 +274,12 @@ export default function Home() {
               </ol>
             </>
           )}
+          <p className="rv-projetos-mais">
+            Quer ver o modelo do seu tipo de negócio?{' '}
+            <a href="/projetos">Projetos de site por nicho</a> — farmácia,
+            odontologia, estética, academia, restaurante e mais 7 nichos, com
+            o que cada site entrega.
+          </p>
         </div>
       </section>
 

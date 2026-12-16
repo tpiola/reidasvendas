@@ -272,7 +272,7 @@ test('keyboard and reduced motion keep navigation and reading available', async 
     name: 'Navegação principal',
     exact: true,
   });
-  await expect(navigation.getByRole('link')).toHaveCount(4);
+  await expect(navigation.getByRole('link')).toHaveCount(5);
   const work = navigation.getByRole('link', { name: 'Projetos', exact: true });
   await work.focus();
   await work.press('Enter');
