@@ -3,22 +3,36 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PAUTAS_SEMENTE } from '@/data/conteudo-pautas';
 import {
+  DESTINOS_STORY,
+  FORMATOS_STORY,
   OBJETIVOS,
   PILARES,
   STATUS_PIPELINE,
+  STATUS_STORY,
   buildUtmLink,
   canAdvanceTo,
+  decisaoStory,
+  gerarPlanoStories,
+  linkDestinoStory,
   ordenarPorTaxa,
   parseCsv,
+  parseStoriesCsv,
+  storiesParaCsv,
   taxas,
+  taxasStory,
   toCsv,
   validateLegenda,
+  type DestinoStory,
   type Experimento,
+  type FormatoStory,
+  type IndicadoresStory,
   type MetricaPostagem,
   type Objetivo,
   type Pauta,
   type Pilar,
   type StatusPipeline,
+  type StatusStory,
+  type StoryDia,
   type Taxas,
 } from '@/lib/content-system';
 
@@ -26,7 +40,37 @@ const LS = {
   pautas: 'rdv-admin-pautas-v1',
   metricas: 'rdv-admin-metricas-v1',
   experimentos: 'rdv-admin-experimentos-v1',
+  stories: 'rdv-admin-stories-v1',
 };
+
+const ROTULOS_FORMATO_STORY: Record<FormatoStory, string> = {
+  bastidor: 'Bastidor',
+  enquete: 'Enquete',
+  'diagnostico-rapido': 'Diagnóstico rápido',
+  'prova-processo': 'Prova de processo',
+  'pergunta-resposta': 'Pergunta e resposta',
+  'cta-whatsapp': 'CTA WhatsApp',
+};
+
+const ROTULOS_DESTINO_STORY: Record<DestinoStory, string> = {
+  blog: 'Blog (/blog)',
+  diagnostico: 'Diagnóstico (/diagnostico)',
+  whatsapp: 'WhatsApp',
+};
+
+const INDICADORES_STORY: [keyof IndicadoresStory, string][] = [
+  ['visualizacoes', 'Visualizações'],
+  ['respostas', 'Respostas'],
+  ['cliques', 'Cliques'],
+  ['saidas', 'Saídas'],
+  ['conversas', 'Conversas'],
+];
+
+function hojeLocal(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 function load<T>(key: string, fallback: T): T {
   try {
@@ -54,6 +98,8 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
   const [pautas, setPautas] = useState<Pauta[]>(PAUTAS_SEMENTE);
   const [metricas, setMetricas] = useState<MetricaPostagem[]>([]);
   const [experimentos, setExperimentos] = useState<Experimento[]>([]);
+  const [stories, setStories] = useState<StoryDia[]>([]);
+  const [inicioStories, setInicioStories] = useState(hojeLocal());
   const [selId, setSelId] = useState(PAUTAS_SEMENTE[0].id);
   const [visao, setVisao] = useState<'lista' | 'calendario'>('lista');
   const [aviso, setAviso] = useState('');
@@ -81,6 +127,7 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
     setPautas(load(LS.pautas, PAUTAS_SEMENTE));
     setMetricas(load(LS.metricas, []));
     setExperimentos(load(LS.experimentos, []));
+    setStories(load(LS.stories, []));
   }, []);
   useEffect(() => {
     try {
@@ -97,6 +144,11 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
       localStorage.setItem(LS.experimentos, JSON.stringify(experimentos));
     } catch {}
   }, [experimentos]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(LS.stories, JSON.stringify(stories));
+    } catch {}
+  }, [stories]);
 
   const sel = pautas.find((p) => p.id === selId) ?? pautas[0];
   const errosLegenda = useMemo(
@@ -230,6 +282,64 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
     setAviso('Métrica registrada para a pauta selecionada.');
   }
 
+  function gerarStoriesDaSemana() {
+    let plano: StoryDia[];
+    try {
+      plano = gerarPlanoStories(pautas, inicioStories);
+    } catch {
+      setAviso('Data de início dos stories inválida. Escolha uma data.');
+      return;
+    }
+    // Substitui só os dias gerados; histórico medido de outras datas fica.
+    const datas = new Set(plano.map((s) => s.data));
+    setStories((ss) =>
+      [...ss.filter((s) => !datas.has(s.data)), ...plano].sort((a, b) =>
+        a.data.localeCompare(b.data),
+      ),
+    );
+    setAviso(
+      'Plano de stories de 7 dias gerado a partir das pautas — ângulo de bastidor/interação, diferente do feed. Publicação manual.',
+    );
+  }
+
+  function atualizarStory<K extends keyof StoryDia>(
+    id: string,
+    campo: K,
+    valor: StoryDia[K],
+  ) {
+    setStories((ss) =>
+      ss.map((s) => (s.id === id ? { ...s, [campo]: valor } : s)),
+    );
+  }
+
+  function atualizarIndicador(
+    id: string,
+    campo: keyof IndicadoresStory,
+    valor: string,
+  ) {
+    setStories((ss) =>
+      ss.map((s) =>
+        s.id === id
+          ? {
+              ...s,
+              indicadores: {
+                ...s.indicadores,
+                [campo]: Math.max(0, Number(valor) || 0),
+              },
+            }
+          : s,
+      ),
+    );
+  }
+
+  async function importarStories(file: File) {
+    const importados = parseStoriesCsv(await file.text());
+    if (!importados.length)
+      return setAviso('CSV de stories sem linhas válidas (data YYYY-MM-DD).');
+    setStories(importados.sort((a, b) => a.data.localeCompare(b.data)));
+    setAviso(`${importados.length} stories importados do CSV.`);
+  }
+
   if (!sel) return <p>Nenhuma pauta. Importe um CSV ou recarregue.</p>;
 
   const campoTexto = (
@@ -287,6 +397,7 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
           ['#metricas', 'Métricas'],
           ['#experimentos', 'Experimentos'],
           ['#reaproveitamento', 'Reaproveitamento'],
+          ['#stories', 'Stories'],
           ['#dados', 'CSV'],
         ].map(([href, rotulo]) => (
           <a key={href} href={href}>
@@ -850,6 +961,204 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
         </div>
       </section>
 
+      <section className="ad-secao" id="stories">
+        <h2>Stories diários — sempre diferentes do feed</h2>
+        <p>
+          Um story por dia, ligado à pauta do tema mas com ângulo de
+          bastidor/interação: nunca a peça do feed repetida. Destino para o
+          blog, o diagnóstico ou o WhatsApp, com UTM de stories. Publicação
+          manual na plataforma; indicadores digitados por você.
+        </p>
+        <div className="ad-grade ad-grade--2">
+          <div className="ad-campo">
+            <label htmlFor="stories-inicio">Início do plano (7 dias)</label>
+            <input
+              id="stories-inicio"
+              type="date"
+              value={inicioStories}
+              onChange={(e) => setInicioStories(e.target.value)}
+            />
+          </div>
+        </div>
+        <p>
+          <button
+            type="button"
+            className="ad-botao"
+            onClick={gerarStoriesDaSemana}
+          >
+            Gerar plano da semana a partir das pautas
+          </button>
+        </p>
+        {!stories.length && (
+          <p>Nenhum story planejado ainda. Gere o plano da semana acima.</p>
+        )}
+        {stories.map((s) => {
+          const pauta = pautas.find((p) => p.id === s.pautaId);
+          const t = taxasStory(s);
+          const sugestao = decisaoStory(s, stories);
+          return (
+            <article key={s.id} className="ad-pauta-mini">
+              <p>
+                <strong>{s.data}</strong> ·{' '}
+                {ROTULOS_FORMATO_STORY[s.formato]}
+                {pauta ? (
+                  <>
+                    {' '}
+                    · pauta do feed: <strong>{pauta.titulo}</strong> (story com
+                    outro ângulo)
+                  </>
+                ) : (
+                  ' · sem pauta ligada'
+                )}
+              </p>
+              <div className="ad-grade ad-grade--3">
+                <div className="ad-campo">
+                  <label htmlFor={`story-formato-${s.id}`}>Formato</label>
+                  <select
+                    id={`story-formato-${s.id}`}
+                    value={s.formato}
+                    onChange={(e) =>
+                      atualizarStory(
+                        s.id,
+                        'formato',
+                        e.target.value as FormatoStory,
+                      )
+                    }
+                  >
+                    {FORMATOS_STORY.map((f) => (
+                      <option key={f} value={f}>
+                        {ROTULOS_FORMATO_STORY[f]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="ad-campo">
+                  <label htmlFor={`story-status-${s.id}`}>Status</label>
+                  <select
+                    id={`story-status-${s.id}`}
+                    value={s.status}
+                    onChange={(e) =>
+                      atualizarStory(
+                        s.id,
+                        'status',
+                        e.target.value as StatusStory,
+                      )
+                    }
+                  >
+                    {STATUS_STORY.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="ad-campo">
+                  <label htmlFor={`story-destino-${s.id}`}>Destino</label>
+                  <select
+                    id={`story-destino-${s.id}`}
+                    value={s.destino}
+                    onChange={(e) =>
+                      atualizarStory(
+                        s.id,
+                        'destino',
+                        e.target.value as DestinoStory,
+                      )
+                    }
+                  >
+                    {DESTINOS_STORY.map((d) => (
+                      <option key={d} value={d}>
+                        {ROTULOS_DESTINO_STORY[d]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="ad-grade ad-grade--2">
+                <div className="ad-campo">
+                  <label htmlFor={`story-gancho-${s.id}`}>
+                    Gancho (diferente do feed)
+                  </label>
+                  <textarea
+                    id={`story-gancho-${s.id}`}
+                    value={s.gancho}
+                    onChange={(e) =>
+                      atualizarStory(s.id, 'gancho', e.target.value)
+                    }
+                  />
+                </div>
+                <div className="ad-campo">
+                  <label htmlFor={`story-roteiro-${s.id}`}>Roteiro curto</label>
+                  <textarea
+                    id={`story-roteiro-${s.id}`}
+                    value={s.roteiro}
+                    onChange={(e) =>
+                      atualizarStory(s.id, 'roteiro', e.target.value)
+                    }
+                  />
+                </div>
+                <div className="ad-campo">
+                  <label htmlFor={`story-interacao-${s.id}`}>
+                    Interação (enquete/pergunta)
+                  </label>
+                  <input
+                    id={`story-interacao-${s.id}`}
+                    value={s.interacao}
+                    onChange={(e) =>
+                      atualizarStory(s.id, 'interacao', e.target.value)
+                    }
+                  />
+                </div>
+                <div className="ad-campo">
+                  <label htmlFor={`story-utm-${s.id}`}>utm_campaign</label>
+                  <input
+                    id={`story-utm-${s.id}`}
+                    value={s.utmCampaign}
+                    onChange={(e) =>
+                      atualizarStory(s.id, 'utmCampaign', e.target.value)
+                    }
+                  />
+                </div>
+              </div>
+              <p>
+                <strong>Link do destino:</strong>{' '}
+                <a href={linkDestinoStory(s)} className="text-link">
+                  {linkDestinoStory(s)}
+                </a>
+              </p>
+              <div className="ad-grade ad-grade--3">
+                {INDICADORES_STORY.map(([campo, rotulo]) => (
+                  <div className="ad-campo" key={campo}>
+                    <label htmlFor={`story-ind-${s.id}-${campo}`}>
+                      {rotulo}
+                    </label>
+                    <input
+                      id={`story-ind-${s.id}-${campo}`}
+                      type="number"
+                      min={0}
+                      value={s.indicadores[campo] || ''}
+                      onChange={(e) =>
+                        atualizarIndicador(s.id, campo, e.target.value)
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+              <p>
+                <strong>Taxas:</strong> respostas/visualizações{' '}
+                {pct(t.respostasPorVisualizacoes)} · cliques/visualizações{' '}
+                {pct(t.cliquesPorVisualizacoes)} · conversas/respostas{' '}
+                {pct(t.conversasPorRespostas)} · saídas/visualizações{' '}
+                {pct(t.saidasPorVisualizacoes)}
+              </p>
+              <p>
+                <strong>Decisão sugerida:</strong> {sugestao.rotulo}.{' '}
+                {sugestao.criterio}
+              </p>
+            </article>
+          );
+        })}
+      </section>
+
       <section className="ad-secao" id="dados">
         <h2>Dados: exportar e importar CSV</h2>
         <p>
@@ -888,6 +1197,13 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
             }
           >
             Exportar experimentos (CSV)
+          </button>{' '}
+          <button
+            type="button"
+            className="ad-botao ad-botao--branco"
+            onClick={() => baixar('stories.csv', storiesParaCsv(stories))}
+          >
+            Exportar stories (CSV)
           </button>
         </p>
         <div className="ad-campo">
@@ -899,6 +1215,18 @@ export default function AdminConteudo({ devSemAuth }: { devSemAuth: boolean }) {
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) void importarPautas(f);
+            }}
+          />
+        </div>
+        <div className="ad-campo">
+          <label htmlFor="importar-stories">Importar stories (CSV)</label>
+          <input
+            id="importar-stories"
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void importarStories(f);
             }}
           />
         </div>

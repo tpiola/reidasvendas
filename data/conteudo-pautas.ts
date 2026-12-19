@@ -140,7 +140,7 @@ const seeds: Seed[] = [
     altText:
       'Diagrama simples com setas ligando post, perfil, pesquisa, comparação e conversa no WhatsApp.',
     hashtags: '#jornadadocomprador #vendaslocais #negociolocal',
-    destino: '/conteudo',
+    destino: '/blog',
     metricaPrincipal: 'envios/alcance',
   },
   {
@@ -313,7 +313,7 @@ const seeds: Seed[] = [
     formato: 'Reel sem câmera (tela com diagrama)',
     roteiro:
       'Mostra a estrutura: gancho no primeiro quadro, lição em três passos, exemplo fictício identificado e chamada única para o conteúdo completo no site.',
-    cenas: '1) Gancho. 2) Três passos. 3) Exemplo. 4) Chamada para /conteudo.',
+    cenas: '1) Gancho. 2) Três passos. 3) Exemplo. 4) Chamada para /blog.',
     primeiroQuadro: 'UM POST. UMA LIÇÃO.',
     textoCapa: 'Conteúdo que ensina',
     legendaPrimeiraLinha:
@@ -321,12 +321,12 @@ const seeds: Seed[] = [
     legendaCorpo:
       'A peça curta desperta; o artigo no site aprofunda; o diagnóstico transforma leitura em conversa. É assim que a central de conteúdo trabalha.',
     palavraChave: 'conteúdo',
-    cta: 'Leia a central em /conteudo pelo link da bio.',
+    cta: 'Leia o artigo no blog pelo link da bio.',
     palavraComentario: 'LIÇÃO',
     altText:
       'Diagrama com quatro blocos: gancho, lição em três passos, exemplo e chamada para o artigo.',
     hashtags: '#conteudo #negociolocal #marketinglocal',
-    destino: '/conteudo',
+    destino: '/blog',
     metricaPrincipal: 'salvamentos/alcance',
   },
   {
@@ -352,12 +352,12 @@ const seeds: Seed[] = [
     legendaCorpo:
       'Envie para quem decide pelo número de curtidas. Taxa compara peças de tamanhos diferentes e conversa mostra o que virou oportunidade real.',
     palavraChave: 'métricas',
-    cta: 'Veja o método na central /conteudo pelo link da bio.',
+    cta: 'Veja o método no blog pelo link da bio.',
     palavraComentario: 'TAXA',
     altText:
       'Cards com três fórmulas: envios divididos pelo alcance, salvamentos pelo alcance e conversas geradas.',
     hashtags: '#metricas #conteudo #negociolocal',
-    destino: '/conteudo',
+    destino: '/blog',
     metricaPrincipal: 'envios/alcance',
   },
   {

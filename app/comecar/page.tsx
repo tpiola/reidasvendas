@@ -37,7 +37,7 @@ export default async function Page({
           </p>
           <span className="ct-seta">Fazer o checklist →</span>
         </Link>
-        <Link className="ct-caminho ct-reveal" href={withUtm('/conteudo', utm)}>
+        <Link className="ct-caminho ct-reveal" href={withUtm('/blog', utm)}>
           <h2>Conteúdo</h2>
           <p>
             Artigos curtos sobre presença digital, jornada do comprador e

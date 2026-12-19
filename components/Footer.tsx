@@ -3,33 +3,62 @@ import Link from 'next/link';
 import { CookieSettingsButton } from '@/lib/consent';
 import BrandLockup from '@/components/BrandLockup';
 import { WHATSAPP_DISPLAY, WHATSAPP_TEL } from '@/data/oferta';
+import { ECOSSISTEMA } from '@/lib/ecossistema';
 
 export default function Footer() {
   return (
     <>
       <footer className="rv-footer">
-        <div className="rv-wrap rv-footer-grid">
+        <div className="rv-wrap rv-footer-grid rv-footer-grid--eco">
           <div>
             <Link href="/" aria-label="Rei das Vendas — início">
               <BrandLockup />
             </Link>
             <p>Thiago Piola · Franca/SP</p>
             <p>Vendas para pessoas. Preparado para agentes.</p>
+            <p>
+              Diagnóstico antes da receita: nem sempre o que funciona para
+              muitos funciona para o seu negócio.
+            </p>
           </div>
-          <div>
-            <h2>WhatsApp</h2>
-            <a href="/go/whatsapp?src=footer">{WHATSAPP_DISPLAY}</a>
-            <a href={`tel:${WHATSAPP_TEL}`}>Ligar</a>
-          </div>
-          <div>
-            <h2>Site</h2>
-            <Link href="/planos">Oferta</Link>
-            <Link href="/produtos">Produtos</Link>
+          <nav aria-label="Serviços">
+            <h2>Serviços</h2>
+            <Link href="/produtos/sites">Criar site que vende</Link>
+            <Link href="/produtos/social-media">Redes sociais com destino</Link>
+            <Link href="/produtos/consultoria">
+              Prompts corretos para o negócio
+            </Link>
+            <Link href="/produtos/consultoria">
+              Análise de concorrência e estratégia
+            </Link>
+            <Link href="/produtos/trafego-pago">Tráfego pago</Link>
+            <Link href="/vendas-para-agentes">Vendas para agentes (B2A)</Link>
+          </nav>
+          <nav aria-label="Blog e diagnóstico">
+            <h2>Blog</h2>
+            <Link href="/blog">Artigos SEO e GEO</Link>
+            <Link href="/diagnostico">Diagnóstico: acha, confia, chama?</Link>
+            <Link href="/comecar">Comece por aqui</Link>
             <Link href="/projetos">Projetos por nicho</Link>
-            <Link href="/vendas-para-agentes">Vendas para agentes</Link>
-            <Link href="/casos">Projetos e referências</Link>
+            <Link href="/faq">Dúvidas frequentes</Link>
             <Link href="/sobre">Sobre</Link>
-            <Link href="/faq">Dúvidas</Link>
+          </nav>
+          <div>
+            <h2>Ecossistema</h2>
+            {ECOSSISTEMA.map((canal) => (
+              <a
+                key={canal.nome}
+                href={canal.href}
+                target={canal.nome === 'Site' ? undefined : '_blank'}
+                rel="noopener noreferrer"
+              >
+                {canal.nome} · {canal.rotulo}
+              </a>
+            ))}
+            <h2 className="rv-footer-sub">Contato</h2>
+            <a href="/go/whatsapp?src=footer">WhatsApp {WHATSAPP_DISPLAY}</a>
+            <a href={`tel:${WHATSAPP_TEL}`}>Ligar</a>
+            <Link href="/contato">Formulário de contato</Link>
             <Link href="/area-do-cliente">Atendimento ao cliente</Link>
           </div>
         </div>

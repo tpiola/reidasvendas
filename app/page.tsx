@@ -12,6 +12,8 @@ import {
   WHATSAPP_DISPLAY,
 } from '@/data/oferta';
 import { metadata as createMetadata, SITE, homeSchema } from '@/lib/site';
+import { ARTIGOS, tempoLeitura } from '@/data/conteudo-artigos';
+import { whatsappDireto } from '@/lib/ecossistema';
 
 export const metadata = createMetadata(
   'Vendas para pessoas, preparado para agentes',
@@ -123,6 +125,48 @@ export default function Home() {
             </Link>{' '}
             em português simples, com o checklist de prontidão.
           </p>
+        </div>
+      </section>
+
+
+      {/* 1.3 Caminhos B2B, B2C e B2A */}
+      <section className="rv-secao rv-branco" aria-labelledby="caminhos-title">
+        <div className="rv-wrap">
+          <h2 id="caminhos-title" className="rv-titulo">
+            Para quem você vende? <mark>Escolha o caminho.</mark>
+          </h2>
+          <div className="evo-caminhos">
+            <article className="evo-caminho evo-caminho--destaque" data-reveal>
+              <p className="evo-tag">B2C · negócio local</p>
+              <h3>Você vende para o consumidor da sua cidade</h3>
+              <p>
+                Farmácia, clínica, salão, oficina, restaurante: o cliente
+                pesquisa no celular, compara e chama no WhatsApp. Site claro,
+                Google consistente e conversa curta.
+              </p>
+              <a href={whatsappDireto('home-b2c')}>Conversar sobre meu negócio local →</a>
+            </article>
+            <article className="evo-caminho" data-reveal>
+              <p className="evo-tag">B2B · empresa para empresa</p>
+              <h3>Você vende para outra empresa</h3>
+              <p>
+                Quem compra para a empresa precisa de ficha comparável:
+                escopo, condições, prazo e prova de processo. Presença que
+                sustenta a reunião antes dela acontecer.
+              </p>
+              <a href={whatsappDireto('home-b2b')}>Conversar sobre venda B2B →</a>
+            </article>
+            <article className="evo-caminho" data-reveal>
+              <p className="evo-tag">B2A · preparado para agentes</p>
+              <h3>O agente de IA pesquisa por ele</h3>
+              <p>
+                Dados estruturados, preço e condições legíveis para a IA montar
+                a lista curta — e entregar a decisão para a pessoa, sem
+                promessa de recomendação.
+              </p>
+              <Link href="/vendas-para-agentes">Ver como um agente escolhe →</Link>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -416,6 +460,52 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+
+      {/* 5.1 Diferencial e serviços */}
+      <section className="rv-secao rv-branco" aria-labelledby="diferencial-title">
+        <div className="rv-wrap">
+          <h2 id="diferencial-title" className="rv-titulo">
+            Diagnóstico antes da <mark>receita.</mark>
+          </h2>
+          <p className="evo-diferencial">
+            Nem sempre o que funciona para muitos funciona para o seu negócio.
+            Por isso analisamos <strong>seu mercado, seus concorrentes e sua
+            operação</strong> antes de propor qualquer peça — site, redes
+            sociais, prompts ou estratégia. Sem pacote copiado, sem promessa
+            de alcance ou viralização: medimos por conversa qualificada.
+          </p>
+          <ol className="evo-servicos">
+            <li data-reveal><Link href="/produtos/sites"><span className="evo-num">01</span><span><span className="evo-nome">Criar site que vende</span><span className="evo-desc">Endereço próprio, rápido e legível para pessoas e agentes, com WhatsApp a um toque.</span></span><span className="evo-seta">→</span></Link></li>
+            <li data-reveal><Link href="/produtos/social-media"><span className="evo-num">02</span><span><span className="evo-nome">Redes sociais com destino</span><span className="evo-desc">Instagram e Facebook ligados ao site e ao blog, um vídeo, uma promessa, um próximo passo.</span></span><span className="evo-seta">→</span></Link></li>
+            <li data-reveal><Link href="/produtos/consultoria"><span className="evo-num">03</span><span><span className="evo-nome">Prompts corretos para o negócio</span><span className="evo-desc">IA com contexto da sua operação: atendimento, conteúdo e decisão sem achismo.</span></span><span className="evo-seta">→</span></Link></li>
+            <li data-reveal><Link href="/produtos/consultoria"><span className="evo-num">04</span><span><span className="evo-nome">Análise de concorrência e estratégia</span><span className="evo-desc">Leitura do seu mercado local para escolher onde competir — e onde não gastar energia.</span></span><span className="evo-seta">→</span></Link></li>
+          </ol>
+        </div>
+      </section>
+
+      {/* 5.2 Blog — cada tema social vira artigo SEO/GEO */}
+      <section className="rv-secao rv-branco" aria-labelledby="blog-title">
+        <div className="rv-wrap">
+          <h2 id="blog-title" className="rv-titulo">
+            Aprenda no <mark>blog.</mark> Depois, diagnostique.
+          </h2>
+          <ul className="evo-blog-lista">
+            {ARTIGOS.slice(0, 4).map((a) => (
+              <li key={a.slug} data-reveal>
+                <Link href={`/blog/${a.slug}`}>
+                  {a.titulo}
+                  <span>{tempoLeitura(a)} min</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="rv-projetos-mais">
+            <Link href="/blog">Ver todos os artigos</Link> — os mesmos temas
+            das postagens, aprofundados e buscáveis.
+          </p>
         </div>
       </section>
 

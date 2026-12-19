@@ -31,7 +31,7 @@ aguarda aprovação do dono.
   via `ADMIN_USER`/`ADMIN_PASSWORD`. Sem as variáveis em produção → **503**
   sem expor o painel. Em dev local sem variáveis → abre com aviso na tela.
 - Dados do painel em **localStorage** do navegador, com exportação/importação
-  **CSV** (pautas, métricas, experimentos). Sementes editáveis no repo:
+  **CSV** (pautas, métricas, experimentos, stories). Sementes editáveis no repo:
   `data/conteudo-pautas.ts` (12 pautas) e `data/conteudo-artigos.ts` (6 artigos).
 - **Meta API:** nenhuma integração fingida. Padrão é entrada manual/CSV.
   API oficial só atrás de variáveis de ambiente e permissões reais futuras
@@ -47,7 +47,7 @@ aguarda aprovação do dono.
 | `/conteudo` | Central por pilar, busca interna, categorias, tempo de leitura, CTA diagnóstico |
 | `/conteudo/[slug]` | Artigo com canonical, JSON-LD Article + FAQPage, OG image gerada (`next/og`), relacionados, CTA WhatsApp com UTM, alt obrigatório |
 | `/diagnostico` | Ganhou o checklist interativo "Seu cliente te acha, confia e chama?" com resultado na tela, captura opcional com consentimento LGPD e envio do resultado pelo WhatsApp (sem fingir envio a servidor); formulário anterior preservado |
-| `/admin/conteudo` | Pipeline (lista/calendário), gerador de pauta, legenda validada, UTM, modelos visuais 4:5 e 9:16 com zonas seguras, métricas por taxas 24h/72h/7d, experimentos, reaproveitamento, CSV |
+| `/admin/conteudo` | Pipeline (lista/calendário), gerador de pauta, legenda validada, UTM, modelos visuais 4:5 e 9:16 com zonas seguras, métricas por taxas 24h/72h/7d, experimentos, reaproveitamento, stories diários (`#stories`), CSV |
 
 SEO técnico: sitemap com `/comecar`, `/conteudo` e artigos; `/admin/` fora do
 sitemap e no `robots.txt`; links internos artigo ↔ serviço/diagnóstico;
@@ -70,6 +70,51 @@ nenhuma página fina em massa por cidade/nicho.
    mesma idade. Status → `medido`. Experimento de gancho vai para o registro
    de experimentos, com decisão sua — sem conclusão automática.
 6. **Backup:** exporte os CSVs ao fim da semana.
+
+## Stories diários (sempre diferentes do feed)
+
+Seção `#stories` do `/admin/conteudo`. Regra central: **o story nunca repete
+a peça do feed**. Cada dia referencia uma pauta (mesmo tema), mas com ângulo
+próprio de bastidor/interação — gancho, roteiro curto tela a tela e uma
+interação (enquete ou pergunta) escritos para o story, não copiados do post.
+
+- **Gerar o plano:** escolha a data de início e clique em “Gerar plano da
+  semana a partir das pautas”. Saem 7 dias com formatos rotacionando
+  (bastidor, enquete, diagnóstico rápido, prova de processo,
+  pergunta-resposta, CTA WhatsApp), pautas ciclando na ordem do pipeline e
+  destino alternando entre `/blog`, `/diagnostico` e WhatsApp, sempre com
+  UTM `utm_source=instagram&utm_medium=stories` e
+  `utm_campaign=stories_AAAA_MM_DD_formato`. Gerar de novo substitui só os
+  dias do novo plano; o histórico medido de outras datas fica.
+- **Editar:** formato, status (`ideia → roteiro → pronto → publicado →
+  medido`), destino, gancho, roteiro, interação e campanha são editáveis por
+  dia. O link final do destino aparece pronto para colar no story.
+- **Rotina diária (manual):** revise o story do dia no bloco de produção,
+  publique manualmente na plataforma (sem automação), responda as respostas
+  e, no dia seguinte, digite os indicadores que a plataforma mostra:
+  visualizações, respostas, cliques, saídas e conversas. Status → `medido`.
+- **Backup:** exporte/importe `stories.csv` na seção de dados, junto aos
+  demais CSVs. Tudo continua em localStorage; nada sai do navegador sem
+  ação explícita.
+
+### Regra de decisão por taxas (sugestão, não conclusão)
+
+O painel calcula respostas/visualizações, cliques/visualizações,
+conversas/respostas e saídas/visualizações (denominador zero = 0) e compara
+cada taxa com a **mediana do próprio histórico medido** (outros stories com
+visualizações). Sem visualizações no story ou com menos de 3 stories medidos
+no histórico, a sugestão é **aguardar dados** — não há base para comparar.
+
+| Situação vs. mediana própria | Sugestão |
+|---|---|
+| Respostas, cliques e conversas/respostas na mediana ou acima, saídas sem passar da mediana | Repetir o formato |
+| Cliques ok e respostas fracas, ou respostas ok e conversas/respostas fraco | Trocar a interação (enquete/pergunta é o elo fraco) |
+| Respostas e/ou cliques abaixo, sem saída extrema | Ajustar o gancho (primeira tela) |
+| Respostas e cliques abaixo e saídas acima de 1,5× a mediana | Aposentar este ângulo |
+
+É sugestão com critério declarado na tela, sem promessa de viralização e sem
+conclusão automática definitiva: contexto do dia (horário, feriado, tema)
+pode explicar um desvio, e a decisão final é do dono.
 
 ## O que ficou manual (de propósito)
 

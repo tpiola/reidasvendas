@@ -1,15 +1,19 @@
 import type { Pilar } from '@/lib/content-system';
 
 /**
- * Artigos iniciais da central /conteudo: educativos, de processo,
- * sem casos, depoimentos, números ou promessas inventados.
+ * Artigos editoriais do Blog (hub canônico /blog; /conteudo redireciona
+ * permanentemente para cá — ver redirects em next.config.ts): educativos,
+ * de processo, sem casos, depoimentos, números ou promessas inventados.
  * Cada um liga para uma página de serviço/produto e para o diagnóstico.
+ * `respostaDireta` (GEO): 2–3 frases citáveis derivadas da descrição,
+ * sem fato novo, com entidades claras (quem/o quê/onde/para quem).
  */
 
 export type Artigo = {
   slug: string;
   titulo: string;
   descricao: string;
+  respostaDireta: string;
   pilar: Pilar;
   categoria: string;
   publicadoEm: string;
@@ -24,6 +28,8 @@ export type Artigo = {
 export const ARTIGOS: Artigo[] = [
   {
     slug: 'rede-social-nao-substitui-site',
+    respostaDireta:
+      'Rede social não substitui o endereço próprio do negócio local: o perfil ajuda a ser visto, e a página própria ajuda a ser encontrado, entendido e chamado. Neste guia da Rei das Vendas, de Thiago Piola em Franca/SP, você vê o papel de cada um sem depender de uma conta só.',
     titulo: 'Rede social não substitui o endereço próprio do seu negócio',
     descricao:
       'Perfil ajuda a ser visto; página própria ajuda a ser encontrado, entendido e chamado. Entenda o papel de cada um sem depender de uma conta só.',
@@ -78,6 +84,8 @@ export const ARTIGOS: Artigo[] = [
   },
   {
     slug: 'checklist-acha-confia-chama',
+    respostaDireta:
+      'Para saber se o cliente te acha, confia e chama, confira nessa ordem: ser achado, gerar confiança e facilitar o contato. É o diagnóstico simples de presença digital para negócio local explicado pela Rei das Vendas (Thiago Piola, Franca/SP).',
     titulo: 'Seu cliente te acha, confia e chama? Um checklist em três etapas',
     descricao:
       'Diagnóstico simples de presença digital para negócio local: ser achado, gerar confiança e facilitar o contato — nessa ordem.',
@@ -132,6 +140,8 @@ export const ARTIGOS: Artigo[] = [
   },
   {
     slug: 'jornada-do-post-ao-whatsapp',
+    respostaDireta:
+      'Antes de chamar no WhatsApp, o cliente pesquisa, compara e decide. Este artigo da Rei das Vendas (Thiago Piola, Franca/SP) mapeia essas etapas para o negócio local e o que a empresa controla em cada uma.',
     titulo: 'Do post ao WhatsApp: a jornada que acontece antes da conversa',
     descricao:
       'O cliente pesquisa, compara e decide muito antes de chamar. Mapeie as etapas e o que a sua empresa controla em cada uma.',
@@ -186,6 +196,8 @@ export const ARTIGOS: Artigo[] = [
   },
   {
     slug: 'dados-consistentes-para-pessoas-e-agentes',
+    respostaDireta:
+      'Nome, endereço, horário, serviços e contato precisam bater em todo lugar. Essa consistência ajuda o cliente — e o agente de IA que pesquisa por ele — a entender o negócio local, como explica a Rei das Vendas, de Thiago Piola em Franca/SP.',
     titulo: 'Dados consistentes para pessoas e agentes de IA',
     descricao:
       'Nome, endereço, horário, serviços e contato precisam bater em todo lugar. Consistência ajuda o cliente — e o agente que pesquisa por ele — a entender seu negócio.',
@@ -240,6 +252,8 @@ export const ARTIGOS: Artigo[] = [
   },
   {
     slug: 'conteudo-que-ensina-uma-coisa-por-vez',
+    respostaDireta:
+      'Conteúdo eficiente para negócio local ensina uma coisa por vez e tem destino próprio: gancho, lição em três passos, exemplo identificado e chamada única. É a estrutura simples da Rei das Vendas (Thiago Piola, Franca/SP) para produzir em lote sendo uma pessoa só.',
     titulo: 'Conteúdo que ensina uma coisa por vez — e tem destino',
     descricao:
       'Estrutura simples para produzir em lote sendo uma pessoa só: gancho, lição em três passos, exemplo identificado e chamada única para o destino próprio.',
@@ -294,6 +308,8 @@ export const ARTIGOS: Artigo[] = [
   },
   {
     slug: 'diagnostico-antes-da-proposta',
+    respostaDireta:
+      'Diagnóstico vem antes da proposta: escuta, checklist, prioridade e proposta por escrito. Neste artigo, a Rei das Vendas, de Thiago Piola em Franca/SP, mostra o caminho do primeiro contato ao escopo fechado para negócio local — e o que ele não promete.',
     titulo: 'Diagnóstico antes da proposta: o processo, sem letra miúda',
     descricao:
       'Escuta, checklist, prioridade e proposta por escrito. Como funciona o caminho do primeiro contato ao escopo fechado — e o que ele não promete.',
