@@ -48,7 +48,7 @@ export const organization = {
   sameAs: [
     'https://www.instagram.com/reidasvendasdigital/',
     'https://www.facebook.com/oficialtendenciamasculina',
-    'https://x.com/reidasvendasdigital',
+    'https://x.com/reidasvendas1',
   ],
   description:
     'Vendas para pessoas, preparado para agentes: sites, tráfego pago, social media e consultoria para negócios locais de Franca/SP serem encontrados, entendidos e escolhidos por clientes e agentes de IA.',
