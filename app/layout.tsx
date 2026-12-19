@@ -43,7 +43,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   ...meta(
     'Site profissional para negócio local em Franca',
-    'Site profissional para o seu negócio local vender mais, do balcão ao WhatsApp em um toque. Thiago Piola, farmacêutico de Franca/SP. R$ 10.000 + R$ 700/mês.',
+    'Vendas para pessoas. Preparado para agentes. Sites e presença comercial para negócio local ser encontrado, entendido e escolhido — por clientes e pelos agentes de IA deles. R$ 10.000 + R$ 700/mês.',
   ),
   metadataBase: new URL(SITE),
   title: {

@@ -34,7 +34,7 @@ export default function Oferta({
               href={`/go/whatsapp?src=${src}`}
               data-event="click_cta_proposta"
             >
-              Quero o meu
+              Pedir proposta
             </a>
           </div>
           <div className="rv-listas">

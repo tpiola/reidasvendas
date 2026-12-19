@@ -13,23 +13,24 @@ export const oferta = {
   /** Formato obrigatório do Design System, seção 5.4. */
   rotulo: 'R$ 10.000 + R$ 700/mês',
   projetoInclui: [
-    'Site profissional feito para o seu negócio',
-    'Textos diretos, escritos e revisados com você',
-    'WhatsApp a um toque, em todas as páginas',
-    'Base de SEO local: Google, Maps e dados estruturados',
-    'Pensado no celular primeiro',
+    'Site premium legível por pessoas e por agentes de IA',
+    'Ficha comercial estruturada: serviços, preços, área e condições claros',
+    'Auditoria inicial de visibilidade em IA e nas buscas locais',
+    'Google, Maps e dados estruturados consistentes em todos os canais',
+    'WhatsApp a um toque, com mensagem certa para cada serviço',
   ],
   mensalidadeInclui: [
-    'Site no ar, revisado e atualizado',
-    'Ajustes pequenos de texto, foto e informação',
-    'Relatório mensal do que foi feito',
+    'Monitoramento mensal de visibilidade em IA, com placar simples',
+    'Correções de dados e conteúdo quando o agente entende errado',
+    'Site no ar, revisado e atualizado, com ajustes pequenos',
+    'Relatório mensal de conversas, avaliações e correções',
     'Atendimento pelo WhatsApp',
   ],
   naoInclui: [
     'Verba e gestão de anúncios',
     'Redes sociais, fotos e vídeos',
     'Loja virtual, aplicativo ou sistema',
-    'Promessa de vendas, contatos ou posição no Google',
+    'Promessa de vendas, posição no Google ou recomendação por IA',
   ],
   condicoes:
     'Escopo, prazo e condições vêm por escrito na proposta, antes de começar.',
@@ -37,7 +38,7 @@ export const oferta = {
 
 export const thiago = {
   nome: 'Thiago Piola',
-  cargo: 'Farmacêutico e fundador da Rei das Vendas',
+  cargo: 'Fundador da Rei das Vendas — vendas e Business-to-Agent',
   crf: 'CRF/SP 58.519',
   cidade: 'Franca/SP',
   anosDeBalcao: 12,
@@ -52,18 +53,21 @@ export const thiago = {
 export const passos = [
   {
     numero: '01',
-    titulo: 'Conversa',
-    texto: 'Você conta como vende hoje. Eu escuto antes de indicar.',
+    titulo: 'Diagnóstico',
+    texto:
+      'Você conta como vende hoje e eu audito como pessoas e agentes enxergam seu negócio.',
   },
   {
     numero: '02',
     titulo: 'Projeto',
-    texto: 'Proposta por escrito, site construído e aprovado com você.',
+    texto:
+      'Proposta por escrito, site construído para convencer pessoas e ser lido por agentes, aprovado com você.',
   },
   {
     numero: '03',
-    titulo: 'No ar vendendo',
-    texto: 'Site publicado, WhatsApp funcionando e cuidado todo mês.',
+    titulo: 'No ar e monitorado',
+    texto:
+      'Site publicado, WhatsApp funcionando e monitoramento mensal de visibilidade em IA.',
   },
 ] as const;
 
@@ -71,17 +75,27 @@ export const duvidas = [
   {
     pergunta: 'Quanto custa?',
     resposta:
-      'R$ 10.000 pelo projeto e R$ 700 por mês para manter o site no ar e cuidado. Um preço só, sem plano escondido.',
+      'R$ 10.000 pelo projeto e R$ 700 por mês de monitoramento, correções e cuidado. Um preço só, sem plano escondido.',
   },
   {
     pergunta: 'O que a mensalidade cobre?',
     resposta:
-      'Site no ar, revisão, ajustes pequenos de texto, foto e informação, relatório mensal e atendimento pelo WhatsApp. Coisa nova e maior entra em proposta separada.',
+      'Monitoramento mensal de como as IAs enxergam seu negócio, correções de dados e conteúdo, site no ar e revisado, ajustes pequenos, relatório mensal e atendimento pelo WhatsApp. Não é só manutenção: é vigilância comercial. Coisa nova e maior entra em proposta separada.',
+  },
+  {
+    pergunta: 'O que é vender para agentes (B2A)?',
+    resposta:
+      'É preparar seu negócio para ser encontrado, entendido e comparado também pelos agentes de IA que pesquisam e montam a lista curta para o cliente. Pessoa decide; agente filtra antes. Seu site precisa convencer os dois.',
+  },
+  {
+    pergunta: 'A IA vai recomendar meu negócio?',
+    resposta:
+      'Ninguém controla isso e recomendação não se compra. O que eu entrego é legibilidade: dados claros, oferta comparável, prova honesta e monitoramento mensal do que as IAs dizem sobre você, corrigindo o que estiver errado.',
   },
   {
     pergunta: 'Vocês garantem vendas ou primeiro lugar no Google?',
     resposta:
-      'Não. Ninguém sério garante. O que eu entrego é um site bem feito, fácil de achar e com o contato a um toque.',
+      'Não. Ninguém sério garante. O que eu entrego é um negócio fácil de achar, fácil de entender e com o contato a um toque — para pessoas e para agentes.',
   },
   {
     pergunta: 'Já tenho site. Preciso começar do zero?',

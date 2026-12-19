@@ -281,7 +281,7 @@ test('keyboard and reduced motion keep navigation and reading available', async 
   await faq.locator('summary').focus();
   await faq.locator('summary').press('Enter');
   await expect(faq).toHaveAttribute('open', '');
-  await expect(faq).toContainText('Site no ar, revisão');
+  await expect(faq).toContainText('Monitoramento mensal de como as IAs');
   await faq.locator('summary').press('Space');
   await expect(faq).not.toHaveAttribute('open', '');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

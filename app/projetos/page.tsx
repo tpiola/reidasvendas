@@ -22,8 +22,8 @@ export default function Projetos() {
           </h1>
           <p className="rv-hero-sub">
             Cada nicho vende de um jeito. Aqui está o que o site entrega em 12
-            deles, com demonstrações montadas a partir de negócios reais de
-            Franca.
+            deles, com demonstrações de modelo por nicho — sem usar nome de
+            negócio de terceiro.
           </p>
           <p className="rv-aviso rv-aviso-claro">
             Demonstrações não são clientes ainda. São o padrão de entrega que
@@ -40,7 +40,12 @@ export default function Projetos() {
           </h2>
           <ol className="rv-projetos">
             {projetosPorNicho.map((projeto, index) => (
-              <li key={projeto.id} className="rv-projeto" id={projeto.id} data-reveal>
+              <li
+                key={projeto.id}
+                className="rv-projeto"
+                id={projeto.id}
+                data-reveal
+              >
                 <div className="rv-projeto-capa rv-tilt" aria-hidden="true">
                   <span>{projeto.nicho}</span>
                 </div>
@@ -59,19 +64,18 @@ export default function Projetos() {
                     ))}
                   </ul>
                   <p>
-                    <strong>Buscas que a página mira:</strong>{' '}
-                    {projeto.buscas}.
+                    <strong>Buscas que a página mira:</strong> {projeto.buscas}.
                   </p>
                   {projeto.demonstracoes.length > 0 ? (
                     <p>
-                      Demonstração com negócio real de Franca:{' '}
+                      Demonstração de modelo por nicho:{' '}
                       {projeto.demonstracoes.join(' · ')}. Peça para ver na
                       conversa, sem compromisso.
                     </p>
                   ) : (
                     <p>
-                      Ainda sem demonstração pública neste nicho. O modelo
-                      segue o mesmo padrão dos demais.
+                      Ainda sem demonstração pública neste nicho. O modelo segue
+                      o mesmo padrão dos demais.
                     </p>
                   )}
                   <a
@@ -122,7 +126,9 @@ export default function Projetos() {
         </div>
       </section>
 
-      <JsonLd data={breadcrumb([{ name: 'Projetos por nicho', path: '/projetos' }])} />
+      <JsonLd
+        data={breadcrumb([{ name: 'Projetos por nicho', path: '/projetos' }])}
+      />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

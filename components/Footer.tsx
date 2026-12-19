@@ -14,7 +14,7 @@ export default function Footer() {
               <BrandLockup />
             </Link>
             <p>Thiago Piola · Franca/SP</p>
-            <p>Sites para negócio local vender mais.</p>
+            <p>Vendas para pessoas. Preparado para agentes.</p>
           </div>
           <div>
             <h2>WhatsApp</h2>
@@ -26,7 +26,8 @@ export default function Footer() {
             <Link href="/planos">Oferta</Link>
             <Link href="/produtos">Produtos</Link>
             <Link href="/projetos">Projetos por nicho</Link>
-            <Link href="/casos">Casos</Link>
+            <Link href="/vendas-para-agentes">Vendas para agentes</Link>
+            <Link href="/casos">Projetos e referências</Link>
             <Link href="/sobre">Sobre</Link>
             <Link href="/faq">Dúvidas</Link>
             <Link href="/area-do-cliente">Atendimento ao cliente</Link>
