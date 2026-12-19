@@ -61,7 +61,7 @@ export default function ConteudoBusca({
       </div>
       <p role="status">
         {visiveis.length}{' '}
-        {visiveis.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}.
+        {visiveis.length === 1 ? 'artigo novo encontrado' : 'artigos novos encontrados'} — os guias completos estão logo abaixo.
       </p>
       <div className="ct-grade">
         {visiveis.map((a) => (
@@ -82,8 +82,7 @@ export default function ConteudoBusca({
         ))}
         {!visiveis.length && (
           <p>
-            Nada encontrado para essa busca. Tente outra palavra ou fale com a
-            gente pelo diagnóstico.
+            Nada encontrado para essa busca. Tente outra palavra ou peça o diagnóstico.
           </p>
         )}
       </div>

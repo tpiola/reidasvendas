@@ -25,7 +25,7 @@ export const produtos: Produto[] = [
   {
     slug: 'sites',
     nome: 'Sites',
-    chamada: 'O vendedor que trabalha quando você dorme.',
+    chamada: 'Quem procura às 21h encontra resposta — não silêncio.',
     problema:
       'O cliente procura no Google, não acha seu negócio ou acha uma página fraca, e chama o concorrente. Instagram sozinho não responde busca, não mostra endereço com rota e não passa o mesmo peso de um site próprio.',
     custoDeEsperar:
@@ -91,7 +91,7 @@ export const produtos: Produto[] = [
       'Enquanto seu negócio não aparece, o concorrente aparece na busca e no feed do seu bairro todos os dias. Atenção local é disputada; quem não entra, não é lembrado.',
     entrega: [
       'Campanhas no Google e nas redes sociais mirando sua cidade e seu nicho',
-      'Página de destino preparada para transformar clique em conversa no WhatsApp',
+      'Página de destino preparada para levar quem clicou à conversa no WhatsApp',
       'Medição de conversa iniciada, não só de clique',
       'Ajuste contínuo de público, texto e verba com relatório claro',
       'Verba de mídia separada e explícita na proposta, sem surpresa',

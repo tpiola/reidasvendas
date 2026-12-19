@@ -29,7 +29,7 @@ test('home shows the single offer, honest project note and WhatsApp in every CTA
   await rejectOptionalCookies(page);
   const main = page.locator('main');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Seu próximo cliente pode chegar por uma pessoa',
+    'Seu cliente pesquisa, compara e chama',
   );
   await expect(page.locator('#oferta .rv-preco-valor')).toHaveAttribute(
     'aria-label',
