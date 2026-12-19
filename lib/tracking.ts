@@ -42,7 +42,11 @@ declare global {
   }
 }
 const GA_ID = process.env.NEXT_PUBLIC_GA4_ID;
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+// Pixel público do conjunto de dados "Rei das Vendas" no Meta Business.
+// A env permite trocar o ID sem novo código; o script só carrega após
+// consentimento de marketing (default denied).
+const PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || '1009446518504644';
 let current = deniedConsent;
 let gaLoaded = false;
 let metaLoaded = false;
