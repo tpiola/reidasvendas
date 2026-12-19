@@ -2,18 +2,27 @@
 import { metadata as meta } from '@/lib/site';
 import PageShell from '@/components/PageShell';
 import DiagnosticForm from '@/components/DiagnosticForm';
+import DiagnosticoChecklist from '@/components/content/DiagnosticoChecklist';
+import { extractUtm } from '@/lib/content-system';
+import '@/styles/conteudo.css';
 export const metadata = meta(
   'Diagnóstico comercial em Franca',
   'Conte o cenário da sua empresa. Entenda o próximo passo para site, anúncios, conteúdo e atendimento.',
   '/diagnostico',
 );
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const utm = extractUtm(await searchParams);
   return (
     <PageShell
       title="Onde sua venda perde força?"
       description="Comece pelo que sua empresa precisa resolver. A conversa inicial define o caminho; uma auditoria profissional só começa após proposta aprovada."
       path="/diagnostico"
     >
+      <DiagnosticoChecklist utm={utm} />
       <div className="split-content">
         <div>
           <h2>Uma conversa com contexto.</h2>

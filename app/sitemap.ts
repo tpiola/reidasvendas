@@ -4,6 +4,7 @@ import { articles } from '@/lib/editorial';
 import { SITE } from '@/lib/site';
 import { subscriptionSolutions } from '@/data/subscription-solutions';
 import { produtos } from '@/data/produtos';
+import { ARTIGOS } from '@/data/conteudo-artigos';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '',
@@ -17,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...subscriptionSolutions.map((item) => '/' + item.slug),
     '/metodo',
     '/diagnostico',
+    '/comecar',
+    '/conteudo',
+    ...ARTIGOS.map((a) => '/conteudo/' + a.slug),
     '/servicos',
     '/resultados',
     '/blog',
