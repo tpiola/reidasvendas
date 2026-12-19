@@ -1,5 +1,9 @@
 # Estado atual — Rei das Vendas
 
+## Domínio e pixel Meta — 19/12/2026
+
+Pedido do dono em 19/12/2026: configurar domínio e pixel no Meta Business. Portfólio Rei das Vendas: domínio reidasvendas.com.br adicionado (verificação por meta-tag publicada no head via app/layout.tsx, token público com fallback e override por NEXT_PUBLIC_META_DOMAIN_VERIFICATION) e conjunto de dados/pixel "Rei das Vendas" ID 1009446518504644 instalado pelo mecanismo existente (lib/tracking.ts, consentimento default denied; script Meta só carrega após consentimento de marketing; fallback público com override por NEXT_PUBLIC_META_PIXEL_ID, também em lib/server-events.ts para CAPI quando houver token). GA4 continua sem ID, nenhum inventado. Verificação do domínio no Meta Business depende do deploy desta mudança. Sem lease de edição ativo após esta mudança.
+
 ## Evolução objetivo/motion/blog — 19/12/2026 (PR, sem merge)
 
 Pedido do dono em 19/12/2026: menos amarelo (base branca/off-white + preto, #FFD400 só acento/CTA ~10%), funil objetivo, hero animado e scroll motion nativo (Módulo 02), header/footer profissionais com ecossistema linkado (Instagram @reidasvendasdigital, Página do Facebook, X @reidasvendasdigital — perfil em configuração, depende de confirmação — e site, mesma paleta/linguagem), WhatsApp (16) 99233-3344 nos CTAs, caminhos B2B/B2C/B2A explícitos, diferencial diagnóstico antes da receita (site, redes sociais, prompts, análise de concorrência/estratégia; sem preço novo), blog como destino editorial SEO/GEO (/blog canônico, /conteudo redireciona), formulário curto de lead via WhatsApp com LGPD e plano de stories diário no /admin/conteudo sempre diferente do feed, com indicadores e decisão por taxas. Oferta R$ 10.000 + R$ 700/mês e posicionamento B2A preservados; nada inventado; sem promessa de alcance/viralização. Entrega em branch + PR com preview; merge/deploy só com nova aprovação do dono. Sem lease de edição ativo após esta mudança.

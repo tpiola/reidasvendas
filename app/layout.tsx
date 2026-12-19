@@ -59,12 +59,13 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-    other: process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION
-      ? {
-          'facebook-domain-verification':
-            process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION,
-        }
-      : {},
+    other: {
+      // Token público de verificação do domínio no Meta Business
+      // (portfólio Rei das Vendas); a env permite trocar sem novo código.
+      'facebook-domain-verification':
+        process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ||
+        'do8m9jrg0jcwyyx56g2ie2be4n05vy',
+    },
   },
   formatDetection: { telephone: false },
 };

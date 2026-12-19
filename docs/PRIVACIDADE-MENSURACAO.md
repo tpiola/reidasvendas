@@ -77,8 +77,9 @@ Contact mede tentativa de abrir WhatsApp; não confirma conversa, resposta ou ve
 Públicas (identificadores reais, nunca placeholders em scripts):
 
 - `NEXT_PUBLIC_SITE_URL=https://www.reidasvendas.com.br`
-- `NEXT_PUBLIC_GA4_ID=G-...` [INSERIR_ID_GA4]
-- `NEXT_PUBLIC_META_PIXEL_ID=...` [INSERIR_PIXEL_ID]
+- `NEXT_PUBLIC_GA4_ID=G-...` [INSERIR_ID_GA4 — ainda sem ID, GA desligado]
+- `NEXT_PUBLIC_META_PIXEL_ID=1009446518504644` (conjunto de dados "Rei das Vendas", criado 19/12/2026; fallback público no código, script só após consentimento de marketing)
+- `NEXT_PUBLIC_META_DOMAIN_VERIFICATION=do8m9jrg0jcwyyx56g2ie2be4n05vy` (meta-tag pública de verificação do domínio reidasvendas.com.br no Meta Business)
 
 Secretas:
 

@@ -117,7 +117,8 @@ export async function sendMetaConversion(
   eventId: string,
   path: string,
 ): Promise<'sent' | 'disabled' | 'failed'> {
-  const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const pixel =
+    process.env.NEXT_PUBLIC_META_PIXEL_ID || '1009446518504644';
   const token = process.env.META_CAPI_ACCESS_TOKEN;
   const version = process.env.META_GRAPH_VERSION;
   if (
