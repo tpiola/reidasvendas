@@ -1,13 +1,14 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
 import Link from 'next/link';
 import BrandLockup from '@/components/BrandLockup';
+import { ECOSSISTEMA } from '@/lib/ecossistema';
 
 const links = [
-  ['/vendas-para-agentes', 'Agentes'],
-  ['/planos', 'Oferta'],
-  ['/produtos', 'Produtos'],
-  ['/#projetos', 'Projetos'],
-  ['/faq', 'Dúvidas'],
+  ['/', 'Início'],
+  ['/produtos', 'Serviços'],
+  ['/blog', 'Blog'],
+  ['/diagnostico', 'Diagnóstico'],
+  ['/contato', 'Contato'],
 ] as const;
 
 export default function Header() {
@@ -23,11 +24,7 @@ export default function Header() {
           </Link>
           <nav className="rv-nav" aria-label="Navegação principal">
             {links.map(([href, label]) => (
-              <Link
-                href={href}
-                key={href}
-                data-event={href === '/planos' ? 'click_cta_planos' : undefined}
-              >
+              <Link href={href} key={href}>
                 {label}
               </Link>
             ))}
@@ -36,7 +33,7 @@ export default function Header() {
             className="rv-btn rv-btn-amarelo rv-header-cta"
             href="/go/whatsapp?src=diagnostico_header"
           >
-            Pedir diagnóstico
+            WhatsApp
           </a>
           <details className="rv-menu">
             <summary aria-label="Abrir menu">Menu</summary>
@@ -46,7 +43,13 @@ export default function Header() {
                   {label}
                 </Link>
               ))}
-              <Link href="/area-do-cliente">Atendimento ao cliente</Link>
+              <Link href="/vendas-para-agentes">Vendas para agentes (B2A)</Link>
+              <Link href="/comecar">Comece por aqui</Link>
+              {ECOSSISTEMA.slice(0, 3).map((canal) => (
+                <a key={canal.nome} href={canal.href} target="_blank" rel="noopener noreferrer">
+                  {canal.nome} {canal.rotulo}
+                </a>
+              ))}
               <a href="/go/whatsapp?src=menu">Chamar no WhatsApp</a>
             </nav>
           </details>

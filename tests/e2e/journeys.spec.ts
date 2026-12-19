@@ -273,10 +273,11 @@ test('keyboard and reduced motion keep navigation and reading available', async 
     exact: true,
   });
   await expect(navigation.getByRole('link')).toHaveCount(5);
-  const work = navigation.getByRole('link', { name: 'Projetos', exact: true });
+  const work = navigation.getByRole('link', { name: 'Blog', exact: true });
   await work.focus();
   await work.press('Enter');
-  await expect(page).toHaveURL(/#projetos$/);
+  await expect(page).toHaveURL(/\/blog$/);
+  await page.goto('/');
   const faq = page.locator('#duvidas details').nth(1);
   await faq.locator('summary').focus();
   await faq.locator('summary').press('Enter');

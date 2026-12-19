@@ -55,6 +55,22 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Decisão editorial: /blog é o hub canônico único (SEO+GEO, sem
+      // duplicar conteúdo). A antiga central /conteudo e seus artigos
+      // redirecionam permanentemente (308) para /blog e /blog/[slug];
+      // redirects do Next preservam a query string, então UTMs de links
+      // já compartilhados continuam chegando ao destino.
+      { source: '/conteudo', destination: '/blog', permanent: true },
+      {
+        source: '/conteudo/:slug/opengraph-image',
+        destination: '/blog/:slug/opengraph-image',
+        permanent: true,
+      },
+      {
+        source: '/conteudo/:slug',
+        destination: '/blog/:slug',
+        permanent: true,
+      },
       { source: '/home', destination: '/', permanent: true },
       { source: '/index.php', destination: '/', permanent: true },
       { source: '/politica', destination: '/privacidade', permanent: true },

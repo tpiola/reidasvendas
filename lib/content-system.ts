@@ -284,3 +284,367 @@ export function parseCsv(text: string): Record<string, string>[] {
     Object.fromEntries(header.map((h, i) => [h.trim(), r[i] ?? ''])),
   );
 }
+
+/* ---------------- Stories diários (sempre diferentes do feed) ---------------- */
+
+/**
+ * Stories não repetem a peça do feed: cada dia referencia uma pauta, mas com
+ * ângulo próprio de bastidor/interação. Publicação é manual, na plataforma;
+ * aqui só entram plano, indicadores digitados pelo dono e sugestão por taxas.
+ */
+
+export const FORMATOS_STORY = [
+  'bastidor',
+  'enquete',
+  'diagnostico-rapido',
+  'prova-processo',
+  'pergunta-resposta',
+  'cta-whatsapp',
+] as const;
+export type FormatoStory = (typeof FORMATOS_STORY)[number];
+
+export const STATUS_STORY = [
+  'ideia',
+  'roteiro',
+  'pronto',
+  'publicado',
+  'medido',
+] as const;
+export type StatusStory = (typeof STATUS_STORY)[number];
+
+export const DESTINOS_STORY = ['blog', 'diagnostico', 'whatsapp'] as const;
+export type DestinoStory = (typeof DESTINOS_STORY)[number];
+
+export type IndicadoresStory = {
+  visualizacoes: number;
+  respostas: number;
+  cliques: number;
+  saidas: number;
+  conversas: number;
+};
+
+export type StoryDia = {
+  id: string;
+  data: string; // YYYY-MM-DD
+  pautaId?: string;
+  formato: FormatoStory;
+  gancho: string;
+  roteiro: string; // curto, tela a tela
+  interacao: string; // enquete ou pergunta
+  destino: DestinoStory;
+  utmCampaign: string;
+  status: StatusStory;
+  indicadores: IndicadoresStory;
+};
+
+export type TaxasStory = {
+  respostasPorVisualizacoes: number;
+  cliquesPorVisualizacoes: number;
+  conversasPorRespostas: number;
+  saidasPorVisualizacoes: number;
+};
+
+/** Taxas do story; denominador zero (ou negativo) resulta em 0, nunca NaN. */
+export function taxasStory(
+  story: Pick<StoryDia, 'indicadores'> | IndicadoresStory,
+): TaxasStory {
+  const i = 'indicadores' in story ? story.indicadores : story;
+  const div = (n: number, d: number) => (d > 0 ? Math.max(0, n) / d : 0);
+  return {
+    respostasPorVisualizacoes: div(i.respostas, i.visualizacoes),
+    cliquesPorVisualizacoes: div(i.cliques, i.visualizacoes),
+    conversasPorRespostas: div(i.conversas, i.respostas),
+    saidasPorVisualizacoes: div(i.saidas, i.visualizacoes),
+  };
+}
+
+export function mediana(valores: number[]): number {
+  const ordenados = valores.filter(Number.isFinite).slice().sort((a, b) => a - b);
+  if (!ordenados.length) return 0;
+  const meio = Math.floor(ordenados.length / 2);
+  return ordenados.length % 2
+    ? ordenados[meio]
+    : (ordenados[meio - 1] + ordenados[meio]) / 2;
+}
+
+export type DecisaoStory =
+  | 'repetir-formato'
+  | 'ajustar-gancho'
+  | 'trocar-interacao'
+  | 'aposentar'
+  | 'aguardar-dados';
+
+export type SugestaoStory = {
+  decisao: DecisaoStory;
+  rotulo: string;
+  /** Critério declarado da sugestão — nunca uma conclusão automática. */
+  criterio: string;
+  taxas: TaxasStory;
+  medianas: TaxasStory;
+  historicoUsado: number;
+};
+
+const ROTULOS_DECISAO: Record<DecisaoStory, string> = {
+  'repetir-formato': 'Repetir o formato',
+  'ajustar-gancho': 'Ajustar o gancho',
+  'trocar-interacao': 'Trocar a interação',
+  aposentar: 'Aposentar este ângulo',
+  'aguardar-dados': 'Aguardar dados',
+};
+
+/**
+ * Sugestão comparando as taxas do story com a mediana do próprio histórico
+ * medido (outros stories com visualizações). É sugestão com critério
+ * declarado, sem promessa de viralização: a decisão final é do dono.
+ */
+export function decisaoStory(
+  story: StoryDia,
+  historico: StoryDia[],
+): SugestaoStory {
+  const taxas = taxasStory(story);
+  const outros = historico.filter(
+    (s) => s.id !== story.id && s.indicadores.visualizacoes > 0,
+  );
+  const taxasHistorico = outros.map(taxasStory);
+  const medianas: TaxasStory = {
+    respostasPorVisualizacoes: mediana(
+      taxasHistorico.map((t) => t.respostasPorVisualizacoes),
+    ),
+    cliquesPorVisualizacoes: mediana(
+      taxasHistorico.map((t) => t.cliquesPorVisualizacoes),
+    ),
+    conversasPorRespostas: mediana(
+      taxasHistorico.map((t) => t.conversasPorRespostas),
+    ),
+    saidasPorVisualizacoes: mediana(
+      taxasHistorico.map((t) => t.saidasPorVisualizacoes),
+    ),
+  };
+  const base = { taxas, medianas, historicoUsado: outros.length };
+  const sugestao = (decisao: DecisaoStory, criterio: string): SugestaoStory => ({
+    decisao,
+    rotulo: ROTULOS_DECISAO[decisao],
+    criterio: `${criterio} Sugestão, não conclusão automática: confirme com o contexto do dia antes de decidir.`,
+    ...base,
+  });
+
+  if (story.indicadores.visualizacoes <= 0 || outros.length < 3) {
+    return sugestao(
+      'aguardar-dados',
+      `Sem base para comparar: este story tem ${Math.max(0, story.indicadores.visualizacoes)} visualizações e o histórico medido tem ${outros.length} story(ies); o critério pede visualizações neste story e pelo menos 3 stories medidos no próprio histórico.`,
+    );
+  }
+
+  const respOk = taxas.respostasPorVisualizacoes >= medianas.respostasPorVisualizacoes;
+  const cliquesOk = taxas.cliquesPorVisualizacoes >= medianas.cliquesPorVisualizacoes;
+  const conversasOk = taxas.conversasPorRespostas >= medianas.conversasPorRespostas;
+  const saidasOk = taxas.saidasPorVisualizacoes <= medianas.saidasPorVisualizacoes;
+
+  if (respOk && cliquesOk && conversasOk && saidasOk) {
+    return sugestao(
+      'repetir-formato',
+      'Respostas/visualizações, cliques/visualizações e conversas/respostas ficaram na mediana do próprio histórico ou acima, e saídas/visualizações não passaram da mediana.',
+    );
+  }
+  if (
+    !respOk &&
+    !cliquesOk &&
+    medianas.saidasPorVisualizacoes > 0 &&
+    taxas.saidasPorVisualizacoes > medianas.saidasPorVisualizacoes * 1.5
+  ) {
+    return sugestao(
+      'aposentar',
+      'Respostas e cliques ficaram abaixo da mediana do próprio histórico e as saídas passaram de 1,5× a mediana: o ângulo perde gente sem gerar interação nem clique.',
+    );
+  }
+  if (
+    (!respOk && cliquesOk) ||
+    (respOk && taxas.conversasPorRespostas < medianas.conversasPorRespostas)
+  ) {
+    return sugestao(
+      'trocar-interacao',
+      !respOk
+        ? 'Cliques ficaram na mediana ou acima, mas respostas ficaram abaixo: há interesse no destino e a enquete/pergunta é o elo fraco.'
+        : 'Respostas ficaram na mediana ou acima, mas conversas/respostas ficou abaixo: a interação gera resposta que não vira conversa.',
+    );
+  }
+  return sugestao(
+    'ajustar-gancho',
+    'Respostas e/ou cliques ficaram abaixo da mediana do próprio histórico sem saída extrema: a entrada (primeira tela) é o primeiro ajuste a testar, mantendo formato e interação.',
+  );
+}
+
+const ROTEIROS_STORY: Record<
+  FormatoStory,
+  { gancho: (tema: string) => string; roteiro: (tema: string) => string; interacao: string; destino: DestinoStory }
+> = {
+  bastidor: {
+    gancho: (tema) => `Bastidor, não o post: o processo por trás de “${tema}”, sem repetir a peça do feed.`,
+    roteiro: (tema) =>
+      `Tela 1: mostre a mesa/tela onde você trabalha em “${tema}”. Tela 2: um passo do processo que não aparece no feed. Tela 3: o que você ainda está ajustando e o link para ler o artigo.`,
+    interacao: 'Pergunta: “Quer ver esse bastidor toda semana? Responde SIM ou NÃO.”',
+    destino: 'blog',
+  },
+  enquete: {
+    gancho: (tema) => `Antes do post sobre “${tema}”: qual lado dessa escolha é o seu hoje?`,
+    roteiro: () =>
+      'Tela 1: a escolha em uma frase, com os dois lados nomeados. Tela 2: enquete com duas opções reais do dia a dia. Tela 3: diga que o resultado entra no próximo conteúdo e aponte o diagnóstico.',
+    interacao: 'Enquete com duas opções (ex.: “Já faço” × “Ainda não”).',
+    destino: 'diagnostico',
+  },
+  'diagnostico-rapido': {
+    gancho: (tema) => `Teste de 10 segundos ligado a “${tema}”: confira um sinal no seu próprio negócio.`,
+    roteiro: () =>
+      'Tela 1: peça para a pessoa abrir o próprio perfil/site. Tela 2: um único sinal para conferir, sem lista longa. Tela 3: quem não achou o sinal faz o diagnóstico completo pelo link.',
+    interacao: 'Enquete: “Achou o sinal?” — “Sim” × “Não achei”.',
+    destino: 'diagnostico',
+  },
+  'prova-processo': {
+    gancho: (tema) => `Prova de processo, não promessa: como “${tema}” sai do papel, passo a passo.`,
+    roteiro: () =>
+      'Tela 1: o ponto de partida, como está hoje. Tela 2: o passo executado, mostrado na tela. Tela 3: o estado depois do passo e o link do artigo que detalha o método. Sem número que não possa ser mostrado.',
+    interacao: 'Pergunta: “Qual passo você quer detalhado? Responde com o número.”',
+    destino: 'blog',
+  },
+  'pergunta-resposta': {
+    gancho: (tema) => `Caixa aberta sobre “${tema}”: a dúvida real vale mais que o post pronto.`,
+    roteiro: () =>
+      'Tela 1: caixa de perguntas com o tema do dia. Tela 2: responda uma dúvida recebida (ou declare que ainda não chegou nenhuma). Tela 3: convide quem quer olhar o próprio caso a chamar no WhatsApp.',
+    interacao: 'Caixa de perguntas aberta no tema da pauta.',
+    destino: 'whatsapp',
+  },
+  'cta-whatsapp': {
+    gancho: (tema) => `Se “${tema}” é o seu gargalo hoje, o próximo passo é uma conversa, não outro post.`,
+    roteiro: () =>
+      'Tela 1: nomeie o gargalo em uma frase. Tela 2: diga exatamente o que acontece ao chamar (diagnóstico, sem promessa de resultado). Tela 3: botão/link para o WhatsApp com a origem stories.',
+    interacao: 'Pergunta de resposta rápida: “Quer que eu olhe o seu caso? Responde EU QUERO.”',
+    destino: 'whatsapp',
+  },
+};
+
+function somarDias(dataIso: string, dias: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataIso);
+  if (!m) throw new RangeError(`Data inválida (esperado YYYY-MM-DD): ${dataIso}`);
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (
+    d.getUTCFullYear() !== Number(m[1]) ||
+    d.getUTCMonth() !== Number(m[2]) - 1 ||
+    d.getUTCDate() !== Number(m[3])
+  )
+    throw new RangeError(`Data inexistente: ${dataIso}`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Plano de 7 dias a partir das pautas: formatos rotacionando, cada story
+ * referenciando uma pauta com ângulo de bastidor/interação — nunca a peça do
+ * feed repetida. Sem pautas, usa tema genérico declarado, sem inventar caso.
+ */
+export function gerarPlanoStories(pautas: Pauta[], dataInicio: string): StoryDia[] {
+  somarDias(dataInicio, 0); // valida a data antes de gerar
+  return Array.from({ length: 7 }, (_, i) => {
+    const data = somarDias(dataInicio, i);
+    const formato = FORMATOS_STORY[i % FORMATOS_STORY.length];
+    const pauta = pautas.length ? pautas[i % pautas.length] : undefined;
+    const tema = pauta?.titulo ?? 'presença digital do negócio local';
+    const modelo = ROTEIROS_STORY[formato];
+    return {
+      id: `story-${data}-${formato}`,
+      data,
+      ...(pauta ? { pautaId: pauta.id } : {}),
+      formato,
+      gancho: modelo.gancho(tema),
+      roteiro: `${modelo.roteiro(tema)} Não repita a peça do feed: o story é bastidor/interação do mesmo tema.`,
+      interacao: modelo.interacao,
+      destino: modelo.destino,
+      utmCampaign: `stories_${data.replaceAll('-', '_')}_${formato.replaceAll('-', '_')}`,
+      status: 'ideia',
+      indicadores: {
+        visualizacoes: 0,
+        respostas: 0,
+        cliques: 0,
+        saidas: 0,
+        conversas: 0,
+      },
+    };
+  });
+}
+
+/** Link do destino do story com UTM de stories (blog, diagnóstico ou WhatsApp). */
+export function linkDestinoStory(story: StoryDia): string {
+  const utm: Utm = {
+    utm_source: 'instagram',
+    utm_medium: 'stories',
+    utm_campaign: sanitizeUtmValue(story.utmCampaign),
+    utm_content: sanitizeUtmValue(story.formato),
+  };
+  if (story.destino === 'whatsapp')
+    return whatsappComUtm('Olá! Vim pelo story e quero um diagnóstico.', utm);
+  return buildUtmLink({
+    base: 'https://www.reidasvendas.com.br',
+    destino: story.destino === 'blog' ? '/blog' : '/diagnostico',
+    source: 'instagram',
+    medium: 'stories',
+    campaign: story.utmCampaign,
+    content: story.formato,
+  });
+}
+
+/* ---------------- CSV de stories ---------------- */
+
+export const COLUNAS_CSV_STORIES = [
+  'id', 'data', 'pautaId', 'formato', 'gancho', 'roteiro', 'interacao',
+  'destino', 'utmCampaign', 'status', 'visualizacoes', 'respostas',
+  'cliques', 'saidas', 'conversas',
+] as const;
+
+export function storiesParaCsv(stories: StoryDia[]): string {
+  return toCsv(
+    stories.map((s) => ({
+      id: s.id,
+      data: s.data,
+      pautaId: s.pautaId ?? '',
+      formato: s.formato,
+      gancho: s.gancho,
+      roteiro: s.roteiro,
+      interacao: s.interacao,
+      destino: s.destino,
+      utmCampaign: s.utmCampaign,
+      status: s.status,
+      ...s.indicadores,
+    })),
+    [...COLUNAS_CSV_STORIES],
+  );
+}
+
+export function parseStoriesCsv(texto: string): StoryDia[] {
+  const num = (v: string | undefined) => Math.max(0, Number(v) || 0);
+  return parseCsv(texto)
+    .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.data ?? ''))
+    .map((r, i) => ({
+      id: r.id || `story-importado-${i + 1}`,
+      data: r.data,
+      ...(r.pautaId ? { pautaId: r.pautaId } : {}),
+      formato: (FORMATOS_STORY.includes(r.formato as FormatoStory)
+        ? r.formato
+        : 'bastidor') as FormatoStory,
+      gancho: r.gancho ?? '',
+      roteiro: r.roteiro ?? '',
+      interacao: r.interacao ?? '',
+      destino: (DESTINOS_STORY.includes(r.destino as DestinoStory)
+        ? r.destino
+        : 'diagnostico') as DestinoStory,
+      utmCampaign: r.utmCampaign || `stories_${r.data.replaceAll('-', '_')}`,
+      status: (STATUS_STORY.includes(r.status as StatusStory)
+        ? r.status
+        : 'ideia') as StatusStory,
+      indicadores: {
+        visualizacoes: num(r.visualizacoes),
+        respostas: num(r.respostas),
+        cliques: num(r.cliques),
+        saidas: num(r.saidas),
+        conversas: num(r.conversas),
+      },
+    }));
+}

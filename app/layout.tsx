@@ -16,6 +16,7 @@ import '@/styles/commercial-flow.css';
 import '@/styles/subscription-journey.css';
 import '@/styles/studio.css';
 import '@/styles/rei.css';
+import '@/styles/evolucao.css';
 const archivoBlack = localFont({
   src: '../public/fonts/archivo-black-latin.woff2',
   display: 'swap',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0A0A0A',
+  themeColor: '#FAF8F2',
   colorScheme: 'light',
 };
 export default function RootLayout({

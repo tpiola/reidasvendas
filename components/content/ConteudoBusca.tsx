@@ -37,7 +37,7 @@ export default function ConteudoBusca({
   return (
     <>
       <div className="ct-busca">
-        <label htmlFor="busca-conteudo">Buscar na central de conteúdo</label>
+        <label htmlFor="busca-conteudo">Buscar no blog</label>
         <input
           id="busca-conteudo"
           type="search"
@@ -72,13 +72,10 @@ export default function ConteudoBusca({
               {a.pilar}
             </p>
             <h2>
-              <Link href={withUtm(`/conteudo/${a.slug}`, utm)}>{a.titulo}</Link>
+              <Link href={withUtm(`/blog/${a.slug}`, utm)}>{a.titulo}</Link>
             </h2>
             <p>{a.descricao}</p>
-            <Link
-              className="text-link"
-              href={withUtm(`/conteudo/${a.slug}`, utm)}
-            >
+            <Link className="text-link" href={withUtm(`/blog/${a.slug}`, utm)}>
               Ler o artigo →
             </Link>
           </article>

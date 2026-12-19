@@ -1,0 +1,173 @@
+/*
+ * Evolução 19/12/2026 — pedido do dono: menos amarelo, funil objetivo.
+ * Base branca/off-white + preto; #FFD400 só acento e CTA (~10% da tela).
+ * Motion nativo (Módulo 02): transform/opacity, conteúdo visível por
+ * padrão, prefers-reduced-motion desliga tudo sem perder conteúdo.
+ */
+:root {
+  --evo-off: #faf8f2;
+  --evo-linha: #e7e2d4;
+}
+body { background: var(--evo-off); }
+
+/* Header claro de autoridade */
+.site-header.rv-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 2px solid #0a0a0a;
+}
+.rv-header .brand, .rv-header .rv-brand-name { color: #0a0a0a; }
+.rv-nav a { color: #0a0a0a; }
+.rv-nav a:hover { color: #0a0a0a; text-decoration: underline; text-decoration-color: #ffd400; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.rv-menu summary { color: #0a0a0a; }
+.rv-menu nav { background: #fff; }
+.rv-menu nav a { color: #0a0a0a; }
+
+/* Hero claro com motion que guia o olho até o CTA */
+.rv-hero {
+  background: var(--evo-off);
+  color: #0a0a0a;
+  border-bottom: 2px solid #0a0a0a;
+  overflow: clip;
+}
+.rv-hero h1 { color: #0a0a0a; }
+.rv-hero h1 em {
+  color: #0a0a0a;
+  background-image: linear-gradient(#ffd400, #ffd400);
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+}
+.rv-hero-sub { color: #262626 !important; }
+.rv-hero-zap { color: #0a0a0a; }
+.rv-hero-zap:hover { color: #0a0a0a; }
+.rv-selo { background: #fff; border: 2px solid #0a0a0a; box-shadow: 4px 4px 0 #ffd400; }
+.rv-ficha {
+  background: #fff;
+  outline: none;
+  box-shadow: 10px 10px 0 #0a0a0a !important;
+}
+.rv-ficha-topo { color: #0a0a0a; }
+.rv-ficha-topo::before { content: ''; display: inline-block; width: 22px; height: 8px; background: #ffd400; margin-right: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rv-hero-copy > * { animation: evo-slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rv-hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+  .rv-hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+  .rv-hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+  .rv-hero h1 em { animation: evo-underline 0.9s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rv-hero .rv-ficha { animation: evo-slide 0.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  /* Hero nunca nasce invisível: LCP não espera animação */
+  @keyframes evo-slide {
+    from { transform: translateY(18px); }
+    to { transform: translateY(0); }
+  }
+  @keyframes evo-rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes evo-underline {
+    from { background-size: 0% 0.32em; }
+    to { background-size: 100% 0.32em; }
+  }
+  /* Scroll motion nativo — padrão ouro Módulo 02 */
+  @supports (animation-timeline: view()) {
+    [data-reveal], .ct-reveal {
+      animation: evo-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-hero-copy > *, .rv-hero h1 em, .rv-hero .rv-ficha, [data-reveal], .ct-reveal {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Seções escuras viram off-white; preto fica para footer e CTA final */
+.rv-preto { background: #fff; color: #0a0a0a; border-block: 1px solid var(--evo-linha); }
+.rv-preto p, .rv-preto li, .rv-preto h3 { color: #262626; }
+.rv-preto .rv-titulo { color: #0a0a0a; }
+.rv-preto .rv-titulo mark, .rv-titulo-amarelo {
+  color: #0a0a0a !important;
+  background: linear-gradient(#ffd400, #ffd400) no-repeat 0 88% / 100% 0.32em;
+  padding: 0 0.08em;
+}
+.rv-branco .rv-titulo mark, .rv-thiago-texto h2 mark {
+  background: linear-gradient(#ffd400, #ffd400) no-repeat 0 88% / 100% 0.32em;
+  padding: 0 0.08em;
+}
+.rv-preto .rv-btn-linha { color: #0a0a0a; border-color: #0a0a0a; }
+.rv-selos li:first-child { background: #fff; box-shadow: 4px 4px 0 #ffd400; }
+.rv-thiago-monograma { background: #fff; box-shadow: 10px 10px 0 #0a0a0a !important; }
+.rv-thiago-monograma span { color: #0a0a0a; }
+
+/* Oferta: preço preto sobre branco, amarelo só no botão */
+.rv-oferta { background: var(--evo-off) !important; color: #0a0a0a !important; }
+.rv-oferta p, .rv-oferta li, .rv-oferta h2, .rv-oferta h3 { color: #262626 !important; }
+.rv-preco { background: #fff; border: 2px solid #0a0a0a; box-shadow: 10px 10px 0 #ffd400 !important; }
+.rv-preco-rotulo { color: #0a0a0a !important; }
+.rv-preco-valor { color: #0a0a0a !important; }
+.rv-preco-nota { color: #444 !important; }
+.rv-listas h2, .rv-listas h3 { color: #0a0a0a !important; }
+.rv-listas li { border-bottom-color: var(--evo-linha); }
+.rv-nao li { color: #555 !important; }
+
+/* CTA final: preto com botão amarelo (único bloco escuro da home) */
+.rv-cta-final { background: #0a0a0a; color: #fff; }
+.rv-cta-final h2 { color: #fff; }
+.rv-cta-final .rv-btn-preto { background: #ffd400; color: #0a0a0a; border-color: #ffd400; }
+
+/* Footer do ecossistema */
+.rv-footer-grid--eco { grid-template-columns: 1.3fr 1fr 1fr 1.1fr; }
+.rv-footer-grid--eco > nav { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rv-footer h2 { color: #fff; }
+.rv-footer h2::before { content: ''; display: inline-block; width: 18px; height: 7px; background: #ffd400; margin-right: 8px; }
+.rv-footer-sub { margin-top: 22px !important; }
+.rv-footer a:hover { color: #fff; text-decoration: underline; text-decoration-color: #ffd400; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 900px) { .rv-footer-grid--eco { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .rv-footer-grid--eco { grid-template-columns: 1fr; } }
+
+/* Caminhos B2B / B2C / B2A — assimétrico, sem 3 cards iguais */
+.evo-caminhos { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 0; border: 2px solid #0a0a0a; background: #fff; }
+.evo-caminho { padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; }
+.evo-caminho + .evo-caminho { border-left: 1px solid var(--evo-linha); }
+.evo-caminho--destaque { background: var(--evo-off); }
+.evo-caminho .evo-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.evo-caminho .evo-tag::before { content: ''; display: inline-block; width: 18px; height: 7px; background: #ffd400; margin-right: 8px; }
+.evo-caminho h3 { font-size: 1.35rem; margin: 0; }
+.evo-caminho p { margin: 0; color: #333; }
+.evo-caminho a { margin-top: auto; font-weight: 700; color: #0a0a0a; text-decoration: underline; text-decoration-color: #ffd400; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+@media (max-width: 900px) {
+  .evo-caminhos { grid-template-columns: 1fr; }
+  .evo-caminho + .evo-caminho { border-left: 0; border-top: 1px solid var(--evo-linha); }
+}
+
+/* Diferencial + serviços em lista editorial */
+.evo-diferencial { max-width: 62ch; font-size: 1.2rem; }
+.evo-diferencial strong { background: linear-gradient(#ffd400, #ffd400) no-repeat 0 88% / 100% 0.32em; }
+.evo-servicos { list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid #0a0a0a; }
+.evo-servicos li { border-bottom: 1px solid var(--evo-linha); }
+.evo-servicos a {
+  display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: baseline;
+  padding: 20px 4px; color: #0a0a0a; text-decoration: none;
+}
+.evo-servicos a:hover { background: #fff; }
+.evo-servicos .evo-num { font-family: var(--font-display); font-size: 1.1rem; }
+.evo-servicos .evo-nome { font-family: var(--font-sub); font-weight: 700; font-size: 1.15rem; display: block; }
+.evo-servicos .evo-desc { color: #444; display: block; margin-top: 4px; }
+.evo-servicos .evo-seta { font-weight: 700; }
+
+/* Blog na home */
+.evo-blog-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid #0a0a0a; }
+.evo-blog-lista li { border-bottom: 1px solid var(--evo-linha); }
+.evo-blog-lista a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; color: #0a0a0a; text-decoration: none; font-weight: 700; }
+.evo-blog-lista a:hover { background: #fff; }
+.evo-blog-lista span { color: #555; font-weight: 400; white-space: nowrap; }
+
+/* Contraste AA sobre base clara: amarelo nunca é cor de texto */
+.rv-passo-num, .rv-projeto-num { color: #0a0a0a; }
+.breadcrumbs, .breadcrumbs a, .breadcrumbs span { color: #3d3d3d; }
+.rv-hero .breadcrumbs, .rv-hero .breadcrumbs a { color: #3d3d3d; }
