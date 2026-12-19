@@ -9,7 +9,7 @@ export default function Article({ article: a }: { article: EditorialArticle }) {
       <div className="article-layout">
         <article className="prose">
           <p className="muted">
-            {a.category} · Atualizado em 23/10/2026 · Equipe Rei das Vendas
+            {a.category} · Atualizado em 23/10/2026 · Thiago Piola
           </p>
           {a.sections.map((s) => (
             <section key={s.heading}>

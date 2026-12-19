@@ -17,7 +17,7 @@ import { whatsappDireto } from '@/lib/ecossistema';
 
 export const metadata = createMetadata(
   'Vendas para pessoas, preparado para agentes',
-  'Seu próximo cliente pode chegar por uma pessoa ou pelo agente dela. Sites e presença comercial para negócio local ser encontrado, entendido e escolhido por clientes e agentes de IA. R$ 10.000 + R$ 700/mês.',
+  'Seu cliente pesquisa, compara e chama. Presença e processo comercial para a sua empresa estar pronta nas três horas — inclusive fora do horário. R$ 10.000 + R$ 700/mês.',
   '/',
 );
 
@@ -34,15 +34,18 @@ export default function Home() {
               Vendas para pessoas • Preparado para agentes • Franca/SP
             </p>
             <h1 id="home-title">
-              Seu próximo cliente pode chegar por uma pessoa.{' '}
+              Seu cliente pesquisa, compara e chama.{' '}
               <span className="rv-linha">
-                Ou pelo <em>agente</em> dela.
+                Sua empresa precisa estar pronta nas três horas — inclusive
+                fora do <em>horário</em>.
               </span>
             </h1>
             <p className="rv-hero-sub">
-              Construímos a presença comercial do seu negócio para convencer os
-              dois: clareza para o dono, estrutura para a IA e contato direto no
-              WhatsApp.
+              A Rei das Vendas organiza a presença e o processo comercial do
+              seu negócio: site legível para pessoas e para agentes de IA,
+              WhatsApp com mensagem certa e medição mensal do que as IAs dizem
+              de você. Diagnóstico antes da receita: nem sempre o que funciona
+              para muitos funciona para o seu negócio.
             </p>
             <div className="rv-hero-acao">
               <a
@@ -50,7 +53,7 @@ export default function Home() {
                 href="/go/whatsapp?src=diagnostico_b2a_home"
                 data-event="click_cta_diagnostico_b2a"
               >
-                Pedir diagnóstico de vendas e agentes
+                Pedir diagnóstico no WhatsApp — (16) 99233-3344
               </a>
               <Link className="rv-hero-zap" href="/vendas-para-agentes">
                 Ver como um agente escolhe
@@ -69,7 +72,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>O quê</dt>
-                <dd>Site premium + prontidão para agentes de IA</dd>
+                <dd>Presença e processo comercial + prontidão para agentes de IA</dd>
               </div>
               <div>
                 <dt>Quanto</dt>
@@ -79,6 +82,64 @@ export default function Home() {
               </div>
             </dl>
           </aside>
+        </div>
+      </section>
+
+      {/* 1.0 Dor do dono B2B: escala, reforma e margem — fato datado */}
+      <section
+        id="conta-do-dono"
+        className="rv-secao rv-branco"
+        aria-labelledby="conta-do-dono-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="conta-do-dono-title" className="rv-titulo">
+            A conta do dono apertou. <mark>O processo precisa responder.</mark>
+          </h2>
+          <p className="rv-aviso">
+            Desde 16 de dezembro de 2026, a regra geral é até 42 horas por
+            semana e duas folgas, sem redução de salário; em dezembro de 2027,
+            o teto cai para 40 horas (EC 141/2026). Em 2027, a CBS entra no
+            lugar de PIS e Cofins, e a troca de ICMS/ISS pelo IBS vai até 2033
+            (EC 132/2023 e LC 214/2025). Regra nova não se discute no balcão —
+            se absorve com processo.
+          </p>
+          <p className="rv-aviso">
+            Sobra menos espaço para venda perdida por desorganização: cliente
+            que pesquisou e não achou, chamou fora do horário e não foi
+            respondido, pediu preço no dia em que o vendedor estava de folga.
+          </p>
+          <p className="rv-aviso">
+            Não controlamos lei nem imposto. Controlamos o que está dentro da
+            sua empresa: ser encontrado, ser entendido, responder rápido e
+            medir onde a conversa trava. É aí que este projeto trabalha.
+          </p>
+        </div>
+      </section>
+
+      {/* 1.0.1 Tese do colaborador */}
+      <section
+        id="colaborador"
+        className="rv-secao rv-branco"
+        aria-labelledby="colaborador-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="colaborador-title" className="rv-titulo">
+            Automação não é sinônimo de <mark>desligar gente.</mark>
+          </h2>
+          <p className="rv-aviso">
+            Neste projeto, IA e automação entram para tirar da equipe o
+            trabalho repetitivo — responder o básico fora do horário, organizar
+            origem de conversa, lembrar retorno — e devolver tempo das pessoas
+            para o que vende: atendimento, negociação e cuidado com quem já é
+            cliente.
+          </p>
+          <p className="rv-aviso">
+            Regra da casa: toda automação tem saída para uma pessoa, e nenhuma
+            etapa que exige julgamento roda sem supervisão definida. Se um dia
+            a sua empresa decidir reduzir equipe, que seja decisão sua de
+            gestão — não consequência escondida de uma ferramenta instalada
+            aqui.
+          </p>
         </div>
       </section>
 
@@ -133,12 +194,13 @@ export default function Home() {
       <section className="rv-secao rv-branco" aria-labelledby="caminhos-title">
         <div className="rv-wrap">
           <h2 id="caminhos-title" className="rv-titulo">
-            Para quem você vende? <mark>Escolha o caminho.</mark>
+            Quem contrata é a sua empresa. Quem compra dela pode ser pessoa,
+            empresa — <mark>e o agente dos dois.</mark>
           </h2>
           <div className="evo-caminhos">
             <article className="evo-caminho evo-caminho--destaque" data-reveal>
-              <p className="evo-tag">B2C · negócio local</p>
-              <h3>Você vende para o consumidor da sua cidade</h3>
+              <p className="evo-tag">Seu cliente é pessoa</p>
+              <h3>Ele pesquisa, compara e chama</h3>
               <p>
                 Farmácia, clínica, salão, oficina, restaurante: o cliente
                 pesquisa no celular, compara e chama no WhatsApp. Site claro,
@@ -147,8 +209,8 @@ export default function Home() {
               <a href={whatsappDireto('home-b2c')}>Conversar sobre meu negócio local →</a>
             </article>
             <article className="evo-caminho" data-reveal>
-              <p className="evo-tag">B2B · empresa para empresa</p>
-              <h3>Você vende para outra empresa</h3>
+              <p className="evo-tag">Seu cliente é outra empresa</p>
+              <h3>Ele precisa defender a compra por dentro</h3>
               <p>
                 Quem compra para a empresa precisa de ficha comparável:
                 escopo, condições, prazo e prova de processo. Presença que
@@ -157,8 +219,8 @@ export default function Home() {
               <a href={whatsappDireto('home-b2b')}>Conversar sobre venda B2B →</a>
             </article>
             <article className="evo-caminho" data-reveal>
-              <p className="evo-tag">B2A · preparado para agentes</p>
-              <h3>O agente de IA pesquisa por ele</h3>
+              <p className="evo-tag">E o agente de IA dos dois</p>
+              <h3>Ele monta a lista curta antes da decisão</h3>
               <p>
                 Dados estruturados, preço e condições legíveis para a IA montar
                 a lista curta — e entregar a decisão para a pessoa, sem
@@ -288,7 +350,7 @@ export default function Home() {
       >
         <div className="rv-wrap">
           <h2 id="produtos-title" className="rv-titulo">
-            Quatro produtos. Um objetivo: <mark>vender mais.</mark>
+            Quatro frentes, <mark>uma de cada vez.</mark>
           </h2>
           <p className="rv-aviso">
             Site, tráfego pago, social media e consultoria em fichas comparáveis

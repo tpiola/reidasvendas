@@ -49,6 +49,7 @@ export const organization = {
     'https://www.instagram.com/reidasvendasdigital/',
     'https://www.facebook.com/oficialtendenciamasculina',
     'https://x.com/reidasvendas1',
+    'https://www.tiktok.com/@thiago.piola7',
   ],
   description:
     'Vendas para pessoas, preparado para agentes: sites, tráfego pago, social media e consultoria para negócios locais de Franca/SP serem encontrados, entendidos e escolhidos por clientes e agentes de IA.',
@@ -99,7 +100,13 @@ export function homeSchema() {
         },
         areaServed: [
           { '@type': 'City', name: 'Franca' },
-          { '@type': 'State', name: 'São Paulo' },
+          { '@type': 'Country', name: 'Brasil' },
+        ],
+        sameAs: [
+          'https://www.instagram.com/reidasvendasdigital/',
+          'https://www.facebook.com/oficialtendenciamasculina',
+          'https://x.com/reidasvendas1',
+          'https://www.tiktok.com/@thiago.piola7',
         ],
         founder: { '@id': SITE + '/#thiago' },
         parentOrganization: { '@id': SITE + '/#organization' },

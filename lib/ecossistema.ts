@@ -21,6 +21,11 @@ export const ECOSSISTEMA = [
     href: 'https://x.com/reidasvendas1',
   },
   {
+    nome: 'TikTok',
+    rotulo: '@thiago.piola7',
+    href: 'https://www.tiktok.com/@thiago.piola7',
+  },
+  {
     nome: 'Site',
     rotulo: 'reidasvendas.com.br',
     href: 'https://www.reidasvendas.com.br/',

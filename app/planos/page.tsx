@@ -12,7 +12,7 @@ import {
 
 export const metadata = createMetadata(
   'Oferta: R$ 10.000 + R$ 700/mês',
-  'Um projeto, uma mensalidade, sem surpresa. Site profissional para negócio local de Franca: R$ 10.000 pelo projeto e R$ 700/mês de manutenção.',
+  'Um projeto, uma mensalidade, sem surpresa. Site profissional para negócio local de Franca: R$ 10.000 pelo projeto e R$ 700/mês de monitoramento de visibilidade em IA.',
   '/planos',
 );
 

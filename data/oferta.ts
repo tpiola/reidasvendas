@@ -80,7 +80,7 @@ export const duvidas = [
   {
     pergunta: 'O que a mensalidade cobre?',
     resposta:
-      'Monitoramento mensal de como as IAs enxergam seu negócio, correções de dados e conteúdo, site no ar e revisado, ajustes pequenos, relatório mensal e atendimento pelo WhatsApp. Não é só manutenção: é vigilância comercial. Coisa nova e maior entra em proposta separada.',
+      'Monitoramento mensal de como as IAs enxergam seu negócio, correções de dados e conteúdo, site no ar e revisado, ajustes pequenos, relatório mensal e atendimento pelo WhatsApp. Não é só manutenção: é acompanhamento comercial. Coisa nova e maior entra em proposta separada.',
   },
   {
     pergunta: 'O que é vender para agentes (B2A)?',
@@ -106,6 +106,31 @@ export const duvidas = [
     pergunta: 'O domínio fica no meu nome?',
     resposta:
       'Fica. O domínio é do seu negócio. Acesso, prazo e cancelamento ficam por escrito antes de começar.',
+  },
+  {
+    pergunta: 'A IA vai substituir minha equipe?',
+    resposta:
+      'Não é esse o projeto. A automação cuida do repetitivo e do fora de horário; sua equipe fica com atendimento e venda, que é onde gente faz diferença. Quem decide quadro é você, com número na mão — meu trabalho é dar processo e medição para essa decisão ser boa.',
+  },
+  {
+    pergunta: 'R$ 10.000 não é caro?',
+    resposta:
+      'É o preço de um projeto com escopo e condições por escrito: site, ficha comercial estruturada, auditoria de visibilidade, Google/Maps consistentes e WhatsApp por serviço — mais monitoramento mensal com placar por R$ 700/mês. Não é site de prateleira nem promessa de venda: se no diagnóstico eu concluir que o seu caso não precisa disso agora, digo antes de você gastar. Prazo e forma de pagamento são confirmados na conversa e registrados na proposta, antes de qualquer compromisso.',
+  },
+  {
+    pergunta: 'Não tenho tempo para acompanhar projeto.',
+    resposta:
+      'O diagnóstico é uma conversa inicial, sem compromisso. Depois, você aprova escopo e o site antes de ir ao ar; o resto é execução minha e relatório mensal. Tempo de dono é o recurso mais caro da empresa — o processo foi desenhado para gastar pouco dele.',
+  },
+  {
+    pergunta: 'Já tenho Instagram. Preciso de site?',
+    resposta:
+      'O Instagram descobre e conversa. O que ele não faz é responder busca no Google, guardar preço, horário e condições num endereço seu, nem ser lido com consistência por um agente de IA. Não é trocar o Instagram: é dar a ele um destino próprio.',
+  },
+  {
+    pergunta: 'O diagnóstico é pago?',
+    resposta:
+      'A conversa inicial e o checklist são sem compromisso. O diagnóstico é apresentado antes de qualquer proposta, e as condições de uma auditoria profissional são confirmadas na conversa. Nada é cobrado sem escopo aprovado por escrito.',
   },
   {
     pergunta: 'Atende só Franca?',
