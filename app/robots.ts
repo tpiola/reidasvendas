@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // HTML noindex pages stay crawlable so search engines can read that directive.
-      disallow: ['/api/', '/go/', '/csp-report'],
+      disallow: ['/api/', '/go/', '/csp-report', '/admin/'],
     },
     sitemap: SITE + '/sitemap.xml',
     host: SITE,
