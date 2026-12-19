@@ -1,8 +1,7 @@
 /**
  * Ecossistema Rei das Vendas — fonte única dos canais.
  * Mesma marca, mesma linguagem e mesma paleta em site e redes.
- * X @reidasvendasdigital: configuração em andamento em outra frente;
- * o link aponta para o perfil e depende de confirmação de Thiago.
+ * X @reidasvendas1: perfil configurado e salvo por Thiago em 19/12/2026.
  * Facebook: Página Rei das Vendas (username legado ainda em troca).
  */
 export const ECOSSISTEMA = [
@@ -18,8 +17,8 @@ export const ECOSSISTEMA = [
   },
   {
     nome: 'X',
-    rotulo: '@reidasvendasdigital',
-    href: 'https://x.com/reidasvendasdigital',
+    rotulo: '@reidasvendas1',
+    href: 'https://x.com/reidasvendas1',
   },
   {
     nome: 'Site',
