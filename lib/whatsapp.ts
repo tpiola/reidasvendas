@@ -74,6 +74,23 @@ export function whatsappMessage(context: WhatsAppContext = {}): string {
     intent = `Quero receber a proposta do ${OFERTA_MENSAGEM}. Gostaria de confirmar escopo, prazo e condições antes de contratar.`;
   else if (src === 'quiz' && /^[0-3]$/.test(context.score || ''))
     intent = `Fiz a autoavaliação: ${context.score}/3 fundamentos presentes. Quero entender o que priorizar para ter um site que gere leads e vendas.`;
+  else if (src.includes('diagnostico_b2a') || page === '/vendas-para-agentes')
+    intent =
+      'Quero o diagnóstico de vendas e agentes: como pessoas e agentes de IA enxergam meu negócio hoje e o que corrigir primeiro.';
+  else if (src.includes('produto_sites') || page === '/produtos/sites')
+    intent = `Quero o diagnóstico para o produto Sites, do ${OFERTA_MENSAGEM}, preparado para pessoas e agentes.`;
+  else if (src.includes('produto_trafego') || page === '/produtos/trafego-pago')
+    intent =
+      'Quero o diagnóstico para o produto Tráfego pago, com proposta por escrito.';
+  else if (src.includes('produto_social') || page === '/produtos/social-media')
+    intent =
+      'Quero o diagnóstico para o produto Social media, com proposta por escrito.';
+  else if (
+    src.includes('produto_consultoria') ||
+    page === '/produtos/consultoria'
+  )
+    intent =
+      'Quero o diagnóstico para o produto Consultoria de vendas, com proposta por escrito.';
   else if (src.includes('diagnostico') || page === '/diagnostico')
     intent =
       'Quero avaliar o diagnóstico da minha presença digital e do caminho até a venda.';

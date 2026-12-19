@@ -29,14 +29,15 @@ test('home shows the single offer, honest project note and WhatsApp in every CTA
   await rejectOptionalCookies(page);
   const main = page.locator('main');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Seu negócio bem apresentado',
+    'Seu próximo cliente pode chegar por uma pessoa',
   );
   await expect(page.locator('#oferta .rv-preco-valor')).toHaveAttribute(
     'aria-label',
     'R$ 10.000 + R$ 700/mês',
   );
   await expect(main).not.toContainText(OLD_PRICES);
-  await expect(main).toContainText('CRF/SP 58.519');
+  await expect(main).toContainText('Vendas para pessoas');
+  await expect(main).not.toContainText('CRF/SP');
   await expect(main).toContainText('Não são casos de cliente');
   await expect(page.locator('#duvidas details').first()).toHaveAttribute(
     'open',
@@ -48,7 +49,9 @@ test('home shows the single offer, honest project note and WhatsApp in every CTA
   ))
     expect(href).toMatch(/^\/go\/whatsapp\?src=/);
   await expect(
-    page.getByRole('link', { name: /Chamar no WhatsApp — \(16\) 99233-3344/ }),
+    page.getByRole('link', {
+      name: /Pedir diagnóstico — WhatsApp \(16\) 99233-3344/,
+    }),
   ).toBeVisible();
 });
 
@@ -66,7 +69,7 @@ test('offer page lists what is and is not included, without old plans', async ({
   await expect(main).toContainText('Promessa de vendas');
   await expect(main).not.toContainText(OLD_PRICES);
   await expect(
-    page.getByRole('link', { name: 'Quero o meu', exact: true }),
+    page.getByRole('link', { name: 'Pedir proposta', exact: true }),
   ).toHaveAttribute('href', '/go/whatsapp?src=planos');
   await expect(
     page.getByRole('button', { name: /pagar|assinar agora/i }),

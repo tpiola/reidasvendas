@@ -1060,7 +1060,6 @@ h1.rv-titulo {
   font-weight: 700;
 }
 
-
 /* Página /projetos — modelos de site por nicho (16/12/2026) */
 .rv-aviso-claro {
   color: var(--color-branco);
@@ -1168,5 +1167,83 @@ h1.rv-titulo {
   .rv-produto-seta {
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* B2A — pessoa x agente, fichas comparáveis (18/12/2026) */
+.rv-compara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  border: 2px solid var(--color-preto-balcao);
+}
+.rv-preto .rv-compara {
+  border-color: var(--color-amarelo-rei);
+}
+.rv-compara-col {
+  padding: 36px 32px;
+}
+.rv-compara-col + .rv-compara-col {
+  border-left: 2px solid var(--color-preto-balcao);
+}
+.rv-preto .rv-compara-col + .rv-compara-col {
+  border-left-color: var(--color-amarelo-rei);
+}
+.rv-compara-agente {
+  background: var(--color-preto-balcao);
+  color: var(--color-branco);
+}
+.rv-preto .rv-compara-agente {
+  background: var(--color-amarelo-rei);
+  color: var(--color-preto-balcao);
+}
+.rv-compara-col h3 {
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.rv-compara-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rv-compara-col li {
+  padding-block: 12px;
+  border-top: 1px solid var(--color-cinza-linha);
+  font-size: 1.0625rem;
+}
+.rv-compara-agente li {
+  border-top-color: #2e2e2e;
+}
+.rv-preto .rv-compara-agente li {
+  border-top-color: var(--color-preto-balcao);
+  color: var(--color-preto-balcao) !important;
+}
+.rv-preto .rv-compara-agente h3 {
+  color: var(--color-preto-balcao) !important;
+}
+.rv-produto-ficha {
+  grid-column: 2;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .rv-compara {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rv-compara-col + .rv-compara-col {
+    border-left: 0;
+    border-top: 2px solid var(--color-preto-balcao);
+  }
+  .rv-preto .rv-compara-col + .rv-compara-col {
+    border-top-color: var(--color-amarelo-rei);
+  }
+  .rv-compara-col {
+    padding: 28px 22px;
   }
 }

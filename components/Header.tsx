@@ -3,7 +3,7 @@ import Link from 'next/link';
 import BrandLockup from '@/components/BrandLockup';
 
 const links = [
-  ['/#thiago', 'Quem é'],
+  ['/vendas-para-agentes', 'Agentes'],
   ['/planos', 'Oferta'],
   ['/produtos', 'Produtos'],
   ['/#projetos', 'Projetos'],
@@ -34,9 +34,9 @@ export default function Header() {
           </nav>
           <a
             className="rv-btn rv-btn-amarelo rv-header-cta"
-            href="/go/whatsapp?src=header"
+            href="/go/whatsapp?src=diagnostico_header"
           >
-            Pedir proposta
+            Pedir diagnóstico
           </a>
           <details className="rv-menu">
             <summary aria-label="Abrir menu">Menu</summary>

@@ -31,8 +31,9 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Serviços farmacêuticos: aferição, testes e vacinas',
       'Programas de laboratório e dermocosméticos em destaque',
     ],
-    buscas: 'farmácia perto de mim, farmácia aberta agora, entrega de remédio em Franca',
-    demonstracoes: ['Drogaria Formosa', 'Farmais Franca'],
+    buscas:
+      'farmácia perto de mim, farmácia aberta agora, entrega de remédio em Franca',
+    demonstracoes: ['Demonstração para farmácia e drogaria'],
   },
   {
     id: 'odontologia',
@@ -45,7 +46,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Equipe apresentada com CRO',
     ],
     buscas: 'dentista em Franca, implante dentário, dentista de urgência',
-    demonstracoes: ['Oral Unic Implantes'],
+    demonstracoes: ['Demonstração para odontologia'],
   },
   {
     id: 'estetica-e-harmonizacao',
@@ -58,7 +59,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Pacotes apresentados com condições claras',
     ],
     buscas: 'limpeza de pele em Franca, harmonização facial, depilação a laser',
-    demonstracoes: ['Mirra Estética'],
+    demonstracoes: ['Demonstração para estética'],
   },
   {
     id: 'academia-e-studio',
@@ -71,7 +72,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Professores apresentados por modalidade',
     ],
     buscas: 'academia perto de mim, pilates em Franca, crossfit em Franca',
-    demonstracoes: ['Academia V6'],
+    demonstracoes: ['Demonstração para academia'],
   },
   {
     id: 'pet-shop-e-veterinaria',
@@ -83,8 +84,9 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Veterinário com horários e canal de emergência',
       'Clube ou plano de saúde pet explicado',
     ],
-    buscas: 'pet shop em Franca, banho e tosa perto de mim, veterinário em Franca',
-    demonstracoes: ['PetCamp'],
+    buscas:
+      'pet shop em Franca, banho e tosa perto de mim, veterinário em Franca',
+    demonstracoes: ['Demonstração para pet shop'],
   },
   {
     id: 'restaurante-e-delivery',
@@ -97,11 +99,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Página de eventos e encomendas',
     ],
     buscas: 'restaurante em Franca, pizzaria aberta agora, marmitex em Franca',
-    demonstracoes: [
-      'Nova Companhia Pizzaria',
-      '100 Igual Pres. Vargas',
-      'Saiko Nani Sushi',
-    ],
+    demonstracoes: ['Demonstração para restaurante e delivery'],
   },
   {
     id: 'dedetizadora',
@@ -113,7 +111,8 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Área para empresas e condomínios, com laudo',
       'Licença sanitária e responsável técnico visíveis',
     ],
-    buscas: 'dedetização em Franca, controle de cupim, desratização para empresa',
+    buscas:
+      'dedetização em Franca, controle de cupim, desratização para empresa',
     demonstracoes: [],
   },
   {
@@ -127,7 +126,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Agendamento de revisão com lembrete',
     ],
     buscas: 'mecânico em Franca, troca de óleo perto de mim, revisão de carro',
-    demonstracoes: ['JP Auto Center'],
+    demonstracoes: ['Demonstração para oficina mecânica'],
   },
   {
     id: 'advocacia',
@@ -140,7 +139,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Conteúdo dentro do Provimento OAB 205/2021, sem mercantilização',
     ],
     buscas: 'advogado trabalhista em Franca, advogado previdenciário em Franca',
-    demonstracoes: ['Aline Oliveira Advocacia'],
+    demonstracoes: ['Demonstração para advocacia'],
   },
   {
     id: 'contabilidade',
@@ -152,8 +151,9 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'Calculadoras úteis para quem está decidindo',
       'Conteúdo dentro das normas do CFC para publicidade',
     ],
-    buscas: 'contador em Franca, abrir empresa em Franca, contabilidade para médicos',
-    demonstracoes: ['Escritório Dinâmico Contábil'],
+    buscas:
+      'contador em Franca, abrir empresa em Franca, contabilidade para médicos',
+    demonstracoes: ['Demonstração para contabilidade'],
   },
   {
     id: 'imobiliaria-e-corretor',
@@ -166,7 +166,7 @@ export const projetosPorNicho: ProjetoNicho[] = [
       'CRECI visível, dentro das normas do COFECI',
     ],
     buscas: 'casas à venda em Franca, apartamento para alugar em Franca',
-    demonstracoes: ['Parra Imobiliária'],
+    demonstracoes: ['Demonstração para imobiliária'],
   },
   {
     id: 'salao-de-beleza-e-barbearia',

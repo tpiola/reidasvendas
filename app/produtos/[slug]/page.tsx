@@ -62,8 +62,7 @@ export default async function ProdutoPage({
           </div>
           {produto.mostrarOferta && (
             <p className="rv-aviso rv-aviso-claro">
-              {oferta.nome}: {oferta.rotulo}. Um preço só, sem plano
-              escondido.
+              {oferta.nome}: {oferta.rotulo}. Um preço só, sem plano escondido.
             </p>
           )}
         </div>
@@ -111,8 +110,9 @@ export default async function ProdutoPage({
             ))}
           </ul>
           <p>
-            Quem conduz: {thiago.nome}, farmacêutico há {thiago.anosDeBalcao}{' '}
-            anos em Franca, {thiago.crf}. Antes de ser dono, eu sou vendedor.
+            Quem conduz: {thiago.nome}, {thiago.anosDeBalcao} anos vendendo
+            todos os dias em Franca. Vendas para pessoas, preparado para
+            agentes.
           </p>
         </div>
       </section>
@@ -143,14 +143,17 @@ export default async function ProdutoPage({
         </div>
       </section>
 
-      <section className="rv-secao rv-branco rv-borda-topo" aria-labelledby="form-title">
+      <section
+        className="rv-secao rv-branco rv-borda-topo"
+        aria-labelledby="form-title"
+      >
         <div className="rv-wrap">
           <h2 id="form-title" className="rv-titulo">
             Peça o diagnóstico.
           </h2>
           <p className="rv-aviso">
-            Preencha e a gente monta a mensagem do WhatsApp para você revisar
-            e enviar. Sem compromisso e sem preço escondido depois.
+            Preencha e a gente monta a mensagem do WhatsApp para você revisar e
+            enviar. Sem compromisso e sem preço escondido depois.
           </p>
           <OrcamentoForm
             servicoInicial={produto.nome}

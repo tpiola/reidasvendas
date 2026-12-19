@@ -14,8 +14,8 @@ import {
 import { metadata as createMetadata, SITE, homeSchema } from '@/lib/site';
 
 export const metadata = createMetadata(
-  'Site profissional para negócio local em Franca',
-  'Seu negócio bem apresentado e o contato a um toque no WhatsApp. Thiago Piola, farmacêutico de Franca/SP há 12 anos. Projeto R$ 10.000 + R$ 700/mês.',
+  'Vendas para pessoas, preparado para agentes',
+  'Seu próximo cliente pode chegar por uma pessoa ou pelo agente dela. Sites e presença comercial para negócio local ser encontrado, entendido e escolhido por clientes e agentes de IA. R$ 10.000 + R$ 700/mês.',
   '/',
 );
 
@@ -29,29 +29,30 @@ export default function Home() {
         <div className="rv-wrap rv-hero-grid">
           <div className="rv-hero-copy">
             <p className="rv-selo">
-              Farmacêutico • Franca/SP • {thiago.anosDeBalcao} anos de balcão
+              Vendas para pessoas • Preparado para agentes • Franca/SP
             </p>
             <h1 id="home-title">
-              Seu negócio bem apresentado.{' '}
+              Seu próximo cliente pode chegar por uma pessoa.{' '}
               <span className="rv-linha">
-                O <em>contato</em> mais fácil.
+                Ou pelo <em>agente</em> dela.
               </span>
             </h1>
             <p className="rv-hero-sub">
-              Site profissional para o seu negócio local vender mais — do balcão
-              ao WhatsApp em um toque.
+              Construímos a presença comercial do seu negócio para convencer os
+              dois: clareza para o dono, estrutura para a IA e contato direto no
+              WhatsApp.
             </p>
             <div className="rv-hero-acao">
               <a
                 className="rv-btn rv-btn-amarelo rv-btn-grande"
-                href="/go/whatsapp?src=hero"
-                data-event="click_cta_proposta"
+                href="/go/whatsapp?src=diagnostico_b2a_home"
+                data-event="click_cta_diagnostico_b2a"
               >
-                Pedir proposta
+                Pedir diagnóstico de vendas e agentes
               </a>
-              <a className="rv-hero-zap" href="/go/whatsapp?src=hero_numero">
-                WhatsApp {WHATSAPP_DISPLAY}
-              </a>
+              <Link className="rv-hero-zap" href="/vendas-para-agentes">
+                Ver como um agente escolhe
+              </Link>
             </div>
           </div>
           <aside
@@ -62,11 +63,11 @@ export default function Home() {
             <dl>
               <div>
                 <dt>Quem</dt>
-                <dd>Thiago Piola, farmacêutico de Franca</dd>
+                <dd>Thiago Piola — vendas e Business-to-Agent, Franca/SP</dd>
               </div>
               <div>
                 <dt>O quê</dt>
-                <dd>Site profissional para negócio local</dd>
+                <dd>Site premium + prontidão para agentes de IA</dd>
               </div>
               <div>
                 <dt>Quanto</dt>
@@ -76,6 +77,106 @@ export default function Home() {
               </div>
             </dl>
           </aside>
+        </div>
+      </section>
+
+      {/* 1.1 Pessoa x agente — branco */}
+      <section
+        id="pessoa-agente"
+        className="rv-secao rv-branco"
+        aria-labelledby="pessoa-agente-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="pessoa-agente-title" className="rv-titulo">
+            A pessoa decide. <mark>O agente filtra antes.</mark>
+          </h2>
+          <p className="rv-aviso">
+            Cada vez mais, o cliente pergunta para uma IA antes de procurar
+            você. Quem não está legível para essa comparação pode nem entrar na
+            conversa.
+          </p>
+          <div className="rv-compara">
+            <div className="rv-compara-col" data-reveal>
+              <h3>O que a pessoa compara</h3>
+              <ul>
+                <li>Confiança no rosto, na história e no atendimento</li>
+                <li>Preço claro, sem surpresa depois</li>
+                <li>Facilidade de chamar no WhatsApp e ser respondido</li>
+                <li>Avaliações e indicação de quem já comprou</li>
+              </ul>
+            </div>
+            <div className="rv-compara-col rv-compara-agente" data-reveal>
+              <h3>O que o agente compara</h3>
+              <ul>
+                <li>
+                  Dados estruturados: serviço, preço, área, horário e condições
+                </li>
+                <li>Consistência entre site, Google, Maps e redes sociais</li>
+                <li>Avaliações recentes e reputação verificável</li>
+                <li>Próximo passo em um toque, sem login e sem fricção</li>
+              </ul>
+            </div>
+          </div>
+          <p className="rv-projetos-mais">
+            <Link href="/vendas-para-agentes">
+              Entenda vendas para agentes (B2A)
+            </Link>{' '}
+            em português simples, com o checklist de prontidão.
+          </p>
+        </div>
+      </section>
+
+      {/* 1.2 Como um agente escolhe — preto */}
+      <section
+        id="como-agente-escolhe"
+        className="rv-secao rv-preto"
+        aria-labelledby="agente-escolhe-title"
+      >
+        <div className="rv-wrap">
+          <h2 id="agente-escolhe-title" className="rv-titulo">
+            Como um agente <mark>escolhe.</mark>
+          </h2>
+          <ol className="rv-passos">
+            <li data-reveal>
+              <span className="rv-passo-num" aria-hidden="true">
+                01
+              </span>
+              <div>
+                <h3>Lê dados, não promessa</h3>
+                <p>
+                  Serviço, preço, prazo, área atendida e condições precisam
+                  estar escritos de forma clara e comparável. O que está
+                  escondido em imagem ou texto vago, o agente trata como risco.
+                </p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span className="rv-passo-num" aria-hidden="true">
+                02
+              </span>
+              <div>
+                <h3>Compara e monta a lista curta</h3>
+                <p>
+                  Na China, agentes da Alibaba já comparam fornecedores, pedem
+                  cotação e negociam condições, parando para o humano aprovar.
+                  No negócio local, o jogo é entrar nessa lista curta.
+                </p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span className="rv-passo-num" aria-hidden="true">
+                03
+              </span>
+              <div>
+                <h3>Entrega a decisão para a pessoa</h3>
+                <p>
+                  Recomendação de IA não se compra e ninguém sério garante. O
+                  que dá para construir é legibilidade, prova honesta e resposta
+                  rápida quando a conversa chega.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -90,7 +191,7 @@ export default function Home() {
             {thiago.foto ? (
               <img
                 src={thiago.foto}
-                alt="Thiago Piola, farmacêutico e fundador da Rei das Vendas"
+                alt="Thiago Piola, fundador da Rei das Vendas"
                 width="560"
                 height="700"
               />
@@ -103,23 +204,30 @@ export default function Home() {
               </div>
             )}
             <figcaption>
-              {thiago.nome} · {thiago.crf}
+              {thiago.nome} · fundador da Rei das Vendas · Franca/SP
             </figcaption>
           </figure>
           <div className="rv-thiago-texto">
             <h2 id="thiago-title">
               Antes de ser dono, eu sou <mark>vendedor.</mark>
             </h2>
-            <p>Sou farmacêutico há {thiago.anosDeBalcao} anos, em Franca.</p>
-            <p>No balcão, aprendi que venda boa começa ouvindo.</p>
             <p>
-              Criei a Rei das Vendas para levar esse atendimento ao site do
-              comércio local.
+              São {thiago.anosDeBalcao} anos vendendo todos os dias, olho no
+              olho, em Franca.
             </p>
-            <ul className="rv-selos" aria-label="Credenciais">
-              <li>{thiago.crf}</li>
-              <li>{thiago.anosDeBalcao} anos de balcão</li>
-              <li>{thiago.reconhecimento}</li>
+            <p>
+              Aprendi que venda boa começa ouvindo — e que agora quem ouve
+              primeiro pode ser um agente de IA comparando você com o
+              concorrente.
+            </p>
+            <p>
+              Criei a Rei das Vendas para o comércio local vender para pessoas e
+              estar preparado para os agentes que compram por elas.
+            </p>
+            <ul className="rv-selos" aria-label="Autoridade">
+              <li>{thiago.anosDeBalcao} anos de venda diária</li>
+              <li>Vendas + Business-to-Agent</li>
+              <li>Franca/SP, com rosto e WhatsApp direto</li>
             </ul>
           </div>
         </div>
@@ -139,8 +247,10 @@ export default function Home() {
             Quatro produtos. Um objetivo: <mark>vender mais.</mark>
           </h2>
           <p className="rv-aviso">
-            Site, tráfego pago, social media e consultoria, com mensalidade e
-            cuidado contínuo. Comece pelo que o seu momento pede.
+            Site, tráfego pago, social media e consultoria em fichas comparáveis
+            — o formato que pessoa e agente conseguem avaliar. Só o site tem
+            preço público aprovado; os demais vão por diagnóstico e proposta por
+            escrito.
           </p>
           <ol className="rv-produtos-lista">
             {produtos.map((produto, index) => (
@@ -153,8 +263,11 @@ export default function Home() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="rv-produto-nome">{produto.nome}</span>
-                  <span className="rv-produto-chamada">
-                    {produto.chamada}
+                  <span className="rv-produto-chamada">{produto.chamada}</span>
+                  <span className="rv-produto-ficha">
+                    {produto.mostrarOferta
+                      ? 'R$ 10.000 + R$ 700/mês · monitoramento de visibilidade em IA incluído'
+                      : 'Diagnóstico e proposta por escrito · sem preço inventado'}
                   </span>
                   <span className="rv-produto-seta" aria-hidden="true">
                     →
@@ -164,8 +277,9 @@ export default function Home() {
             ))}
           </ol>
           <p className="rv-projetos-mais">
-            <Link href="/produtos">Ver os 4 produtos</Link> ou peça o
-            diagnóstico direto no WhatsApp.
+            <Link href="/produtos">Ver os 4 produtos</Link>, entenda{' '}
+            <Link href="/vendas-para-agentes">vendas para agentes</Link> ou peça
+            o diagnóstico direto no WhatsApp.
           </p>
         </div>
       </section>
@@ -183,8 +297,8 @@ export default function Home() {
           {demonstracoes.length > 0 ? (
             <>
               <p className="rv-aviso">
-                Demonstrações com negócios reais de Franca — não são clientes
-                ainda.
+                Demonstrações de modelo por nicho — não são clientes e não usam
+                nome de negócio de terceiro.
               </p>
               <ol className="rv-projetos">
                 {demonstracoes.map((demo, index) => (
@@ -194,7 +308,7 @@ export default function Home() {
                     </div>
                     <div className="rv-projeto-info">
                       <p className="rv-selo">
-                        Demonstração — negócio real de Franca
+                        Demonstração de modelo por nicho
                       </p>
                       <h3>
                         <span className="rv-projeto-num">
@@ -277,8 +391,8 @@ export default function Home() {
           <p className="rv-projetos-mais">
             Quer ver o modelo do seu tipo de negócio?{' '}
             <a href="/projetos">Projetos de site por nicho</a> — farmácia,
-            odontologia, estética, academia, restaurante e mais 7 nichos, com
-            o que cada site entrega.
+            odontologia, estética, academia, restaurante e mais 7 nichos, com o
+            que cada site entrega.
           </p>
         </div>
       </section>
@@ -329,13 +443,13 @@ export default function Home() {
       {/* 7. CTA final — amarelo */}
       <section className="rv-cta-final" aria-labelledby="cta-title">
         <div className="rv-wrap">
-          <h2 id="cta-title">Vamos falar do seu negócio?</h2>
+          <h2 id="cta-title">Quer entrar na lista curta?</h2>
           <a
             className="rv-btn rv-btn-preto rv-btn-grande"
-            href="/go/whatsapp?src=cta_final"
+            href="/go/whatsapp?src=diagnostico_b2a_final"
             data-event="click_cta_whatsapp"
           >
-            Chamar no WhatsApp — {WHATSAPP_DISPLAY}
+            Pedir diagnóstico — WhatsApp {WHATSAPP_DISPLAY}
           </a>
         </div>
       </section>

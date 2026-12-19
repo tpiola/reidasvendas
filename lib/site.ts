@@ -46,7 +46,7 @@ export const organization = {
   telephone: '+5516992333344',
   founder: { '@id': SITE + '/#thiago' },
   description:
-    'Sites profissionais para negócios locais de Franca/SP venderem mais, com WhatsApp a um toque. Fundada por Thiago Piola, farmacêutico há 12 anos.',
+    'Vendas para pessoas, preparado para agentes: sites, tráfego pago, social media e consultoria para negócios locais de Franca/SP serem encontrados, entendidos e escolhidos por clientes e agentes de IA.',
   areaServed: [
     { '@type': 'City', name: 'Franca' },
     { '@type': 'Country', name: 'Brasil' },
@@ -85,7 +85,7 @@ export function homeSchema() {
         logo: SITE + '/logo/rei-mark-amarelo.svg',
         telephone: '+5516992333344',
         description:
-          'Site profissional para negócio local vender mais, do balcão ao WhatsApp em um toque.',
+          'Presença comercial para negócio local vender para pessoas e ser lida por agentes de IA: site premium, dados estruturados, Google e Maps consistentes e WhatsApp a um toque.',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Franca',
@@ -103,7 +103,7 @@ export function homeSchema() {
           '@id': SITE + '/#oferta',
           name: 'Projeto Rei das Vendas',
           description:
-            'Site profissional para negócio local, com mensalidade de manutenção. Escopo e condições por escrito na proposta.',
+            'Site premium legível por pessoas e agentes de IA, com mensalidade de monitoramento de visibilidade em IA, correções e relatório. Escopo e condições por escrito na proposta. Sem garantia de vendas, posição no Google ou recomendação por IA.',
           url: SITE + '/planos',
           priceCurrency: 'BRL',
           price: '10000',
@@ -133,14 +133,8 @@ export function homeSchema() {
         '@type': 'Person',
         '@id': SITE + '/#thiago',
         name: 'Thiago Piola',
-        jobTitle: 'Farmacêutico e fundador da Rei das Vendas',
+        jobTitle: 'Fundador da Rei das Vendas — vendas e Business-to-Agent',
         homeLocation: { '@type': 'City', name: 'Franca' },
-        hasCredential: {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'CRF/SP 58.519',
-          credentialCategory: 'Registro profissional de farmacêutico',
-        },
-        award: 'Finalista do Farmacêutico Notável RD Saúde 2025',
         sameAs: ['https://thiagopiola.com.br/'],
       },
     ],

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/simulador',
     '/casos',
     '/projetos',
+    '/vendas-para-agentes',
     '/produtos',
     ...produtos.map((produto) => '/produtos/' + produto.slug),
     ...subscriptionSolutions.map((item) => '/' + item.slug),
@@ -30,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles.map((a) => a.route),
   ].map((path) => ({
     url: SITE + path,
-    lastModified: new Date('2026-10-30T19:00:00-03:00'),
+    lastModified: new Date('2026-12-18T23:40:00-03:00'),
     changeFrequency: path === '/blog' ? 'weekly' : 'monthly',
     priority: path === '' ? 1 : path.startsWith('/servicos') ? 0.8 : 0.6,
   }));

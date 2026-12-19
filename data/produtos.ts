@@ -31,12 +31,12 @@ export const produtos: Produto[] = [
     custoDeEsperar:
       'Cada busca sem resposta é um cliente que já estava pronto para comprar e foi para outro. Invisível na busca, seu negócio depende só de indicação e de quem passa na porta.',
     entrega: [
-      'Site profissional feito para o seu nicho, com modelo por tipo de negócio',
-      'Textos diretos, escritos e revisados com você',
-      'WhatsApp a um toque em todas as páginas',
-      'Base de SEO local: Google, Maps e dados estruturados',
-      'Rápido e pensado no celular primeiro',
-      'Cuidado mensal: site no ar, revisado e atualizado',
+      'Site premium feito para o seu nicho, legível por pessoas e agentes de IA',
+      'Ficha comercial estruturada: serviços, preços, área e condições claros',
+      'Auditoria de visibilidade em IA e nas buscas locais',
+      'Google, Maps e dados estruturados consistentes em todos os canais',
+      'WhatsApp a um toque, com mensagem certa para cada serviço',
+      'Monitoramento mensal de visibilidade em IA, com relatório e correções',
     ],
     comoFunciona: [
       {
@@ -66,7 +66,7 @@ export const produtos: Produto[] = [
       {
         pergunta: 'Quanto custa o site?',
         resposta:
-          'R$ 10.000 pelo projeto e R$ 700 por mês para manter o site no ar e cuidado. Um preço só, sem plano escondido.',
+          'R$ 10.000 pelo projeto e R$ 700 por mês de monitoramento de visibilidade em IA, correções e cuidado. Um preço só, sem plano escondido.',
       },
       {
         pergunta: 'O domínio fica no meu nome?',
@@ -208,7 +208,7 @@ export const produtos: Produto[] = [
     entrega: [
       'Diagnóstico do funil: atração, atendimento, proposta e recompra',
       'Plano de ação priorizado, com o que fazer primeiro e o que ignorar',
-      'Treinamento de atendimento que encanta, vindo de 12 anos de balcão',
+      'Treinamento de atendimento que encanta, vindo de 12 anos vendendo todos os dias',
       'Revisão de oferta, preço e presença digital',
       'Acompanhamento mensal com metas e leitura de resultado',
     ],
@@ -235,7 +235,7 @@ export const produtos: Produto[] = [
       'Quem já investe em marketing e não sabe o que está funcionando',
     ],
     naoPromete:
-      'Não prometo faturamento garantido. Entrego clareza, prioridade e acompanhamento de quem viveu o balcão por 12 anos.',
+      'Não prometo faturamento garantido. Entrego clareza, prioridade e acompanhamento de quem vende há 12 anos e estuda como agentes compram.',
     faq: [
       {
         pergunta: 'Quanto custa a consultoria?',
