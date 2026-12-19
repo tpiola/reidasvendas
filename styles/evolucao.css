@@ -161,3 +161,8 @@ body { background: var(--evo-off); }
 .evo-blog-lista a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 4px; color: #0a0a0a; text-decoration: none; font-weight: 700; }
 .evo-blog-lista a:hover { background: #fff; }
 .evo-blog-lista span { color: #555; font-weight: 400; white-space: nowrap; }
+
+/* Contraste AA sobre base clara: amarelo nunca é cor de texto */
+.rv-passo-num, .rv-projeto-num { color: #0a0a0a; }
+.breadcrumbs, .breadcrumbs a, .breadcrumbs span { color: #3d3d3d; }
+.rv-hero .breadcrumbs, .rv-hero .breadcrumbs a { color: #3d3d3d; }
