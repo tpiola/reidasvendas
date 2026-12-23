@@ -1,4 +1,5 @@
 'use client';
+import '@/styles/subscription-journey.css';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 type FeedItem = {

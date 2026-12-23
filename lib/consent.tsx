@@ -1,25 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import {
   bootTracking,
   readConsent,
   saveConsent,
-  trackPageView,
 } from './tracking';
 
-export function CookieSettingsButton({ className }: { className?: string }) {
-  return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => window.dispatchEvent(new Event('rdv:open-consent'))}
-    >
-      Preferências de cookies
-    </button>
-  );
-}
 export default function ConsentBanner() {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(false);
@@ -113,15 +100,3 @@ export default function ConsentBanner() {
   );
 }
 
-// The initial PageView is emitted when tags are first authorized, not again here.
-export function TrackingNavigation() {
-  const pathname = usePathname();
-  const previous = useRef(pathname);
-  useEffect(() => {
-    if (previous.current !== pathname) {
-      previous.current = pathname;
-      trackPageView(pathname);
-    }
-  }, [pathname]);
-  return null;
-}

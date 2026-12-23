@@ -52,7 +52,7 @@ const faq = [
   {
     pergunta: 'Isso já acontece de verdade?',
     resposta:
-      'Na China, agentes da Alibaba já comparam fornecedores, pedem cotação e negociam condições, parando para o humano aprovar. Nos Estados Unidos, estudos de 2026 mostram agentes montando listas curtas de compra e pessoas usando IA para recomendação de negócio local. No Brasil, o canal ainda está no começo — quem organiza os dados agora sai na frente.',
+      'A direção é clara — assistentes de IA já respondem perguntas de compra e montam listas curtas — mas tratamos qualquer número externo sem fonte primária datada como hipótese, não como fato de venda. O que é fato hoje: seu cliente pesquisa no celular e compara em segundos. Organizar os dados para pessoa e agente é preparação, sem promessa de recomendação.',
   },
   {
     pergunta: 'A IA vai recomendar meu negócio?',
@@ -94,7 +94,7 @@ export default function VendasParaAgentesPage() {
             <a
               className="rv-btn rv-btn-amarelo rv-btn-grande"
               href="/go/whatsapp?src=diagnostico_b2a_pagina"
-              data-event="click_cta_diagnostico_b2a"
+              data-event="cta_click" data-placement="b2a" data-destination="diagnostico"
             >
               Pedir diagnóstico de vendas e agentes
             </a>
@@ -165,7 +165,7 @@ export default function VendasParaAgentesPage() {
           <a
             className="rv-btn rv-btn-amarelo rv-btn-grande"
             href="/go/whatsapp?src=diagnostico_b2a_oferta"
-            data-event="click_cta_diagnostico_b2a"
+            data-event="cta_click" data-placement="b2a" data-destination="diagnostico"
           >
             Pedir diagnóstico
           </a>
@@ -194,7 +194,7 @@ export default function VendasParaAgentesPage() {
           <a
             className="rv-btn rv-btn-preto rv-btn-grande"
             href="/go/whatsapp?src=diagnostico_b2a_final"
-            data-event="click_cta_diagnostico_b2a"
+            data-event="cta_click" data-placement="b2a" data-destination="diagnostico"
           >
             Pedir diagnóstico — WhatsApp {WHATSAPP_DISPLAY}
           </a>

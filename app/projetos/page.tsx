@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
+import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { projetosPorNicho } from '@/data/projetos-nichos';
 import { oferta, WHATSAPP_DISPLAY } from '@/data/oferta';
@@ -78,10 +79,20 @@ export default function Projetos() {
                       o mesmo padrão dos demais.
                     </p>
                   )}
+                  <p>
+                    <Link
+                      href={`/projetos/${projeto.id}`}
+                      prefetch={false}
+                      data-event="cta_click"
+                      data-placement="projetos_lista"
+                      data-destination="projeto_nicho"
+                    >
+                      Página-resposta deste nicho →
+                    </Link>
+                  </p>
                   <a
                     className="rv-btn rv-btn-linha"
                     href={`/go/whatsapp?src=projetos_${projeto.id}`}
-                    data-event="click_cta_whatsapp"
                   >
                     Quero esse modelo
                   </a>

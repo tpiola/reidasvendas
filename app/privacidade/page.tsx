@@ -1,5 +1,5 @@
 import PageShell from '@/components/PageShell';
-import { CookieSettingsButton } from '@/lib/consent';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 import { metadata as meta } from '@/lib/site';
 export const metadata = meta(
   'Política de privacidade e cookies',

@@ -1,4 +1,6 @@
 'use client';
+import '@/styles/subscriptions.css';
+import '@/styles/subscription-journey.css';
 import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { track } from '@/lib/tracking';

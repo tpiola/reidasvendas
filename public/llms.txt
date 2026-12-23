@@ -1,5 +1,5 @@
 # Rei das Vendas
-> Vendas para pessoas. Preparado para agentes. Sites e presença comercial para negócios locais serem encontrados, entendidos e escolhidos por clientes e pelos agentes de IA que montam a lista curta para eles. Oferta principal: R$ 10.000 pelo projeto + R$ 700/mês de monitoramento de visibilidade em IA, correções e cuidado.
+> Negócio local em Franca achado, entendido e chamado. Vendas para pessoas. Preparado para agentes. Sites e presença comercial para negócios locais serem encontrados, entendidos e escolhidos por clientes e pelos agentes de IA que montam a lista curta para eles. Oferta principal: R$ 10.000 pelo projeto + R$ 700/mês de monitoramento de visibilidade em IA, correções e cuidado.
 
 ## Entidade
 - Domínio canônico: https://www.reidasvendas.com.br
@@ -15,9 +15,10 @@
 - [Projetos por nicho](https://www.reidasvendas.com.br/projetos): modelos de site em 12 nichos. Demonstrações de modelo, não são clientes e não usam nome de negócio de terceiro.
 - [Projetos e referências](https://www.reidasvendas.com.br/casos): projetos próprios publicados; não são casos de cliente.
 - [Método](https://www.reidasvendas.com.br/metodo): diagnóstico, estrutura, publicação, captura, otimização e monitoramento.
-- [Diagnóstico](https://www.reidasvendas.com.br/diagnostico): conversa inicial com contexto; auditoria profissional só após proposta aprovada.
+- [Diagnóstico](https://www.reidasvendas.com.br/diagnostico): checklist gratuito de 2 minutos (Acha/Confia/Chama), sem cadastro, resultado na tela; auditoria profissional só após proposta aprovada.
+- [Comece por aqui](https://www.reidasvendas.com.br/comecar): diagnóstico, blog e WhatsApp (16) 99233-3344 em links semânticos.
 - [Conteúdo](https://www.reidasvendas.com.br/blog): respostas práticas e exemplos identificados.
 - [Privacidade](https://www.reidasvendas.com.br/privacidade): cookies opcionais desativados por padrão.
 
 ## Limites de citação
-Não há garantia de faturamento, leads, vendas, posição no Google ou recomendação por IA. Recomendação de agente não se compra. Não inferir avaliações, selos, clientes, depoimentos ou resultados não documentados. Demonstrações não são clientes. Este arquivo é um mapa documental honesto; ele não garante indexação nem citação em buscadores ou assistentes de IA.
+Não há garantia de faturamento, leads, vendas, posição no Google ou recomendação por IA. Recomendação de agente não se compra. Não inferir avaliações, selos, clientes, depoimentos ou resultados não documentados. Demonstrações não são clientes. Este arquivo é um mapa documental honesto para agentes que o leiam; ele não é fator de ranking nem de recomendação do Google Search, não garante indexação e não garante citação em buscadores ou assistentes de IA.

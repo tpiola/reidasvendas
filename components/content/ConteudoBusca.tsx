@@ -16,9 +16,11 @@ export type ArtigoResumo = {
 export default function ConteudoBusca({
   artigos,
   utm,
+  totalGuias = 0,
 }: {
   artigos: ArtigoResumo[];
   utm: Utm;
+  totalGuias?: number;
 }) {
   const [busca, setBusca] = useState('');
   const [pilar, setPilar] = useState<string>('todos');
@@ -59,9 +61,12 @@ export default function ConteudoBusca({
           ))}
         </div>
       </div>
-      <p role="status">
+      <p role="status" className="ct-contagem">
         {visiveis.length}{' '}
-        {visiveis.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}.
+        {visiveis.length === 1 ? 'artigo' : 'artigos'} nesta busca
+        {totalGuias > 0
+          ? ` · mais ${totalGuias} guias abaixo · ${artigos.length + totalGuias} publicações no total.`
+          : '.'}
       </p>
       <div className="ct-grade">
         {visiveis.map((a) => (

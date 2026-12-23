@@ -6,8 +6,8 @@ import DiagnosticoChecklist from '@/components/content/DiagnosticoChecklist';
 import { extractUtm } from '@/lib/content-system';
 import '@/styles/conteudo.css';
 export const metadata = meta(
-  'Diagnóstico comercial em Franca',
-  'Conte o cenário da sua empresa. Entenda o próximo passo para site, anúncios, conteúdo e atendimento.',
+  'Diagnóstico gratuito de 2 minutos em Franca',
+  'Seu cliente te acha, confia e chama? Checklist gratuito de 2 minutos, sem cadastro, com placar por etapa e a prioridade para corrigir primeiro. Resultado na tela; WhatsApp só se você quiser.',
   '/diagnostico',
 );
 export default async function Page({
@@ -18,7 +18,7 @@ export default async function Page({
   const utm = extractUtm(await searchParams);
   return (
     <PageShell
-      title="Onde sua venda perde força?"
+      title="Onde sua venda trava: achar, confiar ou chamar?"
       description="Comece pelo que sua empresa precisa resolver. A conversa inicial define o caminho; uma auditoria profissional só começa após proposta aprovada."
       path="/diagnostico"
     >

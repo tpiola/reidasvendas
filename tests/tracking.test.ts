@@ -436,3 +436,73 @@ describe('consented Meta funnel events', () => {
     expect(pixel.queue).toHaveLength(count);
   });
 });
+
+describe('funnel events by section (cycle 1)', () => {
+  it('accepts cta_click/diagnostic events with placement and destination, no PII', async () => {
+    const env = browser(preference(true, false));
+    const m = await import('../lib/tracking');
+    m.bootTracking();
+    const rows = env.win.dataLayer as Array<ArrayLike<unknown>>;
+    m.track('cta_click', {
+      page: '/',
+      placement: 'home_hero',
+      destination: 'diagnostico',
+      name: 'Private Name',
+    });
+    expect(Array.from(rows.at(-1)!)[1]).toBe('cta_click');
+    expect(Array.from(rows.at(-1)!)[2]).toEqual({
+      page: '/',
+      placement: 'home_hero',
+      destination: 'diagnostico',
+      page_location: 'https://www.reidasvendas.com.br/diagnostico',
+    });
+    m.track('diagnostic_start', { page: '/diagnostico' });
+    expect(Array.from(rows.at(-1)!)[1]).toBe('diagnostic_start');
+    m.track('diagnostic_complete', { page: '/diagnostico', score: 4 });
+    expect(Array.from(rows.at(-1)!)[2]).toEqual({
+      page: '/diagnostico',
+      score: 4,
+      page_location: 'https://www.reidasvendas.com.br/diagnostico',
+    });
+    expect(m.EVENT_TAXONOMY).toContain('cta_click');
+    expect(m.EVENT_TAXONOMY).toContain('diagnostic_complete');
+  });
+  it('emits nothing for funnel events while analytics consent is denied', async () => {
+    const env = browser();
+    const m = await import('../lib/tracking');
+    m.bootTracking();
+    const rows = env.win.dataLayer as unknown[];
+    const before = rows.length;
+    m.track('cta_click', { placement: 'home_hero' });
+    m.track('diagnostic_start', { page: '/diagnostico' });
+    m.track('diagnostic_complete', { page: '/diagnostico', score: 9 });
+    expect(rows).toHaveLength(before);
+  });
+  it('pushes GTM-ready dataLayer objects when no GA4 ID is configured', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', '');
+    const env = browser(preference(true, false));
+    const m = await import('../lib/tracking');
+    m.bootTracking();
+    expect(env.appended).toEqual([]);
+    m.track('cta_click', { placement: 'home_final', destination: 'diagnostico' });
+    const rows = env.win.dataLayer as Array<Record<string, unknown>>;
+    expect(rows.at(-1)).toEqual({
+      event: 'cta_click',
+      placement: 'home_final',
+      destination: 'diagnostico',
+      page_location: 'https://www.reidasvendas.com.br/diagnostico',
+    });
+  });
+  it('qualifies the WhatsApp prefill and keeps the sanitized origin', async () => {
+    const m = await import('../lib/whatsapp');
+    const text = m.whatsappDestination({ src: 'home_hero', page: '/' })
+      .searchParams.get('text')!;
+    expect(text).toContain('[ramo]');
+    expect(text).toContain('[cidade]');
+    expect(text).toContain('[origem: home_hero]');
+    const proposta = m.whatsappDestination({ src: 'home_oferta', page: '/' })
+      .searchParams.get('text')!;
+    expect(proposta).toContain('R$ 10.000 + R$ 700/mês');
+    expect(proposta).toContain('[origem: home_oferta]');
+  });
+});

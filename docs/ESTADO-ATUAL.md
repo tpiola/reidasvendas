@@ -321,3 +321,15 @@ Integração: Codex /root em 2026-10-23; subagentes com propriedade isolada de a
 ### Implementação e portão da reconstrução23/10/2026
 
 Aplicação Next16/React19 na raiz, oito serviços locais, oito artigos/guias, páginas institucionais, consentimento por finalidade, adapters Google/Meta/CRM e WhatsApp fixo. Identidade clara com coroa vetorial própria, Sora local e corpo de sistema. Prova de trabalho de três projetos verificados, sem resultado comercial inventado. Faixas de preço e garantia preservadas. Check/lint28 testes e build aprovados. Lighthouse mobile9 execuções: home95–97, diagnóstico97–98, serviços98–99, CLS0; dados de laboratório. O bloqueio inicial www→apex307 foi resolvido por sessão autenticada no mesmo projeto. Publicação confirmada no merge5aaaa14; detalhes e limites em docs/VALIDACAO.md.
+
+### Revamp ciclo 1 — 23/12/2026 (branch revamp-viral-2026-12-23, sem merge/deploy)
+Hero "A conta chegou" sem foto (extrato de margem + coroa + tela do
+diagnóstico), fundador manifesto/assinatura, funil consent-gated por
+seção (cta_click/diagnostic_start/complete; dataLayer sem GA4 ID),
+preço uma vez vs recorrente junto ao CTA, WhatsApp com script de
+qualificação e origem, páginas-resposta /projetos/[nicho] com schema
+Service, ilhas cliente diferidas e CSS legado fora do layout global.
+Gate local: lint 0 erros, typecheck limpo, unit 84/84, e2e 35/35,
+build OK, budget home JS 139.134/CSS 16.713 gzip; Lighthouse mobile
+lab 81–84 (preset perf) e 73 completa — abaixo do gate 90, declarado.
+Detalhe e batches B1–B6 em docs/REVAMP-2026-12-23.md.

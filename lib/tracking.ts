@@ -77,6 +77,10 @@ const events = new Set([
   'consent_updated',
   'faq_open',
   'service_view',
+  'cta_click',
+  'diagnostic_start',
+  'diagnostic_complete',
+  'click_cta_proposta',
 ]);
 // Revenue is authoritative only after a verified provider webhook, never a browser action.
 export const SERVER_ONLY_EVENTS = [
@@ -100,6 +104,7 @@ const safeKeys = new Set([
   'analytics_state',
   'marketing_state',
   'consent_version',
+  'destination',
 ]);
 
 export function readConsent(): Consent {
@@ -402,11 +407,20 @@ export function track(
     const campaignFields = gaCampaignFields(attribution);
     if (Object.keys(campaignFields).length)
       window.gtag?.('set', campaignFields);
-    window.gtag?.('event', name, {
+    const payload = {
       ...attribution,
       ...clean,
       page_location: location.origin + location.pathname,
-    });
+    };
+    if (GA_ID && /^G-[A-Z0-9]+$/.test(GA_ID)) {
+      window.gtag?.('event', name, payload);
+    } else {
+      // No GA4 ID configured: keep a consent-gated, GTM-ready dataLayer
+      // event (plain object, no personal data) so the funnel is measurable
+      // the day an ID/GTM container is approved. Never fires pre-consent.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name, ...payload });
+    }
   }
   if (!current.marketing || !canUseMetaPageContext()) return;
   if (expectedMeta) {
@@ -485,6 +499,10 @@ export function handleTrackedAction(target: HTMLElement, page: string) {
   const params: Record<string, string> = { page: sanitizePath(page) };
   if (plan) params.plan_id = plan;
   if (cycle) params.billing_cycle = cycle;
+  const placement = sanitizeMachineValue(target.dataset.placement);
+  if (placement) params.placement = placement;
+  const destination = sanitizeMachineValue(target.dataset.destination);
+  if (destination) params.destination = destination;
   if (anchor) {
     const url = new URL(anchor.href, location.origin);
     if (url.origin === location.origin && url.pathname === '/go/whatsapp') {
@@ -519,6 +537,14 @@ export function handleTrackedAction(target: HTMLElement, page: string) {
         plan: queryPlan,
         cycle: queryCycle,
       });
+    }
+  }
+  if (anchor && !params.placement) {
+    const url = new URL(anchor.href, location.origin);
+    if (url.origin === location.origin && url.pathname === '/diagnostico') {
+      const medium = sanitizeMachineValue(url.searchParams.get('utm_medium'));
+      if (medium) params.placement = medium;
+      if (!params.destination) params.destination = 'diagnostico';
     }
   }
   if (

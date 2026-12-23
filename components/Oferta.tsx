@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { brl, oferta } from '@/data/oferta';
 
 export default function Oferta({
@@ -23,23 +24,47 @@ export default function Oferta({
           <div className="rv-preco sombra-dura">
             <p className="rv-preco-rotulo">{oferta.nome}</p>
             <p className="rv-preco-valor" aria-label={oferta.rotulo}>
-              <span>{brl(oferta.projeto)}</span>
+              <span>
+                {brl(oferta.projeto)} <small>uma vez — o projeto</small>
+              </span>
               <span className="rv-preco-mais">
-                + {brl(oferta.mensalidade)}/mês
+                + {brl(oferta.mensalidade)}/mês{' '}
+                <small>recorrente — monitoramento e cuidado</small>
               </span>
             </p>
-            <p className="rv-preco-nota">{oferta.condicoes}</p>
+            <p className="rv-preco-nota">
+              O valor único constrói site, ficha comercial e consistência em
+              Google, Maps e perfis. A mensalidade mantém vigilância de
+              visibilidade em IA, correções, placar mensal e atendimento no
+              WhatsApp. {oferta.condicoes}
+            </p>
             <a
               className="rv-btn rv-btn-amarelo rv-btn-grande"
               href={`/go/whatsapp?src=${src}`}
-              data-event="click_cta_proposta"
+              data-event="cta_click"
+              data-placement={src}
+              data-destination="proposta"
             >
-              Pedir proposta
+              Pedir proposta no WhatsApp
             </a>
+            <p className="rv-preco-nota">
+              Você recebe escopo, prazo e condições por escrito antes de
+              decidir — pedir proposta não contrata nada. Não é para quem quer
+              só um site bonito sem monitoramento. Antes de decidir,{' '}
+              <Link
+                href="/diagnostico?utm_source=site&utm_medium=oferta&utm_campaign=revamp-2026-12"
+                data-event="cta_click"
+                data-placement="oferta"
+                data-destination="diagnostico"
+              >
+                faça o diagnóstico gratuito de 2 minutos
+              </Link>{' '}
+              e veja sua etapa mais fraca.
+            </p>
           </div>
           <div className="rv-listas">
             <div>
-              <Sub>No projeto</Sub>
+              <Sub>No projeto — pagamento único</Sub>
               <ul>
                 {oferta.projetoInclui.map((item) => (
                   <li key={item}>{item}</li>
@@ -47,7 +72,7 @@ export default function Oferta({
               </ul>
             </div>
             <div>
-              <Sub>Na mensalidade</Sub>
+              <Sub>Na mensalidade — recorrente</Sub>
               <ul>
                 {oferta.mensalidadeInclui.map((item) => (
                   <li key={item}>{item}</li>

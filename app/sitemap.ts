@@ -4,6 +4,7 @@ import { articles } from '@/lib/editorial';
 import { SITE } from '@/lib/site';
 import { subscriptionSolutions } from '@/data/subscription-solutions';
 import { produtos } from '@/data/produtos';
+import { projetosPorNicho } from '@/data/projetos-nichos';
 import { ARTIGOS } from '@/data/conteudo-artigos';
 export default function sitemap(): MetadataRoute.Sitemap {
   // /blog é o hub canônico: ARTIGOS em /blog/[slug] e guias legados nas
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       '/simulador',
       '/casos',
       '/projetos',
+      ...projetosPorNicho.map((projeto) => '/projetos/' + projeto.id),
       '/vendas-para-agentes',
       '/produtos',
       ...produtos.map((produto) => '/produtos/' + produto.slug),

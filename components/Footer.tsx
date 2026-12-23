@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
 import Link from 'next/link';
-import { CookieSettingsButton } from '@/lib/consent';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 import BrandLockup from '@/components/BrandLockup';
 import { WHATSAPP_DISPLAY, WHATSAPP_TEL } from '@/data/oferta';
 import { ECOSSISTEMA } from '@/lib/ecossistema';
@@ -11,7 +11,7 @@ export default function Footer() {
       <footer className="rv-footer">
         <div className="rv-wrap rv-footer-grid rv-footer-grid--eco">
           <div>
-            <Link href="/" aria-label="Rei das Vendas — início">
+            <Link href="/" prefetch={false} aria-label="Rei das Vendas — início">
               <BrandLockup />
             </Link>
             <p>Thiago Piola · Franca/SP</p>
@@ -23,25 +23,25 @@ export default function Footer() {
           </div>
           <nav aria-label="Serviços">
             <h2>Serviços</h2>
-            <Link href="/produtos/sites">Criar site que vende</Link>
-            <Link href="/produtos/social-media">Redes sociais com destino</Link>
-            <Link href="/produtos/consultoria">
+            <Link href="/produtos/sites" prefetch={false}>Criar site que vende</Link>
+            <Link href="/produtos/social-media" prefetch={false}>Redes sociais com destino</Link>
+            <Link href="/produtos/consultoria" prefetch={false}>
               Prompts corretos para o negócio
             </Link>
-            <Link href="/produtos/consultoria">
+            <Link href="/produtos/consultoria" prefetch={false}>
               Análise de concorrência e estratégia
             </Link>
-            <Link href="/produtos/trafego-pago">Tráfego pago</Link>
-            <Link href="/vendas-para-agentes">Vendas para agentes (B2A)</Link>
+            <Link href="/produtos/trafego-pago" prefetch={false}>Tráfego pago</Link>
+            <Link href="/vendas-para-agentes" prefetch={false}>Vendas para agentes (B2A)</Link>
           </nav>
           <nav aria-label="Blog e diagnóstico">
             <h2>Blog</h2>
-            <Link href="/blog">Artigos SEO e GEO</Link>
-            <Link href="/diagnostico">Diagnóstico: acha, confia, chama?</Link>
-            <Link href="/comecar">Comece por aqui</Link>
-            <Link href="/projetos">Projetos por nicho</Link>
-            <Link href="/faq">Dúvidas frequentes</Link>
-            <Link href="/sobre">Sobre</Link>
+            <Link href="/blog" prefetch={false}>Artigos SEO e GEO</Link>
+            <Link href="/diagnostico" prefetch={false}>Diagnóstico: acha, confia, chama?</Link>
+            <Link href="/comecar" prefetch={false}>Comece por aqui</Link>
+            <Link href="/projetos" prefetch={false}>Projetos por nicho</Link>
+            <Link href="/faq" prefetch={false}>Dúvidas frequentes</Link>
+            <Link href="/sobre" prefetch={false}>Sobre</Link>
           </nav>
           <div>
             <h2>Ecossistema</h2>
@@ -58,15 +58,15 @@ export default function Footer() {
             <h2 className="rv-footer-sub">Contato</h2>
             <a href="/go/whatsapp?src=footer">WhatsApp {WHATSAPP_DISPLAY}</a>
             <a href={`tel:${WHATSAPP_TEL}`}>Ligar</a>
-            <Link href="/contato">Formulário de contato</Link>
-            <Link href="/area-do-cliente">Atendimento ao cliente</Link>
+            <Link href="/contato" prefetch={false}>Formulário de contato</Link>
+            <Link href="/area-do-cliente" prefetch={false}>Atendimento ao cliente</Link>
           </div>
         </div>
         <div className="rv-wrap rv-footer-bottom">
           <p>© {new Date().getFullYear()} Rei das Vendas · Franca/SP</p>
           <div>
-            <Link href="/privacidade">Privacidade</Link>
-            <Link href="/termos">Termos</Link>
+            <Link href="/privacidade" prefetch={false}>Privacidade</Link>
+            <Link href="/termos" prefetch={false}>Termos</Link>
             <CookieSettingsButton />
           </div>
         </div>
