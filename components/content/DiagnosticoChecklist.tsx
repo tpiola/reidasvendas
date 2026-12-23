@@ -1,9 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { whatsappComUtm, type Utm } from '@/lib/content-system';
 import { track } from '@/lib/tracking';
+
+const PROXIMO_PASSO: Record<string, string> = {
+  acha: 'Comece por consistência: mesmo nome, horário, endereço e telefone em site, Google, Maps e perfis. É o que pessoa e agente leem primeiro.',
+  confia:
+    'Comece pela ficha clara: serviços, processo e forma de preço escritos em linguagem simples, com as perguntas frequentes respondidas antes da conversa.',
+  chama:
+    'Comece pelo contato: WhatsApp visível em todas as páginas e perfis, mensagem que já abre com contexto e horário de resposta declarado.',
+};
 
 const ETAPAS = [
   {
@@ -42,6 +50,7 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
   const [consentimento, setConsentimento] = useState(false);
   const [erro, setErro] = useState('');
   const [comecou, setComecou] = useState(false);
+  const [respondidos, setRespondidos] = useState<Record<string, boolean>>({});
 
   const porEtapa = useMemo(
     () =>
@@ -54,13 +63,29 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
   const total = porEtapa.reduce((s, e) => s + e.pontos, 0);
   const maximo = ETAPAS.reduce((s, e) => s + e.itens.length, 0);
   const gargalo = porEtapa.slice().sort((a, b) => a.pontos - b.pontos)[0];
+  const respondidas = Object.keys(respondidos).length;
 
+  const completou = useRef(false);
   function alternar(item: string, valor: boolean) {
     if (!comecou) {
       setComecou(true);
+      track('diagnostic_start', { page: '/diagnostico' });
       track('quiz_start', { page: '/diagnostico' });
     }
     setMarcados((m) => ({ ...m, [item]: valor }));
+    setRespondidos((r) => {
+      const next = { ...r, [item]: true };
+      // Complete = every item reviewed, result+priority on screen.
+      // Score only; no name/company ever enters an event.
+      if (!completou.current && Object.keys(next).length === maximo) {
+        completou.current = true;
+        const pontos =
+          Object.values({ ...marcados, [item]: valor }).filter(Boolean)
+            .length;
+        track('diagnostic_complete', { page: '/diagnostico', score: pontos });
+      }
+      return next;
+    });
   }
 
   function enviarWhatsApp() {
@@ -79,7 +104,7 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
     const quem = querContato
       ? ` Sou ${nome.trim() || '—'}${empresa.trim() ? `, da ${empresa.trim()}` : ''}.`
       : '';
-    const mensagem = `Olá! Fiz o checklist "Seu cliente te acha, confia e chama?" no site Rei das Vendas: ${total}/${maximo} (${resumo}). Meu gargalo parece ser "${gargalo.titulo.split('· ')[1]}". Quero entender o que corrigir primeiro.${quem}`;
+    const mensagem = `Olá! Fiz o diagnóstico de 2 minutos "Seu cliente te acha, confia e chama?" no site Rei das Vendas [origem: diagnostico]: ${total}/${maximo} (${resumo}). Minha prioridade parece ser "${gargalo.titulo.split('· ')[1]}". Quero entender o que corrigir primeiro. Meu site/Instagram hoje é [link ou "não tenho"]. Se puder, me manda uma leitura rápida de 60 segundos de como meu negócio aparece hoje; topo uma conversa de 15 minutos para entender o próximo passo.${quem}`;
     window.location.assign(whatsappComUtm(mensagem, utm));
   }
 
@@ -87,10 +112,32 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
     <section className="ct-check" aria-labelledby="checklist-titulo">
       <h2 id="checklist-titulo">Seu cliente te acha, confia e chama?</h2>
       <p>
-        Marque o que já está verdade na sua empresa. O resultado aparece na
-        tela; nada é enviado a servidor. Se quiser, leve o resultado para o
-        WhatsApp revisando a mensagem antes.
+        Diagnóstico de 2 minutos, grátis e sem cadastro. Marque o que já é
+        verdade na sua empresa; o resultado e a prioridade aparecem na tela e
+        nada é enviado a servidor. Se quiser, leve o resultado para o
+        WhatsApp (16) 99233-3344 revisando a mensagem antes.
       </p>
+      <div className="ct-progresso">
+        <p className="ct-progresso-texto" role="status">
+          {respondidas} de {maximo} itens revisados
+          {respondidas === maximo ? ' — resultado completo abaixo.' : ''}
+        </p>
+        <div
+          className="ct-progresso-barra"
+          role="progressbar"
+          aria-label="Progresso do diagnóstico"
+          aria-valuemin={0}
+          aria-valuemax={maximo}
+          aria-valuenow={respondidas}
+        >
+          <span
+            style={{
+              transform: `scaleX(${maximo ? respondidas / maximo : 0})`,
+              width: '100%',
+            }}
+          />
+        </div>
+      </div>
       {ETAPAS.map((etapa) => (
         <fieldset key={etapa.id}>
           <legend>{etapa.titulo}</legend>
@@ -114,10 +161,10 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
             .map((e) => `${e.titulo.split('· ')[1]} ${e.pontos}/3`)
             .join(' · ')}
         </p>
-        <p>
+        <p className="ct-prioridade">
           {total === maximo
             ? 'Base completa no autoexame. O próximo passo é medir por taxas e manter a consistência.'
-            : `Prioridade sugerida: etapa "${gargalo.titulo.split('· ')[1]}", a mais fraca no seu autoexame. Corrigir na ordem acha → confia → chama evita retrabalho.`}
+            : `Prioridade nº 1: etapa "${gargalo.titulo.split('· ')[1]}" (${gargalo.pontos}/3), a mais fraca no seu autoexame. ${PROXIMO_PASSO[gargalo.id]} Corrigir na ordem acha → confia → chama evita retrabalho.`}
         </p>
       </div>
 
@@ -161,7 +208,7 @@ export default function DiagnosticoChecklist({ utm }: { utm: Utm }) {
       )}
       <p>
         <button type="button" className="button" onClick={enviarWhatsApp}>
-          Enviar meu resultado pelo WhatsApp
+          Levar meu resultado para o WhatsApp
         </button>
       </p>
       <p>

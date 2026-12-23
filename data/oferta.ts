@@ -43,11 +43,6 @@ export const thiago = {
   cidade: 'Franca/SP',
   anosDeBalcao: 12,
   reconhecimento: 'Finalista do Farmacêutico Notável RD Saúde 2025',
-  /**
-   * Caminho da foto real em /public. Fica null até o Thiago enviar a foto:
-   * o site não usa imagem genérica, gerada ou de banco no lugar dele.
-   */
-  foto: null as string | null,
 } as const;
 
 export const passos = [
@@ -106,6 +101,16 @@ export const duvidas = [
     pergunta: 'O domínio fica no meu nome?',
     resposta:
       'Fica. O domínio é do seu negócio. Acesso, prazo e cancelamento ficam por escrito antes de começar.',
+  },
+  {
+    pergunta: 'Por que não um site bem mais barato?',
+    resposta:
+      'Site barato costuma entregar página bonita e parar aí: sem ficha comparável, sem consistência com Google e perfis, sem monitoramento do que as IAs dizem. Aqui o preço cobre projeto, legibilidade para pessoas e agentes e vigilância mensal — com escopo e não-inclui por escrito antes de começar. Se o diagnóstico mostrar que você não precisa disso agora, eu digo.',
+  },
+  {
+    pergunta: 'O diagnóstico de 2 minutos é pago?',
+    resposta:
+      'Não. O checklist é gratuito, sem cadastro para ver o resultado, e nada é enviado a servidor. Você só leva o resultado para o WhatsApp se quiser, revisando a mensagem antes. Auditoria profissional aprofundada só existe dentro de proposta aprovada.',
   },
   {
     pergunta: 'Atende só Franca?',

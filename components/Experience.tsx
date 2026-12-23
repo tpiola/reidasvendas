@@ -12,9 +12,6 @@ export default function Experience() {
     const progress = document.querySelector<HTMLElement>(
       '.scroll-progress span',
     );
-    const decorative = document.querySelector<HTMLElement>(
-      '[data-scroll-parallax]',
-    );
     let frame = 0;
     const reached = new Set<number>();
     const update = () => {
@@ -23,10 +20,6 @@ export default function Experience() {
       if (progress)
         progress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
       header?.classList.toggle('is-compact', window.scrollY > 56);
-      if (decorative)
-        decorative.style.transform = reduce.matches
-          ? 'none'
-          : `translateY(${Math.min(12, Math.max(0, window.scrollY * 0.025))}px)`;
       [50, 90].forEach((depth) => {
         if (ratio * 100 >= depth && !reached.has(depth)) {
           reached.add(depth);
@@ -74,45 +67,17 @@ export default function Experience() {
     document
       .querySelectorAll('[data-reveal]')
       .forEach((node) => reveal.observe(node));
-    const hero = document.querySelector(
-      '.hero, .subscription-hero, [data-hero]',
-    );
-    const scene = document.querySelector<HTMLElement>('.royal-scene');
-    let inView = true;
+    const hero = document.querySelector('.hero, [data-hero]');
     let viewed = false;
-    const motion = () => {
-      if (scene)
-        scene.dataset.active = String(
-          inView && !document.hidden && !reduce.matches,
-        );
-    };
     const heroObserver = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      motion();
-      if (inView && !viewed) {
+      if (entry.isIntersecting && !viewed) {
         viewed = true;
         track('view_hero', { page: window.location.pathname });
       }
     });
     if (hero) heroObserver.observe(hero);
-    document.addEventListener('visibilitychange', motion);
-    reduce.addEventListener('change', motion);
-    motion();
     const click = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
-      const control = event.target.closest<HTMLButtonElement>(
-        '[data-motion-toggle]',
-      );
-      if (control && scene) {
-        const paused = scene.dataset.paused !== 'true';
-        scene.dataset.paused = String(paused);
-        control.setAttribute('aria-pressed', String(paused));
-        control.setAttribute(
-          'aria-label',
-          paused ? 'Retomar animação' : 'Pausar animação',
-        );
-        return;
-      }
       const target = event.target.closest<HTMLElement>(
         'a, button[data-event], [data-event][role="button"]',
       );
@@ -133,13 +98,10 @@ export default function Experience() {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', scroll);
-      if (decorative) decorative.style.transform = 'none';
       document.removeEventListener('click', click, true);
       document.removeEventListener('keydown', key);
       reveal.disconnect();
       heroObserver.disconnect();
-      document.removeEventListener('visibilitychange', motion);
-      reduce.removeEventListener('change', motion);
     };
   }, [pathname]);
   return null;

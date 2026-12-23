@@ -41,24 +41,13 @@ export default function TrackingNavigation() {
       },
       { threshold: 0.35 },
     );
-    // Buttons and their parent card may carry the same attributes; dedup per plan/cycle.
-    const observePlans = () =>
-      document
-        .querySelectorAll<HTMLElement>('[data-plan-id]')
-        .forEach((element) => observer.observe(element));
-    observePlans();
-    // Pricing changes cycle in place without a route change.
-    const mutations = new MutationObserver(observePlans);
-    mutations.observe(document.body, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['data-plan-id', 'data-billing-cycle'],
-    });
-    return () => {
-      observer.disconnect();
-      mutations.disconnect();
-    };
+    // One scan per route. The previous MutationObserver watched the whole
+    // body subtree (attributes included) on every page — main-thread cost
+    // on mobile for a signal that only exists on pricing surfaces.
+    document
+      .querySelectorAll<HTMLElement>('[data-plan-id]')
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, [pathname]);
   return null;
 }

@@ -4,10 +4,10 @@ import BrandLockup from '@/components/BrandLockup';
 import { ECOSSISTEMA } from '@/lib/ecossistema';
 
 const links = [
-  ['/', 'Início'],
-  ['/produtos', 'Serviços'],
-  ['/blog', 'Blog'],
   ['/diagnostico', 'Diagnóstico'],
+  ['/#mecanismo', 'Como funciona'],
+  ['/#oferta', 'Preço'],
+  ['/blog', 'Blog'],
   ['/contato', 'Contato'],
 ] as const;
 
@@ -19,12 +19,12 @@ export default function Header() {
       </div>
       <header className="site-header rv-header">
         <div className="rv-wrap rv-header-inner">
-          <Link href="/" className="brand" aria-label="Rei das Vendas — início">
+          <Link href="/" className="brand" aria-label="Rei das Vendas — início" prefetch={false}>
             <BrandLockup />
           </Link>
           <nav className="rv-nav" aria-label="Navegação principal">
             {links.map(([href, label]) => (
-              <Link href={href} key={href}>
+              <Link href={href} key={href} prefetch={false}>
                 {label}
               </Link>
             ))}
@@ -43,8 +43,8 @@ export default function Header() {
                   {label}
                 </Link>
               ))}
-              <Link href="/vendas-para-agentes">Vendas para agentes (B2A)</Link>
-              <Link href="/comecar">Comece por aqui</Link>
+              <Link href="/vendas-para-agentes" prefetch={false}>Vendas para agentes (B2A)</Link>
+              <Link href="/comecar" prefetch={false}>Comece por aqui</Link>
               {ECOSSISTEMA.slice(0, 3).map((canal) => (
                 <a key={canal.nome} href={canal.href} target="_blank" rel="noopener noreferrer">
                   {canal.nome} {canal.rotulo}

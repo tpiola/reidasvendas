@@ -42,6 +42,7 @@ export default async function Page({
 
       <ConteudoBusca
         utm={utm}
+        totalGuias={legados.length}
         artigos={ARTIGOS.map((a) => ({
           slug: a.slug,
           titulo: a.titulo,
@@ -53,7 +54,7 @@ export default async function Page({
       />
 
       <section aria-labelledby="guias-legados">
-        <h2 id="guias-legados">Guias de vendas e marketing</h2>
+        <h2 id="guias-legados">Guias de vendas e marketing ({legados.length})</h2>
         <p className="ct-lead">
           Leituras diretas para organizar o marketing, o atendimento e a próxima
           ação. Exemplos são identificados; resultado de cliente exige fonte.

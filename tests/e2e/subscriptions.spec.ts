@@ -29,7 +29,7 @@ test('home shows the single offer, honest project note and WhatsApp in every CTA
   await rejectOptionalCookies(page);
   const main = page.locator('main');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Seu próximo cliente pode chegar por uma pessoa',
+    'A margem fica?',
   );
   await expect(page.locator('#oferta .rv-preco-valor')).toHaveAttribute(
     'aria-label',
@@ -47,12 +47,13 @@ test('home shows the single offer, honest project note and WhatsApp in every CTA
   for (const href of await ctas.evaluateAll((items) =>
     items.map((item) => item.getAttribute('href')),
   ))
-    expect(href).toMatch(/^\/go\/whatsapp\?src=/);
+    expect(href).toMatch(/^(\/go\/whatsapp\?src=|\/diagnostico\?)/);
   await expect(
     page.getByRole('link', {
-      name: /Pedir diagnóstico — WhatsApp \(16\) 99233-3344/,
-    }),
+      name: 'Fazer o diagnóstico de 2 minutos',
+    }).first(),
   ).toBeVisible();
+  await expect(main).toContainText('(16) 99233-3344');
 });
 
 test('offer page lists what is and is not included, without old plans', async ({
@@ -69,7 +70,7 @@ test('offer page lists what is and is not included, without old plans', async ({
   await expect(main).toContainText('Promessa de vendas');
   await expect(main).not.toContainText(OLD_PRICES);
   await expect(
-    page.getByRole('link', { name: 'Pedir proposta', exact: true }),
+    page.getByRole('link', { name: 'Pedir proposta no WhatsApp', exact: true }),
   ).toHaveAttribute('href', '/go/whatsapp?src=planos');
   await expect(
     page.getByRole('button', { name: /pagar|assinar agora/i }),
@@ -212,7 +213,7 @@ for (const width of [320, 390]) {
     await page.goto('/');
     for (const cta of await page.locator('main .rv-btn').all())
       expect((await cta.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    await expect(page.locator('.rv-hero .rv-btn-amarelo')).toBeInViewport();
+    await expect(page.locator('.rv-hero .rv-btn-extrato')).toBeInViewport();
   });
 }
 

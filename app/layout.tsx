@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { Suspense } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Experience from '@/components/Experience';
 import JsonLd from '@/components/JsonLd';
-import Observability from '@/components/Observability';
-import ConsentBanner from '@/lib/consent';
-import TrackingNavigation from '@/components/TrackingNavigation';
+import ClientShell from '@/components/ClientShell';
 import { organization, SITE, metadata as meta } from '@/lib/site';
 import '@/styles/globals.css';
 import '@/styles/pages.css';
-import '@/styles/subscriptions.css';
-import '@/styles/commercial-flow.css';
-import '@/styles/subscription-journey.css';
-import '@/styles/studio.css';
 import '@/styles/rei.css';
 import '@/styles/evolucao.css';
+import '@/styles/revamp.css';
 const archivoBlack = localFont({
   src: '../public/fonts/archivo-black-latin.woff2',
   display: 'swap',
@@ -27,6 +20,7 @@ const archivoBlack = localFont({
 const archivo = localFont({
   src: '../public/fonts/archivo-700-latin.woff2',
   display: 'swap',
+  preload: false,
   weight: '700',
   variable: '--font-archivo',
   fallback: ['Arial'],
@@ -95,12 +89,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <ConsentBanner />
-        <Suspense>
-          <TrackingNavigation />
-        </Suspense>
-        <Experience />
-        <Observability />
+        <ClientShell />
         <JsonLd data={organization} />
         <JsonLd
           data={{

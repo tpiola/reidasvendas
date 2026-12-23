@@ -117,7 +117,16 @@ export function whatsappMessage(context: WhatsAppContext = {}): string {
       : context.source === 'google'
         ? ' Conheci o trabalho pelo Google.'
         : '';
-  return `Olá! Vim pelo site Rei das Vendas. ${intent}${channel}`;
+  // Qualifying prefill the visitor edits before sending: segment, city and
+  // main sales channel arrive with the first message. Origin stays explicit
+  // (sanitized machine label only, same pattern as the diagnostic result).
+  const qualify =
+    ' Meu negócio é [ramo] em [cidade] e hoje vendo principalmente por [WhatsApp/loja/Instagram].' +
+    ' Meu site/Instagram hoje é [link ou "não tenho"].' +
+    ' Se puder, me manda uma leitura rápida de 60 segundos de como meu negócio aparece hoje;' +
+    ' topo uma conversa de 15 minutos para entender o próximo passo.';
+  const origin = src ? ` [origem: ${src}]` : '';
+  return `Olá! Vim pelo site Rei das Vendas. ${intent}${channel}${qualify}${origin}`;
 }
 export function whatsappDestination(context: WhatsAppContext = {}): URL {
   const target = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
