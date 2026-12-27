@@ -42,7 +42,9 @@ export default function Page() {
           Antes de contratar, ficam definidos por escrito prazo mínimo,
           cancelamento, data de corte, acesso ao domínio, exportação do site,
           licenças e transição de dados. Essas condições não são presumidas. O
-          site não realiza cobrança: a contratação começa pela proposta.
+          site não realiza cobrança: a contratação começa pela proposta. O
+          pagamento é feito por Mercado Pago ou Pix, conforme a proposta
+          aprovada.
         </p>
         <p>
           A confirmação de assinatura e pagamento depende do provedor e da

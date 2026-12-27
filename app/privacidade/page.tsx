@@ -107,29 +107,26 @@ export default function Page() {
           ciclo são usados para dar continuidade à solicitação.
         </p>
         <p>
-          Quando a contratação online estiver habilitada, o checkout hospedado
-          da Stripe recebe os dados de pagamento e identificação solicitados por
-          ela. Este site não recebe o número completo do cartão. O servidor
-          trata identificadores de operação, plano, valor e status estritamente
-          necessários para conciliar cobrança, renovação, falha ou cancelamento,
-          sem copiar esses dados para ferramentas de publicidade
-          automaticamente.
+          Quando houver pagamento, ele é processado pelo Mercado Pago ou por
+          Pix, conforme definido na proposta aprovada. O Mercado Pago recebe
+          os dados de pagamento e identificação solicitados por ele; este site
+          não recebe o número completo do cartão. Identificadores de operação,
+          plano, valor e status são tratados apenas no necessário para
+          conciliar cobrança, renovação, falha ou cancelamento, sem copiar
+          esses dados para ferramentas de publicidade automaticamente.
         </p>
         <p>
-          O adaptador de pagamento está preparado, mas a cobrança ainda não está
-          ativa nesta oferta. O fornecedor efetivo, seus termos, a identidade
-          jurídica do contratante e a política de retenção devem ser confirmados
-          antes de habilitar pagamentos. Emissão fiscal e recibo seguem a
-          contratação e obrigações aplicáveis; este site não emite uma nota
-          fiscal automaticamente.
+          A cobrança online não está ativa neste site: a contratação começa
+          pela proposta aprovada, e o pagamento é combinado nela (Mercado Pago
+          ou Pix). Emissão fiscal e recibo seguem a contratação e obrigações
+          aplicáveis; este site não emite uma nota fiscal automaticamente.
         </p>
         <h2>Retenção e segurança</h2>
         <p>
           Preferências de cookies expiram em 180 dias. Chaves pseudonimizadas de
-          controle de tentativas expiram em até dez minutos. O adaptador de
-          pagamento usa armazenamento durável de registros mínimos com prazos
-          técnicos documentados; a retenção contratual e fiscal precisa ser
-          confirmada antes da ativação. Pedidos de contato devem ser revisados
+          controle de tentativas expiram em até dez minutos. Registros de
+          pagamento seguem os prazos de retenção do Mercado Pago e as
+          obrigações contratuais e fiscais aplicáveis. Pedidos de contato devem ser revisados
           em até 180 dias após a última interação, para exclusão ou definição de
           outra necessidade legal/contratual. Documentos contratuais seguem os
           prazos legais aplicáveis. Não registramos o texto do seu desafio em
