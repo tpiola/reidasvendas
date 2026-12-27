@@ -1,82 +1,88 @@
-# Rei das Vendas — assinatura de presença digital
+# Rei das Vendas
 
-Reconstrução de 23/10/2026 no repositório e projeto Vercel existentes. Next.js 16.4.2, React19, TypeScript strict, pnpm11. Código anterior preservado no histórico e branch `backup/pre-rebuild-2026-10-23`.
+Site institucional e comercial da Rei das Vendas — presença comercial para negócios locais de Franca/SP serem achados, entendidos e chamados por pessoas e por agentes de IA. Tese da marca: **vendas para pessoas, preparado para agentes (B2A)**.
 
-## Executar
+Produção: [reidasvendas.com.br](https://reidasvendas.com.br)
+
+## Oferta pública
+
+Uma oferta só, definida em `data/oferta.ts` (fonte única de preço):
+
+- Projeto do site: **R$ 10.000** (pagamento único)
+- Monitoramento e cuidado: **R$ 700/mês**
+
+Tráfego pago, social media e consultoria não têm preço publicado: escopo e valor saem de diagnóstico e proposta por escrito. O site não realiza cobrança — a contratação começa pela proposta aprovada; pagamento por Mercado Pago ou Pix. Sem promessa de vendas, de posição no Google ou de recomendação por IA, em nenhuma página.
+
+## Stack
+
+| Camada | Tecnologia |
+| --- | --- |
+| Framework | Next.js 16.4.6 (App Router, RSC) |
+| UI | React 19.3.1, TypeScript 5.9.3 (strict) |
+| Estilos | CSS próprio em `styles/` + Tailwind CSS 4 (utilitários pontuais) |
+| Testes | Vitest 4 (unitários), Playwright 1.64 (e2e + acessibilidade com axe) |
+| Qualidade | ESLint 9, Prettier 3, Lighthouse CI |
+| Pacotes | pnpm 11.25.0 |
+| Deploy | Vercel (região `gru1`), projeto `reidasvendas` |
+
+## Como rodar
+
+Pré-requisitos: Node.js compatível com o Next 16 e pnpm 11.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
-pnpm check
-pnpm lint
-pnpm test
-pnpm build
-pnpm e2e
-pnpm budget
-pnpm readiness
+pnpm dev        # desenvolvimento em http://localhost:3000
 ```
 
-## O que está implementado
+Comandos de verificação (os mesmos do CI `quality`):
 
-Ecossistema de assinatura para PMEs: home modular, planos mensal/anual com custos e limites, sete módulos de serviço, diagnóstico curto, revisão de checkout, onboarding preparatório e atendimento ao cliente. As páginas anteriores, oito serviços locais e a garantia histórica estão preservados. A coleção editorial reúne 16 artigos/guias; portfólio técnico verificável, sem resultados comerciais inventados. Fontes locais, marca em SVG/curvas, ícones, OG, sitemap, robots, manifest e llms.txt documental.
+```sh
+pnpm check      # tsc --noEmit
+pnpm lint       # eslint
+pnpm test       # vitest run
+pnpm build      # next build
+pnpm e2e        # playwright test
+pnpm budget     # orçamento de performance (scripts/check-performance-budget.mjs)
+pnpm readiness  # checagem de prontidão sem imprimir secrets
+```
 
-Essencial R$ 497/mês, Profissional R$ 997/mês e Escala R$ 1.997/mês são **propostas em validação**, com implantação separada. Oferta e contrato ainda bloqueiam cobrança. O adapter Stripe verifica preços no servidor, origem, idempotência e assinatura de webhook com ledger durável; não há checkout liberado, pagamentos reais nem portal autenticado simulado. Veja `docs/PAGAMENTOS.md`.
+Variáveis de ambiente: copie `.env.example` e preencha apenas o que for ativar. Nunca versione secrets. Sem `CRM_API_URL`/`CRM_API_KEY`, o `POST /api/lead` responde 503 e os formulários caem para o WhatsApp — comportamento esperado, não erro. Sem `ADMIN_USER`/`ADMIN_PASSWORD`, a área `/admin/conteudo` responde 503 de propósito.
 
-O formulário prepara mensagem no WhatsApp quando não há CRM/controle anti-spam configurado. Quando habilitado, confirma recebimento somente após resposta positiva com ID do CRM. Contato de marketing futuro não é presumido. O navegador recebe erros acessíveis e nunca vê chaves privadas.
-
-Google/Meta são adapters reais, desativados sem IDs e sem consentimento. GA4 e Pixel carregam só por finalidade autorizada. CAPI usa o mesmo event_id do navegador para deduplicação, server-side consent e controle durável de tentativas. Abertura do WhatsApp não comprova mensagem enviada. A página obrigado não dispara Lead por visita.
-
-## Arquitetura
+## Estrutura
 
 ```text
-app/                 páginas RSC, APIs, sitemap/robots/manifest
-components/          shell, navegação, formulários e módulos interativos
-lib/                 consentimento, tracking, CRM/CAPI, pagamentos e limites
-content/             reservado para evolução editorial aprovada
-data/                planos, serviços, artigos, feed e portfólio verificável
-public/logo/         SVG símbolo, mono, favicon e lockups em curvas
-public/icons/        Apple/PWA/maskable PNG
-public/og/           OG1200×630
-public/fonts/        Sora Latin local + licença OFL
-public/downloads/    guia de follow-up
-styles/              layout, componentes e responsividade
-proxy.ts             middleware Next16: domínio/HTTPS e noindex de preview
-next.config.ts       headers, imagens e redirects legados específicos
-vercel.json          build Next raiz, pnpm, região gru1
-tests/               invariantes de segurança e jornadas Playwright
-scripts/             relatório de prontidão sem imprimir secrets
-docs/                estratégia, marca, deploy, mensuração e evidências
+app/          rotas (home, diagnóstico, planos, blog, projetos por nicho,
+              vendas-para-agentes, comecar, privacidade, termos, área do cliente),
+              APIs (lead, pagamentos legado) e sitemap/robots
+components/   shell, navegação, formulários (lead, diagnóstico, orçamento) e módulos
+data/         oferta, produtos, projetos e conteúdo — dados tipados, sem CMS
+lib/          consentimento/LGPD, tracking, WhatsApp, telefone BR, API de lead
+styles/       CSS da marca (rei.css, revamp.css, conteudo.css) e tokens
+public/       fontes, imagens, llms.txt e ativos estáticos
+tests/        unitários (Vitest) e e2e/acessibilidade (Playwright)
+scripts/      readiness e orçamento de performance
+docs/         estado atual, estratégia, deploy e evidências
+proxy.ts      middleware: domínio/HTTPS e noindex de preview
 ```
 
-## Por que esta stack
+## Padrão visual
 
-Páginas editoriais são estáticas e revalidadas a cada24h nas rotas de detalhe; handlers de contato rodam sob demanda. RSC mantém conteúdo fora do bundle interativo. CSS/IntersectionObserver/requestAnimationFrame substituem bibliotecas de animação. O LCP é texto; não existe vídeo, canvas ou hero pesado.
+Regido pelo DESIGN.md da marca e pelo Módulo 02: preto `#0A0A0A`, branco/off-white, amarelo `#FFD400` apenas como acento e CTA; Archivo Black nos títulos e Inter no texto; sem degradê, sem glassmorphism genérico, sem emoji como ícone. Motion só com CSS nativo (`transform`/`opacity`, `prefers-reduced-motion` respeitado). Gates: Lighthouse mobile ≥ 90, LCP ≤ 2,5s, CLS ≤ 0,1.
 
-Astro poderia reduzir a hidratação de um site editorial simples; Next facilita o mesmo modelo para integrações CRM, consentimento e futuras áreas de produto. Remix/Nuxt seriam escolhas viáveis, mas adicionariam migração de ecossistema sem ganho demonstrado aqui. Um CMS headless acrescenta custo e superfície de segurança: o conteúdo começa tipado em JSON, pronto para adapter editorial. Não há CMS/admin exposto nem autenticação simulada.
+## Conteúdo e prova
+
+- Nenhum cliente, depoimento, case ou número de resultado inventado.
+- Projetos próprios e demonstrações por nicho são rotulados como demonstração nas páginas.
+- Demonstração nunca é apresentada como caso de cliente.
+
+## Deploy
+
+Push na `main` publica em produção via integração GitHub → Vercel. Toda mudança entra por pull request com o CI `quality` verde e preview da Vercel revisado antes do merge. Apex `reidasvendas.com.br` é o domínio de produção.
 
 ## Documentação
 
-- [Entrega completa em 20 seções](docs/ENTREGA-ASSINATURAS.md)
-- [Oferta, margem e matemática de R$ 15 mil MRR](docs/ASSINATURAS-ESTRATEGIA.md)
-- [Aquisição, CRM, onboarding e retenção](docs/OPERACAO-RECORRENTE.md)
-- [Auditoria pública antes da evolução](docs/AUDITORIA-ASSINATURAS-ANTES.md)
-- [Pagamentos e limites de ativação](docs/PAGAMENTOS.md)
-- [QA e revisão como comprador](docs/QA-ASSINATURAS.md)
-- [Performance mobile do build final](docs/PERFORMANCE-ASSINATURAS.json)
-- [Orçamento inicial HTML/CSS/JS](docs/PERFORMANCE-BUDGET.json)
-- [Calendário editorial e operação 30/60/90 dias](docs/CONTEUDO-90-DIAS.md)
-- [Estratégia anterior preservada](docs/ESTRATEGIA.md)
-- [Marca e regras de uso](docs/MARCA.md)
-- [Consentimento e mensuração](docs/PRIVACIDADE-MENSURACAO.md)
-- [Deploy, Google, Meta e checklist](docs/DEPLOY.md)
-- [Segurança e limites](docs/SECURITY.md)
-- [QA e auditoria como comprador](docs/QA-REVIEW.md)
-- [Evidências de validação](docs/VALIDACAO.md)
-
-## Pendências reais de ativação
-
-A presença de código não configura contas externas. IDs GA4/Pixel, verificação Search Console/Meta, token CAPI/versão Graph, CRM/contrato de payload, Redis/rate-limit, preços/contrato/conta de cobrança, identidade jurídica e retenção efetiva precisam ser confirmados no projeto existente. Veja `.env.example` e `pnpm readiness`. Não versionar secrets nem substituir valores reais por placeholders.
-
-A evolução usa o mesmo repositório `tpiola/reidasvendas` e o mesmo projeto Vercel `prj_pcMEMsQCigN8NVGVqm8uiWgSSLVL`. O histórico do primeiro rebuild e seu backup permanecem disponíveis. O estado de publicação vigente é registrado em `docs/ESTADO-ATUAL.md`; não inferir produção a partir de um build local. Apex → www com 308, sem loop; previews protegidos.
-
-Campo CWV/INP, disponibilidade, entrega real CRM e recebimento no EventsManager não são demonstrados por um build ou Lighthouse. Logs CSP são deliberadamente descartados até existir coletor sanitizado; política ampla está em Report-Only e política mínima é aplicada.
+- `docs/ESTADO-ATUAL.md` — estado vigente do site e do ecossistema
+- `docs/CONFIGURACOES.md` — configurações, pendências de ativação e preço público
+- `docs/DEPLOY.md` — deploy e checklist
+- `docs/PRIVACIDADE-MENSURACAO.md` — consentimento e mensuração
+- `AGENTS.md` — regras de trabalho neste repositório
