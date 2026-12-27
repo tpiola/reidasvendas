@@ -66,14 +66,23 @@ export async function POST(request: NextRequest) {
     company = cleanText(body.company, 120),
     challenge = cleanText(body.challenge, 600);
   const phone = cleanText(body.phone, 25).replace(/\D/g, '');
+  const email = cleanText(body.email, 160).toLowerCase();
+  // 'lead-capture' = formulário rápido da home (nome+e-mail+WhatsApp);
+  // sem formType, vale o contrato original do diagnóstico (empresa+desafio).
+  const isLeadCapture = body.formType === 'lead-capture';
   const eventId = cleanText(body.eventId, 80);
   const errors: Record<string, string> = {};
   if (name.length < 2) errors.name = 'Informe seu nome.';
   if (!/^(?:55)?[1-9]{2}9?\d{8}$/.test(phone))
     errors.phone = 'Informe um WhatsApp com DDD.';
-  if (company.length < 2) errors.company = 'Informe sua empresa.';
-  if (challenge.length < 5)
-    errors.challenge = 'Conte brevemente seu principal desafio.';
+  if (isLeadCapture) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      errors.email = 'Informe um e-mail válido.';
+  } else {
+    if (company.length < 2) errors.company = 'Informe sua empresa.';
+    if (challenge.length < 5)
+      errors.challenge = 'Conte brevemente seu principal desafio.';
+  }
   if (body.contactConsent !== true)
     errors.contactConsent = 'Autorize o contato para receber o diagnóstico.';
   if (!/^[A-Za-z0-9_-]{16,80}$/.test(eventId))
@@ -129,6 +138,8 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         name,
         phone: phone.length > 11 ? phone : `55${phone}`,
+        ...(email ? { email } : {}),
+        formType: isLeadCapture ? 'lead-capture' : 'diagnostic',
         company,
         challenge,
         page: safePage,
@@ -137,7 +148,9 @@ export async function POST(request: NextRequest) {
           contact: true,
           analytics: consent.analytics,
           marketing: consent.marketing,
-          purpose: 'Responder ao pedido de diagnóstico comercial',
+          purpose: isLeadCapture
+            ? 'Responder ao pedido de contato feito na home'
+            : 'Responder ao pedido de diagnóstico comercial',
           policyVersion: '2026-10-23',
           at: new Date().toISOString(),
         },

@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- WhatsApp route handlers require full navigation and a fresh event ID, without prefetch. */
 import JsonLd from '@/components/JsonLd';
+import HeroMedia from '@/components/HeroMedia';
+import LeadCaptureForm from '@/components/LeadCaptureForm';
 import Oferta from '@/components/Oferta';
 import portfolio from '@/data/portfolio.json';
 import { produtos } from '@/data/produtos';
@@ -62,6 +64,9 @@ const mecanismo = [
 export default function Home() {
   return (
     <div className="rv-home">
+      {/* 0. Slot de vídeo acima do hero — sem asset real no repo,
+          HeroMedia renderiza o fallback editorial (ver componente). */}
+      <HeroMedia />
       {/* 1. Hero — "A conta chegou": site como extrato de margem.
           Âncora visual sem foto: coroa + extrato preto + tela real do
           diagnóstico. Nenhum valor inventado no extrato. */}
@@ -69,6 +74,9 @@ export default function Home() {
         <div className="rv-wrap rv-hero-grid">
           <div className="rv-hero-copy">
             <p className="rv-selo">Rei das Vendas · Franca/SP · negócio local</p>
+            <p className="rv-hero-tese">
+              Vendas para pessoas. Preparado para agentes.
+            </p>
             <h1 id="home-title">
               Sua loja vende.
               <span className="rv-linha">
@@ -206,6 +214,35 @@ export default function Home() {
               </div>
             </dl>
           </aside>
+        </div>
+      </section>
+
+      {/* 1b. Captura rápida de lead — nome + e-mail + WhatsApp (LGPD),
+          destino: POST /api/lead existente (formType 'lead-capture'). */}
+      <section
+        className="rv-secao rv-lead"
+        aria-labelledby="lead-title"
+        data-reveal
+      >
+        <div className="rv-wrap">
+          <h2 id="lead-title" className="rv-titulo">
+            Prefere que eu <mark>chame você?</mark>
+          </h2>
+          <p className="rv-lead-sub">
+            Deixe nome, e-mail e WhatsApp. Eu respondo pessoalmente — sem
+            robô de agência e sem proposta automática.
+          </p>
+          <LeadCaptureForm
+            crmEnabled={
+              !!(
+                process.env.CRM_API_URL &&
+                process.env.CRM_API_KEY &&
+                process.env.UPSTASH_REDIS_REST_URL &&
+                process.env.UPSTASH_REDIS_REST_TOKEN &&
+                process.env.RATE_LIMIT_SALT
+              )
+            }
+          />
         </div>
       </section>
 

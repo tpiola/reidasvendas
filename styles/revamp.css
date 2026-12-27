@@ -273,3 +273,33 @@
   .rv-extrato { padding: 20px 20px 0; }
   .rv-extrato .rv-coroa-faixa { margin-inline: -20px; }
 }
+
+/* === Frente B 2026-12-27: hero elevado + captura de lead ===
+   Motion só CSS nativo (transform/opacity), conteúdo visível por
+   padrão, prefers-reduced-motion respeitado pelas regras globais. */
+.rv-hero-media {
+  background: #0a0a0a; color: #f4f1ea;
+  border-bottom: 4px solid #ffd400;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 14px 20px; text-align: center;
+}
+.rv-hero-media-tese {
+  margin: 0; color: #f4f1ea;
+  font-family: var(--font-display, 'Archivo Black', sans-serif);
+  text-transform: uppercase; letter-spacing: .04em;
+  font-size: clamp(1rem, 2.6vw, 1.5rem); line-height: 1.15;
+}
+.rv-hero-media-tese span { color: #ffd400; }
+.rv-hero-video { width: 100%; max-height: 56vh; object-fit: cover; display: block; }
+.rv-hero-tese {
+  margin: 18px 0 0; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; font-size: clamp(.85rem, 1.6vw, 1rem); color: #0a0a0a;
+}
+.rv-hero-tese::before {
+  content: ''; display: inline-block; width: 26px; height: 9px;
+  background: #ffd400; margin-right: 10px; vertical-align: baseline;
+}
+.rv-lead { background: #fff; border-bottom: 2px solid #0a0a0a; }
+.rv-lead-sub { max-width: 55ch; color: #262626; }
+.lead-capture-form { max-width: 880px; margin-top: 24px; }
+.lead-capture-form .form-consent { margin: 14px 0 18px; max-width: 65ch; }
