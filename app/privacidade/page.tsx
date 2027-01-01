@@ -17,8 +17,12 @@ export default function Page() {
         <h2>Quem atende sua solicitação</h2>
         <p>
           Rei das Vendas, marca de serviços de marketing digital e tecnologia
-          comercial com atuação em Franca/SP. Para tratar de privacidade ou
-          identificar o responsável pelo seu atendimento, use o WhatsApp{' '}
+          comercial com atuação em todo o Brasil. Nos termos da Lei nº
+          13.709/2018 (LGPD), a Rei das Vendas é a controladora dos dados
+          pessoais tratados neste site, e o fundador, Thiago Piola, é o
+          encarregado pelo tratamento de dados (DPO). Para tratar de
+          privacidade ou identificar o responsável pelo seu atendimento, use
+          o WhatsApp{' '}
           <a href="https://wa.me/5516992333344">(16) 99233-3344</a>.
         </p>
         <h2>O que coletamos e para quê</h2>
@@ -56,7 +60,8 @@ export default function Page() {
           </li>
           <li>
             <strong>Publicidade:</strong> quando habilitado e autorizado, Meta
-            Pixel e Conversions API medem contato e lead; sinais de anúncios
+            Pixel e Conversions API medem contato e lead; o pixel do TikTok,
+            quando configurado, segue a mesma escolha; sinais de anúncios
             Google seguem a mesma escolha.
           </li>
         </ul>

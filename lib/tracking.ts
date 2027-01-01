@@ -25,6 +25,17 @@ export const deniedConsent: Consent = {
   updatedAt: '',
 };
 type Tag = (...args: unknown[]) => void;
+type Ttq = {
+  page?: () => void;
+  track?: (event: string, params?: Record<string, unknown>) => void;
+  load?: (id: string) => void;
+  _i?: Record<string, unknown>;
+  _t?: Record<string, number>;
+  _o?: Record<string, Record<string, unknown>>;
+  methods?: string[];
+  factory?: (method: string) => (...args: unknown[]) => void;
+  setAndDefer?: (target: object, method: string) => void;
+};
 type Pixel = Tag & {
   callMethod?: Tag;
   queue?: unknown[][];
@@ -38,6 +49,7 @@ declare global {
     gtag?: Tag;
     fbq?: Pixel;
     _fbq?: Pixel;
+    ttq?: Ttq;
     __rdvBooted?: boolean;
   }
 }
@@ -47,9 +59,14 @@ const GA_ID = process.env.NEXT_PUBLIC_GA4_ID;
 // consentimento de marketing (default denied).
 const PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID || '1009446518504644';
+// Pixel público do TikTok Events Manager. Sem a env configurada, nada é
+// carregado; com a env, o script só carrega após consentimento de
+// marketing (default denied), no mesmo padrão do Meta Pixel.
+const TIKTOK_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 let current = deniedConsent;
 let gaLoaded = false;
 let metaLoaded = false;
+let tiktokLoaded = false;
 const events = new Set([
   'page_view',
   'view_hero',
@@ -269,6 +286,60 @@ export function applyConsent(value: Consent) {
     fb('track', 'PageView');
   }
   window.fbq?.('consent', value.marketing ? 'grant' : 'revoke');
+  if (
+    value.marketing &&
+    TIKTOK_ID &&
+    /^[A-Z0-9]{16,}$/i.test(TIKTOK_ID) &&
+    !tiktokLoaded
+  ) {
+    tiktokLoaded = true;
+    const ttq: Ttq = (window.ttq = window.ttq || {});
+    ttq.methods = [
+      'track',
+      'page',
+      'identify',
+      'instances',
+      'debug',
+      'on',
+      'off',
+      'once',
+      'ready',
+      'alias',
+      'group',
+      'enableCookie',
+      'disableCookie',
+    ];
+    ttq.setAndDefer = (target: object, method: string) => {
+      const holder = target as Record<string, unknown>;
+      holder[method] = function (...args: unknown[]) {
+        const queue = holder as unknown as { push: (...a: unknown[]) => void };
+        queue.push([method, ...args]);
+      };
+    };
+    ttq.factory = (method: string) =>
+      function (...args: unknown[]) {
+        const instance = (ttq._i = ttq._i || {}) as Record<
+          string,
+          { push: (...a: unknown[]) => void }
+        >;
+        const key = String((ttq as { _u?: string })._u || '');
+        const target = (instance[key] = instance[key] ||
+          []) as unknown as { push: (...a: unknown[]) => void };
+        target.push([method, ...args]);
+        return ttq;
+      };
+    ttq.methods.forEach((method) => ttq.setAndDefer?.(ttq, method));
+    ttq.load = (id: string) => {
+      ttq._t = ttq._t || {};
+      ttq._t[id] = Date.now();
+      script(
+        'rdv-tiktok',
+        `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${id}&lib=ttq`,
+      );
+    };
+    ttq.load(TIKTOK_ID);
+    ttq.page?.();
+  }
 }
 export function getAttribution(): Record<string, string> {
   if (typeof window === 'undefined' || !readConsent().analytics) return {};

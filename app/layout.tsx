@@ -37,12 +37,12 @@ const inter = localFont({
 });
 export const metadata: Metadata = {
   ...meta(
-    'Site profissional para negócio local em Franca',
-    'Vendas para pessoas. Preparado para agentes. Sites e presença comercial para negócio local ser encontrado, entendido e escolhido — por clientes e pelos agentes de IA deles. R$ 10.000 + R$ 700/mês.',
+    'Site profissional para empresas e empreendedores',
+    'Vendas para pessoas. Preparado para agentes. Sites e presença comercial para sua empresa ser encontrada, entendida e escolhida — por clientes e pelos agentes de IA deles. R$ 10.000 + R$ 700/mês.',
   ),
   metadataBase: new URL(SITE),
   title: {
-    default: 'Rei das Vendas | Site profissional para negócio local em Franca',
+    default: 'Rei das Vendas | Site profissional para empresas e empreendedores',
     template: '%s | Rei das Vendas',
   },
   applicationName: 'Rei das Vendas',
@@ -59,6 +59,14 @@ export const metadata: Metadata = {
       'facebook-domain-verification':
         process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ||
         'do8m9jrg0jcwyyx56g2ie2be4n05vy',
+      // Token público de reivindicação do domínio no Pinterest; só é
+      // emitido quando a env está configurada na Vercel.
+      ...(process.env.NEXT_PUBLIC_PINTEREST_DOMAIN_VERIFY
+        ? {
+            'pinterest-site-verification':
+              process.env.NEXT_PUBLIC_PINTEREST_DOMAIN_VERIFY,
+          }
+        : {}),
     },
   },
   formatDetection: { telephone: false },
