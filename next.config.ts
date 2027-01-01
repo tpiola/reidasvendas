@@ -2,11 +2,11 @@ import type { NextConfig } from 'next';
 
 const reportOnlyPolicy = [
   "default-src 'self'",
-  "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://va.vercel-scripts.com https://vercel.live",
+  "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com https://va.vercel-scripts.com https://vercel.live",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
   "font-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://vercel.live wss://ws-us3.pusher.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://analytics.tiktok.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://vercel.live wss://ws-us3.pusher.com",
   'frame-src https://vercel.live',
   "media-src 'self'",
   "object-src 'none'",
