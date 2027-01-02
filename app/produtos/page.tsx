@@ -23,8 +23,9 @@ export default function Produtos() {
           <p className="rv-hero-sub">
             Site que responde a busca, anúncio que traz conversa, presença que
             constrói autoridade e consultoria que aponta o gargalo. Você
-            contrata o que o seu momento pede, com mensalidade e cuidado
-            contínuo.
+            contrata o que o seu momento pede: o site tem preço público;
+            tráfego, social media e consultoria vão por diagnóstico e
+            proposta por escrito.
           </p>
         </div>
       </section>
@@ -41,7 +42,7 @@ export default function Produtos() {
                   <span>{produto.nome}</span>
                 </div>
                 <div className="rv-projeto-info">
-                  <p className="rv-selo">Produto com mensalidade</p>
+                  <p className="rv-selo">{produto.slug === 'sites' ? 'Preço público: R$ 10.000 + R$ 700/mês' : 'Por diagnóstico e proposta por escrito'}</p>
                   <h3>
                     <span className="rv-projeto-num">
                       {String(index + 1).padStart(2, '0')}
