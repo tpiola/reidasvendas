@@ -6,7 +6,7 @@ import DiagnosticoChecklist from '@/components/content/DiagnosticoChecklist';
 import { extractUtm } from '@/lib/content-system';
 import '@/styles/conteudo.css';
 export const metadata = meta(
-  'Diagnóstico gratuito de 2 minutos em Franca',
+  'Diagnóstico gratuito de 2 minutos',
   'Seu cliente te acha, confia e chama? Checklist gratuito de 2 minutos, sem cadastro, com placar por etapa e a prioridade para corrigir primeiro. Resultado na tela; WhatsApp só se você quiser.',
   '/diagnostico',
 );
