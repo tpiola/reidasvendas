@@ -24,7 +24,7 @@ export default function Page() {
         <p>
           Escopo, preço, prazo, materiais, terceiros, suporte, propriedade e
           condições de cancelamento são definidos na proposta aprovada. A
-          conversa inicial é distinta do diagnóstico profissional remunerado.
+          conversa inicial é gratuita e distinta de qualquer serviço contratado.
           Verba de mídia, domínio e ferramentas não estão automaticamente
           incluídos na gestão ou no desenvolvimento.
         </p>
@@ -34,8 +34,8 @@ export default function Page() {
         </p>
         <h2>Oferta</h2>
         <p>
-          A Rei das Vendas tem uma oferta só: R$ 10.000 pelo projeto do site e
-          R$ 700 por mês de manutenção. A proposta final informa escopo, prazo,
+          A oferta com preço público da Rei das Vendas é uma só: R$ 10.000 pelo projeto do site e
+          R$ 700 por mês de monitoramento e cuidado. A proposta final informa escopo, prazo,
           vencimentos, renovação, suporte e dependências.
         </p>
         <p>
