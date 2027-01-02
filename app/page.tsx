@@ -11,8 +11,8 @@ import { metadata as createMetadata, SITE, homeSchema } from '@/lib/site';
 import { ARTIGOS, tempoLeitura } from '@/data/conteudo-artigos';
 
 export const metadata = createMetadata(
-  'Negócio local em Franca achado, entendido e chamado',
-  'Seu cliente pesquisou, comparou e chamou o concorrente? Diagnóstico gratuito de 2 minutos para negócio local em Franca ser achado, entendido e chamado — por pessoas e pelos agentes de IA delas. R$ 10.000 + R$ 700/mês.',
+  'Negócio local achado, entendido e chamado',
+  'Seu cliente pesquisou, comparou e chamou o concorrente? Diagnóstico gratuito de 2 minutos para o seu negócio ser achado, entendido e chamado — por pessoas e pelos agentes de IA delas. R$ 10.000 + R$ 700/mês.',
   '/',
 );
 
@@ -29,7 +29,7 @@ const cenas = [
   {
     titulo: 'Ele pesquisou no celular. Chamou o concorrente.',
     texto:
-      'O cliente comparou horário, serviço, preço e avaliação em segundos — e chamou quem apareceu claro primeiro. Você nem soube que perdeu essa venda.',
+      'O cliente comparou horário, serviço, preço e avaliação em segundos — e chamou quem apareceu claro primeiro.',
     ponte: 'Ser achado e entendido vem antes de ser escolhido.',
   },
   {
@@ -73,7 +73,7 @@ export default function Home() {
       <section className="rv-hero" aria-labelledby="home-title" data-hero>
         <div className="rv-wrap rv-hero-grid">
           <div className="rv-hero-copy">
-            <p className="rv-selo">Rei das Vendas · Franca/SP · negócio local</p>
+            <p className="rv-selo">Rei das Vendas · negócio local · Brasil</p>
             <p className="rv-hero-tese">
               Vendas para pessoas. Preparado para agentes.
             </p>
@@ -84,10 +84,9 @@ export default function Home() {
               </span>
             </h1>
             <p className="rv-hero-sub">
-              Com a discussão da escala 5x2 e a reforma tributária no
-              horizonte, cada venda precisa sobrar — não só entrar. E o
-              cliente que pesquisou, comparou e chamou o concorrente não
-              aparece em extrato nenhum. Construímos a presença comercial do
+              Cada venda precisa sobrar — não só entrar. E o cliente que
+              pesquisou, comparou e chamou o concorrente não aparece em
+              extrato nenhum. Construímos a presença comercial do
               seu negócio para ser achado, entendido e chamado — pela pessoa
               e pelo agente de IA que pesquisa por ela. Vendas para pessoas.
               Preparado para agentes.
@@ -113,7 +112,7 @@ export default function Home() {
               — sem compromisso e sem proposta automática.
             </p>
             <p className="rv-hero-prova">
-              12 anos vendendo em Franca · preço fechado por escrito · sem
+              12 anos vendendo no balcão · preço fechado por escrito · sem
               promessa de venda ou de posição no Google.
             </p>
           </div>
@@ -130,7 +129,7 @@ export default function Home() {
                 />
                 <p>
                   Extrato do dono
-                  <span>Franca · SP · comércio local</span>
+                  <span>comércio local · Brasil</span>
                 </p>
               </div>
               <dl className="rv-extrato-linhas">
@@ -192,7 +191,7 @@ export default function Home() {
             <dl>
               <div>
                 <dt>Para quem</dt>
-                <dd>Negócio local de Franca e região que vende pelo WhatsApp</dd>
+                <dd>Negócio local que vende pelo WhatsApp, em qualquer cidade do Brasil</dd>
               </div>
               <div>
                 <dt>O mecanismo</dt>
@@ -449,7 +448,7 @@ export default function Home() {
               </thead>
               <tbody>
                 <tr>
-                  <td>“Quem vende [serviço] em Franca?”</td>
+                  <td>“Quem vende [serviço] na minha cidade?”</td>
                   <td>Seu negócio citado, horário antigo</td>
                   <td>Horário corrigido em site e perfis</td>
                 </tr>
@@ -485,11 +484,11 @@ export default function Home() {
             />
             <p className="rv-manifesto-anos">
               {thiago.anosDeBalcao} anos
-              <span>de balcão em Franca</span>
+              <span>de balcão, vendendo todo dia</span>
             </p>
             <p className="rv-manifesto-assinatura">
               {thiago.nome}
-              <span>fundador · Rei das Vendas · Franca/SP</span>
+              <span>fundador · Rei das Vendas</span>
             </p>
           </div>
           <div className="rv-thiago-texto">
@@ -498,7 +497,7 @@ export default function Home() {
             </h2>
             <p>
               São {thiago.anosDeBalcao} anos vendendo todos os dias, olho no
-              olho, em Franca. Quem atende é quem vende: você fala comigo, não
+              olho, no balcão. Quem atende é quem vende: você fala comigo, não
               com um robô de agência.
             </p>
             <p>
@@ -511,7 +510,7 @@ export default function Home() {
             <ul className="rv-selos" aria-label="Autoridade">
               <li>{thiago.anosDeBalcao} anos de venda diária</li>
               <li>Vendas + Business-to-Agent</li>
-              <li>Franca/SP, com WhatsApp direto {WHATSAPP_DISPLAY}</li>
+              <li>Atendimento para todo o Brasil, com WhatsApp direto {WHATSAPP_DISPLAY}</li>
             </ul>
             <p className="rv-fundador-acao">
               <a className="text-link" href="/go/whatsapp?src=home_fundador">
