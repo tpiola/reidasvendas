@@ -56,7 +56,7 @@ export const produtos: Produto[] = [
       },
     ],
     paraQuem: [
-      'Negócio local de Franca e região que vive de cliente da cidade',
+      'Negócio local que vive de cliente da própria cidade',
       'Quem só tem Instagram e perde busca no Google',
       'Quem tem site antigo, lento ou que não gera conversa',
     ],
@@ -245,7 +245,7 @@ export const produtos: Produto[] = [
       {
         pergunta: 'É presencial ou à distância?',
         resposta:
-          'Franca e região podem ter encontro presencial combinado; os demais, à distância, com o mesmo plano e acompanhamento.',
+          'Encontros presenciais podem ser combinados quando fizer sentido; o atendimento é à distância, com o mesmo plano e acompanhamento para todo o Brasil.',
       },
       {
         pergunta: 'Você executa ou só orienta?',
