@@ -4,8 +4,8 @@ import PageShell from '@/components/PageShell';
 import OrcamentoForm from '@/components/OrcamentoForm';
 import { metadata as meta } from '@/lib/site';
 export const metadata = meta(
-  'Contato Rei das Vendas — Franca/SP',
-  'Fale no WhatsApp (16) 99233-3344 sobre site, tráfego, social media ou operação comercial. Atendimento a Franca, região e Brasil.',
+  'Contato Rei das Vendas — Brasil',
+  'Fale no WhatsApp (16) 99233-3344 sobre site, tráfego, social media ou operação comercial. Atendimento a todo o Brasil.',
   '/contato',
 );
 export default function Page() {
@@ -28,7 +28,7 @@ export default function Page() {
             Falar com especialista no WhatsApp
           </a>
           <p>
-            Franca/SP · atendimento a empresas da região e projetos remotos.
+            Brasil · atendimento a empresas de qualquer cidade, com projetos remotos.
           </p>
           <p>
             Combine disponibilidade e prazo de resposta na conversa. Atendimento
