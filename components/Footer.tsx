@@ -14,7 +14,7 @@ export default function Footer() {
             <Link href="/" prefetch={false} aria-label="Rei das Vendas — início">
               <BrandLockup />
             </Link>
-            <p>Thiago Piola · Franca/SP</p>
+            <p>Thiago Piola · Brasil</p>
             <p>Vendas para pessoas. Preparado para agentes.</p>
             <p>
               Diagnóstico antes da receita: nem sempre o que funciona para
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="rv-wrap rv-footer-bottom">
-          <p>© {new Date().getFullYear()} Rei das Vendas · Franca/SP</p>
+          <p>© {new Date().getFullYear()} Rei das Vendas · Brasil</p>
           <div>
             <Link href="/privacidade" prefetch={false}>Privacidade</Link>
             <Link href="/termos" prefetch={false}>Termos</Link>
