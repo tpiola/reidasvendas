@@ -77,7 +77,7 @@ export default function VendasParaAgentesPage() {
       <section className="rv-hero" aria-labelledby="b2a-title" data-hero>
         <div className="rv-wrap">
           <p className="rv-selo">
-            Business-to-Agent • Vendas para agentes • Franca/SP
+            Business-to-Agent • Vendas para agentes • Brasil
           </p>
           <h1 id="b2a-title">
             Venda para pessoas.{' '}
@@ -216,10 +216,7 @@ export default function VendasParaAgentesPage() {
             'Prontidão para agentes de IA: ficha comercial estruturada, dados consistentes, oferta comparável, prova honesta e monitoramento mensal de visibilidade em IA. Sem garantia de recomendação, posição no Google ou vendas.',
           url: SITE + '/vendas-para-agentes',
           provider: { '@id': SITE + '/#organization' },
-          areaServed: [
-            { '@type': 'City', name: 'Franca' },
-            { '@type': 'Country', name: 'Brasil' },
-          ],
+          areaServed: { '@type': 'Country', name: 'Brasil' },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'BRL',
